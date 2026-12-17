@@ -51,6 +51,9 @@ const resolvedSiteUrl =
       ? `https://${process.env.VERCEL_URL}`
       : "http://localhost:3000");
 
+const siteOrigin = resolvedSiteUrl.replace(/\/+$/, "");
+const ogImageUrl = `${siteOrigin}/images/whatsapp-og-card.jpg?v=3`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(resolvedSiteUrl),
   alternates: {
@@ -78,8 +81,8 @@ export const metadata: Metadata = {
     siteName: "Jinal Shrimant — A Beautiful New Beginning",
     images: [
       {
-        url: "/images/whatsapp-og-card.jpg?v=2",
-        secureUrl: "/images/whatsapp-og-card.jpg?v=2",
+        url: ogImageUrl,
+        secureUrl: ogImageUrl,
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -92,7 +95,7 @@ export const metadata: Metadata = {
     title: "Jinal's Shrimant Sanskar | 10 January 2027",
     description:
       "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમાંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
-    images: ["/images/whatsapp-og-card.jpg?v=2"],
+    images: [ogImageUrl],
   },
 };
 

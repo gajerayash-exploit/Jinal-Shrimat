@@ -5,6 +5,7 @@
  */
 
 export const mapsPlaceUrl = "https://maps.app.goo.gl/HeMx9jbfUJXd8WNJ7?g_st=ac";
+export const liveSiteUrl = "https://jinal-shrimant.vercel.app";
 
 export interface EventTimingConfig {
   /** ISO calendar date in YYYY-MM-DD format (event timezone). */

@@ -9,6 +9,7 @@ import {
   INVITATION_DATA,
   buildWhatsAppInvitationMessage,
   getResolvedMapsUrl,
+  liveSiteUrl,
 } from "@/data/invitation";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
@@ -25,7 +26,7 @@ import { getWhatsAppShareUrl } from "@/lib/share";
 export function FamilyHosts() {
   const sectionRef = useRef<HTMLElement>(null);
   const shareBtnRef = useRef<HTMLAnchorElement>(null);
-  const [invitationUrl, setInvitationUrl] = useState("");
+  const [invitationUrl, setInvitationUrl] = useState(liveSiteUrl);
 
   const mapsUrl = getResolvedMapsUrl();
 
@@ -35,7 +36,12 @@ export function FamilyHosts() {
       setInvitationUrl(envUrl.replace(/\/+$/, ""));
       return;
     }
-    setInvitationUrl(`${window.location.origin}${window.location.pathname}`);
+    if (
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1"
+    ) {
+      setInvitationUrl(`${window.location.origin}${window.location.pathname}`);
+    }
   }, []);
 
   const whatsappInvitationUrl = getWhatsAppShareUrl(
