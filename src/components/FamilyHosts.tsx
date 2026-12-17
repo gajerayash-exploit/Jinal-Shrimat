@@ -1,0 +1,193 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { createScope, createTimeline, onScroll, stagger } from "animejs";
+import { ExternalLink, MapPin, Share2 } from "lucide-react";
+import { IMAGE_ASSETS } from "@/data/assets";
+import {
+  INVITATION_DATA,
+  buildWhatsAppInvitationMessage,
+  getResolvedMapsUrl,
+} from "@/data/invitation";
+import { CinematicVideo } from "@/components/media/CinematicVideo";
+import { LotusDivider } from "@/components/ornaments/LotusDivider";
+import { JaaliOverlay } from "@/components/ornaments/JaaliOverlay";
+import { attachMagneticHover, isMobileViewport, prefersReducedMotion } from "@/lib/motion";
+import { getWhatsAppShareUrl } from "@/lib/share";
+
+/**
+ * Section 07 — Family Hosts & Grand Closing.
+ * Showcases `scene-8.mp4` (royal ivory & maroon filigree parchment border with lotus & roses)
+ * framing the exact four family host names, closing blessings, and direct WhatsApp
+ * Share Invitation + Google Maps navigation actions.
+ */
+export function FamilyHosts() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const shareBtnRef = useRef<HTMLAnchorElement>(null);
+  const [invitationUrl, setInvitationUrl] = useState("");
+
+  const mapsUrl = getResolvedMapsUrl();
+
+  useEffect(() => {
+    const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+    if (envUrl && /^https?:\/\//i.test(envUrl)) {
+      setInvitationUrl(envUrl.replace(/\/+$/, ""));
+      return;
+    }
+    setInvitationUrl(`${window.location.origin}${window.location.pathname}`);
+  }, []);
+
+  const whatsappInvitationUrl = getWhatsAppShareUrl(
+    buildWhatsAppInvitationMessage(invitationUrl)
+  );
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    const detachMagnetic = attachMagneticHover(shareBtnRef.current, 5);
+    if (!root || prefersReducedMotion()) return detachMagnetic;
+
+    const mobile = isMobileViewport();
+
+    const scope = createScope({ root }).add(() => {
+      const tl = createTimeline({
+        defaults: { ease: "outCubic" },
+        autoplay: onScroll({
+          target: root,
+          enter: "bottom-=80 top",
+          repeat: false,
+        }),
+      });
+
+      tl.add(".hosts-stage", {
+        opacity: [0, 1],
+        scale: [0.93, 1],
+        translateY: [mobile ? 16 : 30, 0],
+        duration: 950,
+      }).add(
+        ".hosts-stagger",
+        {
+          opacity: [0, 1],
+          translateY: [14, 0],
+          duration: 680,
+          delay: stagger(125),
+        },
+        "-=550"
+      );
+    });
+
+    return () => {
+      detachMagnetic();
+      scope.revert();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="hosts"
+      aria-labelledby="hosts-heading"
+      className="ivory-royal-bg relative overflow-hidden py-10 sm:py-22"
+    >
+      {/* Desktop Ambient Architectural Surround */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
+        <Image
+          src={IMAGE_ASSETS.heroJharokha}
+          alt=""
+          fill
+          loading="lazy"
+          sizes="100vw"
+          className="scale-105 object-cover opacity-15 blur-md"
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,237,223,0.48)_0%,rgba(245,237,223,0.92)_75%)]" />
+      </div>
+
+      <JaaliOverlay opacity={0.045} />
+
+      <div className="relative z-10 mx-auto max-w-5xl px-3 sm:px-6">
+        {/* Scene 8 Video Framed as Living Royal Stationery */}
+        <div className="hosts-stage royal-video-frame relative mx-auto flex min-h-[600px] w-full max-w-[460px] items-center justify-center overflow-hidden rounded-3xl border-2 border-gold/70 bg-cream will-change-transform sm:min-h-[800px] sm:max-w-[520px]">
+          <CinematicVideo
+            assetKey="hosts"
+            objectPosition="center center"
+            className="pointer-events-none absolute inset-0 z-0"
+          />
+
+          {/* Controlled warm ivory veil inside the ornate maroon & gold arch */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-3.5 inset-y-10 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(255,249,238,0.93)_0%,rgba(255,249,238,0.82)_68%,rgba(255,249,238,0.12)_100%)] sm:inset-x-10 sm:inset-y-20"
+          />
+
+          {/* Safe inset keeping host list clear of top golden lotus & corner floral bouquets */}
+          <div className="relative z-20 mx-auto w-full px-5 py-14 text-center sm:px-14 sm:py-28">
+            <h2
+              id="hosts-heading"
+              className="hosts-stagger font-guj-serif text-2xl font-bold text-maroon sm:text-4xl"
+              style={{ lineHeight: 1.5 }}
+            >
+              {INVITATION_DATA.hosts.headingGu}
+            </h2>
+
+            <p className="hosts-stagger font-en-sans mt-1 text-[10px] font-semibold tracking-[0.2em] text-gold-dark uppercase sm:mt-1.5 sm:text-xs sm:tracking-[0.24em]">
+              {INVITATION_DATA.hosts.subtitleEn}
+            </p>
+
+            <LotusDivider className="my-4 max-w-[10rem] sm:my-5 sm:max-w-[12rem]" />
+
+            <ul className="mx-auto max-w-md space-y-2.5 sm:space-y-3.5">
+              {INVITATION_DATA.hosts.membersGu.map((member) => (
+                <li
+                  key={member}
+                  className="hosts-stagger font-guj-serif rounded-xl border border-gold/45 bg-cream/90 px-3 py-2 text-[0.95rem] font-medium text-ink shadow-[inset_0_1px_0_rgba(255,249,238,0.9),0_6px_16px_-10px_rgba(83,31,41,0.22)] sm:px-4 sm:py-2.5 sm:text-lg"
+                  style={{ lineHeight: 1.6 }}
+                >
+                  {member}
+                </li>
+              ))}
+            </ul>
+
+            <LotusDivider className="my-5 max-w-[10rem] sm:my-6 sm:max-w-[12rem]" tone="maroon" />
+
+            <p
+              className="hosts-stagger font-guj-serif text-xl font-bold text-maroon-deep sm:text-[1.75rem]"
+              style={{ lineHeight: 1.5 }}
+            >
+              {INVITATION_DATA.finalScreen.welcomeGu}
+            </p>
+            <p className="hosts-stagger font-en-sans mt-1 text-[10px] font-medium tracking-[0.2em] text-gold-dark uppercase sm:text-xs sm:tracking-[0.24em]">
+              {INVITATION_DATA.finalScreen.thankYouEn}
+            </p>
+
+            {/* Primary Actions: Direct WhatsApp Share Invitation & Google Maps */}
+            <div className="hosts-stagger mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                ref={shareBtnRef}
+                href={whatsappInvitationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share invitation directly on WhatsApp"
+                className="royal-btn-primary inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-gold bg-maroon px-6 py-2.5 text-xs font-semibold tracking-wider text-cream uppercase hover:bg-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-auto"
+              >
+                <Share2 className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                <span className="font-en-sans">{INVITATION_DATA.finalScreen.shareButtonEn}</span>
+                <ExternalLink className="h-3.5 w-3.5 text-gold-light/90" aria-hidden="true" />
+              </a>
+
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="royal-btn-secondary inline-flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-full border border-gold/80 bg-ivory/95 px-5 py-2.5 text-xs font-semibold tracking-wider text-maroon uppercase hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-auto"
+              >
+                <MapPin className="h-3.5 w-3.5 text-gold-dark" aria-hidden="true" />
+                <span className="font-en-sans">Google Maps</span>
+                <ExternalLink className="h-3 w-3 text-gold-dark" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

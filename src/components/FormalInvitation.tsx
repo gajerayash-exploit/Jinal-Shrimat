@@ -1,0 +1,170 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { animate, createScope, createTimeline, onScroll, stagger } from "animejs";
+import { IMAGE_ASSETS } from "@/data/assets";
+import { INVITATION_DATA } from "@/data/invitation";
+import { CinematicVideo } from "@/components/media/CinematicVideo";
+import { LotusDivider } from "@/components/ornaments/LotusDivider";
+import { JaaliOverlay } from "@/components/ornaments/JaaliOverlay";
+import { isMobileViewport, prefersReducedMotion } from "@/lib/motion";
+
+/**
+ * Section 04 — Formal Digital Invitation.
+ * Showcases `scene-5.mp4` (3D floating handmade ivory parchment card with roses,
+ * marigolds & golden light sweep) framed inside a lush desktop palace backdrop with
+ * 3D perspective parchment unfold and blur-to-sharp staggered text reveals.
+ */
+export function FormalInvitation() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root || prefersReducedMotion()) return;
+
+    const mobile = isMobileViewport();
+
+    const scope = createScope({ root }).add(() => {
+      const tl = createTimeline({
+        defaults: { ease: "outCubic" },
+        autoplay: onScroll({
+          target: root,
+          enter: "bottom-=80 top",
+          repeat: false,
+        }),
+      });
+
+      tl.add(".invitation-stage", {
+        opacity: [0, 1],
+        scale: [0.93, 1],
+        translateY: [mobile ? 18 : 34, 0],
+        rotateX: mobile ? [0, 0] : [7, 0],
+        duration: 950,
+      }).add(
+        ".invitation-line",
+        {
+          opacity: [0, 1],
+          translateY: [14, 0],
+          filter: ["blur(4px)", "blur(0px)"],
+          duration: 700,
+          delay: stagger(110),
+        },
+        "-=550"
+      );
+
+      if (!mobile) {
+        animate(".invitation-scroll-float", {
+          translateY: [18, -18],
+          ease: "linear",
+          autoplay: onScroll({
+            target: root,
+            enter: "bottom top",
+            leave: "top bottom",
+            sync: 0.7,
+          }),
+        });
+      }
+    });
+
+    return () => scope.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="invitation"
+      aria-labelledby="formal-invitation-heading"
+      className="ivory-royal-bg relative overflow-hidden py-10 sm:py-22"
+      style={{ perspective: "1200px" }}
+    >
+      {/* Desktop Ambient Architectural Surround */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
+        <Image
+          src={IMAGE_ASSETS.palaceAlcove}
+          alt=""
+          fill
+          loading="lazy"
+          sizes="100vw"
+          className="scale-105 object-cover opacity-15 blur-md"
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,237,223,0.5)_0%,rgba(245,237,223,0.92)_75%)]" />
+      </div>
+
+      <JaaliOverlay opacity={0.045} />
+
+      <div className="relative z-10 mx-auto max-w-5xl px-3 sm:px-6">
+        {/* Proportional 9:16 Cinema Parchment Card Stage */}
+        <div className="invitation-stage invitation-scroll-float royal-video-frame relative mx-auto flex min-h-[560px] w-full max-w-[460px] items-center justify-center overflow-hidden rounded-3xl border-2 border-gold/70 bg-cream will-change-transform sm:min-h-[760px] sm:max-w-[520px]">
+          <CinematicVideo
+            assetKey="formalInvitation"
+            objectPosition="center center"
+            className="pointer-events-none absolute inset-0 z-0"
+          />
+
+          {/* Diagonal soft gold light sweep overlay */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+            <div className="animate-light-sweep absolute inset-y-0 w-36 bg-gradient-to-r from-transparent via-gold-light/18 to-transparent" />
+          </div>
+
+          {/* Feathered warm ivory veil inside the carved parchment center */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-3.5 inset-y-10 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(255,249,238,0.93)_0%,rgba(255,249,238,0.82)_68%,rgba(255,249,238,0.1)_100%)] sm:inset-x-10 sm:inset-y-20"
+          />
+
+          {/* Safe inset keeping Gujarati text cleanly inside the floral arch */}
+          <div className="relative z-20 mx-auto w-full px-5 py-14 text-center sm:px-14 sm:py-28">
+            <p
+              id="formal-invitation-heading"
+              className="invitation-line font-en-sans text-[10px] font-semibold tracking-[0.24em] text-maroon uppercase sm:text-xs sm:tracking-[0.26em]"
+            >
+              {INVITATION_DATA.formalInvitation.headingEn}
+            </p>
+
+            <LotusDivider className="my-4 max-w-[10rem] sm:my-5 sm:max-w-[12rem]" />
+
+            <div className="space-y-2 sm:space-y-3">
+              {INVITATION_DATA.formalInvitation.paragraph1Gu.map((line) => (
+                <p
+                  key={line}
+                  className="invitation-line font-guj-serif text-[1.02rem] font-medium text-ink sm:text-xl"
+                  style={{ lineHeight: 1.85 }}
+                >
+                  {line}
+                </p>
+              ))}
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="invitation-line my-4 flex items-center justify-center gap-2.5 sm:my-5"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+              <span className="h-2 w-2 rounded-full bg-maroon/80" />
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+            </div>
+
+            <div className="space-y-2 sm:space-y-3">
+              {INVITATION_DATA.formalInvitation.paragraph2Gu.map((line) => (
+                <p
+                  key={line}
+                  className="invitation-line font-guj-sans text-[0.95rem] font-medium text-maroon-deep sm:text-lg"
+                  style={{ lineHeight: 1.85 }}
+                >
+                  {line}
+                </p>
+              ))}
+            </div>
+
+            <LotusDivider className="my-5 max-w-[10rem] sm:my-6 sm:max-w-[12rem]" tone="maroon" />
+
+            <p className="invitation-line font-en-serif mx-auto max-w-sm text-sm italic leading-relaxed text-sage sm:text-lg">
+              {INVITATION_DATA.formalInvitation.translationEn}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
