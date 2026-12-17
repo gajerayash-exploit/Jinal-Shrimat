@@ -4,7 +4,7 @@
  * against the original invitation card image (content/Gemini_Generated_Image_ea247e71f81609d1.png).
  */
 
-export const mapsPlaceUrl = "PASTE_VERIFIED_GOOGLE_MAPS_URL_HERE";
+export const mapsPlaceUrl = "https://maps.app.goo.gl/HeMx9jbfUJXd8WNJ7?g_st=ac";
 
 export interface EventTimingConfig {
   /** ISO calendar date in YYYY-MM-DD format (event timezone). */
@@ -398,38 +398,22 @@ export function buildWhatsAppInvitationMessage(liveUrl?: string): string {
   const lines = [
     "✨ *SHRIMANT SANSKAR INVITATION* ✨",
     "_A Beautiful New Beginning_",
-    "━━━━━━━━━━━━━━━━━━━━",
     "",
-    "With the grace of our family deity and immense joy, we warmly invite you and your family to bless",
-    "",
-    `🌸 *${INVITATION_DATA.honouree.en}* (W/o Jenil Vanpariya)`,
+    `You are warmly invited to bless *${INVITATION_DATA.honouree.en}* (W/o Jenil Vanpariya).`,
     "",
     "📅 *Date:* Sunday, 10 January 2027",
     "🪔 *Tithi:* Samvat 2083, Posh Sud 3",
-    `🕰️ *Shubh Muhurat:* ${EVENT_TIMING.ceremonyTimeLabelGu}`,
-    `🍽️ *Bhojan Samarambh:* ${EVENT_TIMING.bhojanTimeLabelEn}`,
+    `🕰️ *Muhurat:* ${EVENT_TIMING.ceremonyTimeLabelGu}`,
+    `🍽️ *Bhojan:* ${EVENT_TIMING.bhojanTimeLabelEn}`,
+    "📍 *Venue:* Speed Well Party Plot, 150 Feet Ring Road, Rajkot",
     "",
-    "📍 *Venue:*",
-    "Speed Well Party Plot",
-    "150 Feet Ring Road, Rajkot, Gujarat",
-    "",
-    "🤍 *With Love & Blessings From:*",
-    "• Ashokbhai Mohanbhai Vanpariya",
-    "• Ilaben Ashokbhai Vanpariya",
-    "• Jenilbhai Ashokbhai Vanpariya",
-    "• Vasu Ashokbhai Vanpariya",
+    "🤍 *With Love & Blessings:*",
+    "Ashokbhai, Ilaben, Jenilbhai & Vasu Vanpariya",
   ];
 
   if (cleanUrl) {
-    lines.push(
-      "",
-      "━━━━━━━━━━━━━━━━━━━━",
-      "✨ *Open Your Digital Invitation:*",
-      cleanUrl
-    );
+    lines.push("", "✨ *Open Digital Invitation:*", cleanUrl);
   }
-
-  lines.push("", "_Your presence and blessings are our greatest joy._ 🙏");
 
   return lines.join("\n");
 }

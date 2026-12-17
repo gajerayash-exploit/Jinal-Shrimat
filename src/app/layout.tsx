@@ -53,6 +53,9 @@ const resolvedSiteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolvedSiteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: "Jinal's Shrimant Sanskar | 10 January 2027",
   description:
     "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમાંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
@@ -69,12 +72,14 @@ export const metadata: Metadata = {
     title: "Jinal's Shrimant Sanskar | 10 January 2027",
     description:
       "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમાંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
+    url: "/",
     type: "website",
     locale: "gu_IN",
     siteName: "Jinal Shrimant — A Beautiful New Beginning",
     images: [
       {
-        url: "/images/whatsapp-og-card.jpg",
+        url: "/images/whatsapp-og-card.jpg?v=2",
+        secureUrl: "/images/whatsapp-og-card.jpg?v=2",
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -87,7 +92,7 @@ export const metadata: Metadata = {
     title: "Jinal's Shrimant Sanskar | 10 January 2027",
     description:
       "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમાંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
-    images: ["/images/whatsapp-og-card.jpg"],
+    images: ["/images/whatsapp-og-card.jpg?v=2"],
   },
 };
 
