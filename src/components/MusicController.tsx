@@ -13,17 +13,42 @@ export interface MusicControllerHandle {
 interface SynthNodes {
   ctx: AudioContext;
   masterGain: GainNode;
-  stopAll: () => void;
+  stopAll: (immediate?: boolean) => void;
 }
 
 const SOUNDTRACK_SOURCES = [
-  VIDEO_ASSETS.formalInvitation.src,
   VIDEO_ASSETS.hosts.src,
   VIDEO_ASSETS.blessings.src,
+  VIDEO_ASSETS.formalInvitation.src,
 ];
 
 const TARGET_VOLUME = 0.55;
 const CROSSFADE_SEC = 1.4;
+
+/**
+ * Use single-deck sequential playback on iOS & touch-primary mobile browsers:
+ * - Avoids downloading a second HD MP4 concurrently on mobile data.
+ * - Prevents iOS Safari from blocking `deckB.play()` inside a timer outside user gesture.
+ */
+function shouldUseSingleDeckMode(): boolean {
+  if (typeof window === "undefined") return false;
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (typeof navigator !== "undefined" &&
+      navigator.platform === "MacIntel" &&
+      navigator.maxTouchPoints > 1);
+  return isIOS || window.matchMedia("(pointer: coarse)").matches;
+}
+
+function releaseAudioElement(audio: HTMLAudioElement | null): void {
+  if (!audio) return;
+  audio.onended = null;
+  audio.pause();
+  audio.volume = 0;
+  audio.removeAttribute("src");
+  audio.load();
+}
 
 /**
  * Fallback Indian classical Raag Bhupali harmonic synth if HTMLAudioElement playback fails.
@@ -64,24 +89,36 @@ function createRaagFallback(): SynthNodes | null {
 
   masterGain.gain.exponentialRampToValueAtTime(0.075, ctx.currentTime + 1.2);
 
-  const stopAll = () => {
+  let stopTimeoutId: number | null = null;
+
+  const teardownNow = () => {
+    if (stopTimeoutId !== null) {
+      window.clearTimeout(stopTimeoutId);
+      stopTimeoutId = null;
+    }
+    oscillators.forEach((osc) => {
+      try {
+        osc.stop();
+      } catch {
+        // ignore already stopped
+      }
+    });
+    ctx.close().catch(() => undefined);
+  };
+
+  const stopAll = (immediate = false) => {
+    if (immediate) {
+      teardownNow();
+      return;
+    }
     try {
       const now = ctx.currentTime;
       masterGain.gain.cancelScheduledValues(now);
       masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
       masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-      window.setTimeout(() => {
-        oscillators.forEach((osc) => {
-          try {
-            osc.stop();
-          } catch {
-            // ignore already stopped
-          }
-        });
-        ctx.close().catch(() => undefined);
-      }, 400);
+      stopTimeoutId = window.setTimeout(teardownNow, 400);
     } catch {
-      ctx.close().catch(() => undefined);
+      teardownNow();
     }
   };
 
@@ -90,14 +127,16 @@ function createRaagFallback(): SynthNodes | null {
 
 /**
  * Accessible user-controlled Indian classical background music player.
- * Uses a dual-deck crossfading HTMLAudioElement engine streaming the studio-grade
- * bansuri/santoor/tanpura AAC tracks from our ceremonial scenes (or a custom MP3 if configured).
+ * Uses a dual-deck crossfading engine on desktop and an iOS-safe single unlocked deck
+ * on smartphones streaming studio bansuri/santoor/tanpura AAC tracks (or a custom MP3).
  * Never autoplays on page load; starts strictly on guest interaction.
  */
 export const MusicController = forwardRef<MusicControllerHandle>(function MusicController(_, ref) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   const playingRef = useRef(false);
+  const startingRef = useRef(false);
+  const singleDeckRef = useRef(false);
   const deckARef = useRef<HTMLAudioElement | null>(null);
   const deckBRef = useRef<HTMLAudioElement | null>(null);
   const activeDeckRef = useRef<"A" | "B">("A");
@@ -114,25 +153,30 @@ export const MusicController = forwardRef<MusicControllerHandle>(function MusicC
     }
   }, []);
 
-  const stopMusic = useCallback(() => {
-    playingRef.current = false;
-    crossfadingRef.current = false;
-    cancelFadeRaf();
+  const stopMusic = useCallback(
+    (immediate = false) => {
+      playingRef.current = false;
+      startingRef.current = false;
+      crossfadingRef.current = false;
+      cancelFadeRaf();
 
-    [deckARef.current, deckBRef.current, customAudioRef.current].forEach((audio) => {
-      if (audio) {
-        audio.pause();
-        audio.volume = 0;
+      [deckARef.current, deckBRef.current, customAudioRef.current].forEach((audio) => {
+        if (audio) {
+          audio.onended = null;
+          audio.pause();
+          audio.volume = 0;
+        }
+      });
+
+      if (synthRef.current) {
+        synthRef.current.stopAll(immediate);
+        synthRef.current = null;
       }
-    });
 
-    if (synthRef.current) {
-      synthRef.current.stopAll();
-      synthRef.current = null;
-    }
-
-    setIsPlaying(false);
-  }, [cancelFadeRaf]);
+      setIsPlaying(false);
+    },
+    [cancelFadeRaf]
+  );
 
   const fadeVolume = useCallback(
     (
@@ -156,6 +200,7 @@ export const MusicController = forwardRef<MusicControllerHandle>(function MusicC
           rafRef.current = window.requestAnimationFrame(step);
         } else {
           if (outgoing) {
+            outgoing.onended = null;
             outgoing.pause();
             outgoing.currentTime = 0;
           }
@@ -169,7 +214,7 @@ export const MusicController = forwardRef<MusicControllerHandle>(function MusicC
   );
 
   const triggerNextCrossfade = useCallback(() => {
-    if (!playingRef.current || crossfadingRef.current) return;
+    if (!playingRef.current || crossfadingRef.current || singleDeckRef.current) return;
     const outgoing = activeDeckRef.current === "A" ? deckARef.current : deckBRef.current;
     const incoming = activeDeckRef.current === "A" ? deckBRef.current : deckARef.current;
     if (!outgoing || !incoming) return;
@@ -181,6 +226,7 @@ export const MusicController = forwardRef<MusicControllerHandle>(function MusicC
     incoming.src = SOUNDTRACK_SOURCES[nextIdx];
     incoming.currentTime = 0;
     incoming.volume = 0;
+    incoming.onended = () => triggerNextCrossfade();
 
     incoming
       .play()
@@ -196,67 +242,95 @@ export const MusicController = forwardRef<MusicControllerHandle>(function MusicC
   }, [fadeVolume]);
 
   const startMusic = useCallback(async () => {
-    if (playingRef.current) return;
+    if (playingRef.current || startingRef.current) return;
+    startingRef.current = true;
     const customUrl = INVITATION_DATA.audio.customAudioUrl;
 
-    if (customUrl) {
-      try {
-        if (!customAudioRef.current) {
-          const el = new Audio(customUrl);
-          el.loop = true;
-          el.volume = 0;
-          customAudioRef.current = el;
+    try {
+      if (customUrl) {
+        try {
+          if (!customAudioRef.current) {
+            const el = new Audio(customUrl);
+            el.loop = true;
+            el.volume = 0;
+            customAudioRef.current = el;
+          }
+          playingRef.current = true;
+          await customAudioRef.current.play();
+          fadeVolume(null, customAudioRef.current, 900);
+          setIsPlaying(true);
+          return;
+        } catch {
+          playingRef.current = false;
         }
+      }
+
+      const isSingleDeck = shouldUseSingleDeckMode();
+      singleDeckRef.current = isSingleDeck;
+
+      try {
+        if (!deckARef.current) {
+          deckARef.current = new Audio();
+          deckARef.current.preload = "auto";
+        }
+        if (!isSingleDeck && !deckBRef.current) {
+          deckBRef.current = new Audio();
+          deckBRef.current.preload = "auto";
+        }
+
+        const activeDeck = isSingleDeck
+          ? deckARef.current
+          : activeDeckRef.current === "A"
+            ? deckARef.current
+            : deckBRef.current!;
+
+        activeDeck.src = SOUNDTRACK_SOURCES[trackIndexRef.current];
+        activeDeck.currentTime = 0;
+        activeDeck.volume = isSingleDeck ? TARGET_VOLUME : 0;
+
+        if (isSingleDeck) {
+          activeDeckRef.current = "A";
+          activeDeck.onended = () => {
+            if (!playingRef.current) return;
+            const nextIdx = (trackIndexRef.current + 1) % SOUNDTRACK_SOURCES.length;
+            trackIndexRef.current = nextIdx;
+            activeDeck.src = SOUNDTRACK_SOURCES[nextIdx];
+            activeDeck.currentTime = 0;
+            void activeDeck.play().catch(() => undefined);
+          };
+        } else {
+          activeDeck.onended = () => triggerNextCrossfade();
+        }
+
         playingRef.current = true;
-        await customAudioRef.current.play();
-        fadeVolume(null, customAudioRef.current, 900);
+        await activeDeck.play();
+        if (!isSingleDeck) {
+          fadeVolume(null, activeDeck, 1000);
+        }
         setIsPlaying(true);
         return;
       } catch {
         playingRef.current = false;
       }
-    }
 
-    // Initialize dual crossfading HTMLAudioElement decks
-    try {
-      if (!deckARef.current) {
-        deckARef.current = new Audio();
-        deckARef.current.preload = "auto";
+      // Web Audio Raag Bhupali fallback
+      const synth = createRaagFallback();
+      if (synth) {
+        if (synth.ctx.state === "suspended") {
+          await synth.ctx.resume();
+        }
+        synthRef.current = synth;
+        playingRef.current = true;
+        setIsPlaying(true);
       }
-      if (!deckBRef.current) {
-        deckBRef.current = new Audio();
-        deckBRef.current.preload = "auto";
-      }
-
-      const activeDeck = activeDeckRef.current === "A" ? deckARef.current : deckBRef.current;
-      activeDeck.src = SOUNDTRACK_SOURCES[trackIndexRef.current];
-      activeDeck.currentTime = 0;
-      activeDeck.volume = 0;
-
-      playingRef.current = true;
-      await activeDeck.play();
-      fadeVolume(null, activeDeck, 1000);
-      setIsPlaying(true);
-      return;
-    } catch {
-      playingRef.current = false;
+    } finally {
+      startingRef.current = false;
     }
+  }, [fadeVolume, triggerNextCrossfade]);
 
-    // Web Audio Raag Bhupali fallback
-    const synth = createRaagFallback();
-    if (synth) {
-      if (synth.ctx.state === "suspended") {
-        await synth.ctx.resume();
-      }
-      synthRef.current = synth;
-      playingRef.current = true;
-      setIsPlaying(true);
-    }
-  }, [fadeVolume]);
-
-  // Monitor playback time on the active deck to trigger smooth crossfades before track end
+  // Monitor playback time on desktop dual-deck mode to trigger smooth crossfades before track end
   useEffect(() => {
-    if (!isPlaying || INVITATION_DATA.audio.customAudioUrl) return;
+    if (!isPlaying || INVITATION_DATA.audio.customAudioUrl || singleDeckRef.current) return;
 
     const interval = window.setInterval(() => {
       if (!playingRef.current || crossfadingRef.current) return;
@@ -273,11 +347,21 @@ export const MusicController = forwardRef<MusicControllerHandle>(function MusicC
     return () => window.clearInterval(interval);
   }, [isPlaying, triggerNextCrossfade]);
 
-  useImperativeHandle(ref, () => ({ startMusic, stopMusic }), [startMusic, stopMusic]);
+  useImperativeHandle(
+    ref,
+    () => ({
+      startMusic,
+      stopMusic: () => stopMusic(false),
+    }),
+    [startMusic, stopMusic]
+  );
 
   useEffect(() => {
     return () => {
-      stopMusic();
+      stopMusic(true);
+      releaseAudioElement(deckARef.current);
+      releaseAudioElement(deckBRef.current);
+      releaseAudioElement(customAudioRef.current);
       deckARef.current = null;
       deckBRef.current = null;
       customAudioRef.current = null;
@@ -286,7 +370,7 @@ export const MusicController = forwardRef<MusicControllerHandle>(function MusicC
 
   const toggleAudio = () => {
     if (isPlaying) {
-      stopMusic();
+      stopMusic(false);
     } else {
       void startMusic();
     }

@@ -134,27 +134,48 @@ export function CinematicVideo({
       setVideoReady(true);
     }
 
-    let retryArmed = false;
+    let cancelled = false;
+    let cleanupUnlock: (() => void) | null = null;
+
+    const removeUnlockListeners = () => {
+      cleanupUnlock?.();
+      cleanupUnlock = null;
+    };
 
     const attemptPlay = () => {
+      if (cancelled) return;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
           .then(() => {
-            setVideoReady(true);
+            if (!cancelled) {
+              setVideoReady(true);
+            }
           })
           .catch(() => {
-            if (!retryArmed) {
-              retryArmed = true;
-              const unlock = () => {
-                retryArmed = false;
-                if (active && isVisible) {
-                  void video.play().then(() => setVideoReady(true)).catch(() => {});
-                }
-              };
-              window.addEventListener("touchstart", unlock, { once: true, passive: true });
-              window.addEventListener("pointerdown", unlock, { once: true, passive: true });
-            }
+            if (cancelled || cleanupUnlock) return;
+
+            const unlock = () => {
+              removeUnlockListeners();
+              if (cancelled || !active || !isVisible) return;
+              const retryPromise = video.play();
+              if (retryPromise && typeof retryPromise.then === "function") {
+                void retryPromise
+                  .then(() => {
+                    if (!cancelled) {
+                      setVideoReady(true);
+                    }
+                  })
+                  .catch(() => {});
+              }
+            };
+
+            window.addEventListener("touchstart", unlock, { passive: true });
+            window.addEventListener("pointerdown", unlock, { passive: true });
+            cleanupUnlock = () => {
+              window.removeEventListener("touchstart", unlock);
+              window.removeEventListener("pointerdown", unlock);
+            };
           });
       }
     };
@@ -173,6 +194,8 @@ export function CinematicVideo({
     }
 
     return () => {
+      cancelled = true;
+      removeUnlockListeners();
       document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [active, isVisible, shouldLoad, matchesViewport, useStaticFallback]);

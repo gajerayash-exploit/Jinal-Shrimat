@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { animate, createScope } from "animejs";
 import { isMobileViewport, prefersReducedMotion } from "@/lib/motion";
 
@@ -60,7 +60,7 @@ export function AmbientParticles({ density = "opening", className = "" }: Ambien
         ? 8
         : PARTICLES.length;
 
-  const visibleParticles = PARTICLES.slice(0, maxCount);
+  const visibleParticles = useMemo(() => PARTICLES.slice(0, maxCount), [maxCount]);
 
   useEffect(() => {
     const root = containerRef.current;

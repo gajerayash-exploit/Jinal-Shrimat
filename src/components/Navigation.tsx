@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, Sparkles, X } from "lucide-react";
 import { INVITATION_DATA } from "@/data/invitation";
@@ -16,6 +16,7 @@ interface NavigationProps {
  * (highlighting #hero at the top of the page), replay-opening button, and a unified mobile bar.
  */
 export function Navigation({ visible, onReplayOpening }: NavigationProps) {
+  const headerRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string>("hero");
   const [scrolled, setScrolled] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
@@ -23,6 +24,31 @@ export function Navigation({ visible, onReplayOpening }: NavigationProps) {
 
   const enabledFutureRoutes = INVITATION_DATA.futureRoutes.filter((r) => r.enabled);
   const isNavVisible = isAtTop || mobileMenuOpen;
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handlePointerDownOutside = (event: PointerEvent) => {
+      const header = headerRef.current;
+      if (header && !header.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDownOutside);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDownOutside);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     if (!visible) return;
@@ -85,6 +111,7 @@ export function Navigation({ visible, onReplayOpening }: NavigationProps) {
 
   return (
     <header
+      ref={headerRef}
       aria-hidden={!isNavVisible}
       inert={!isNavVisible}
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-700 ease-in-out motion-reduce:transition-none ${

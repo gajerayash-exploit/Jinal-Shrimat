@@ -40,11 +40,17 @@ export function InvitationExperience() {
   useEffect(() => {
     if (!isOpened) {
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+      document.documentElement.style.overscrollBehavior = "none";
     } else {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      document.documentElement.style.overscrollBehavior = "";
     }
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      document.documentElement.style.overscrollBehavior = "";
     };
   }, [isOpened]);
 
@@ -56,7 +62,7 @@ export function InvitationExperience() {
     setHeroRevealed(true);
   };
 
-  const handleEnterInvitation = (withMusic: boolean) => {
+  const handleEnterInvitation = (_withMusic: boolean) => {
     setHeroRevealed(true);
     setIsOpened(true);
     try {
@@ -64,10 +70,7 @@ export function InvitationExperience() {
     } catch {
       // ignore storage errors
     }
-    if (withMusic) {
-      void musicRef.current?.startMusic();
-    }
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    window.scrollTo(0, 0);
   };
 
   const handleReplayOpening = () => {
@@ -78,7 +81,7 @@ export function InvitationExperience() {
     } catch {
       // ignore storage errors
     }
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    window.scrollTo(0, 0);
   };
 
   return (
