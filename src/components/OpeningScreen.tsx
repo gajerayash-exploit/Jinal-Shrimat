@@ -249,66 +249,74 @@ export function OpeningScreen({
       </div>
 
       {/* Opening Cover Content Layer */}
-      <div className="opening-cover-layer relative z-10 flex min-h-[100dvh] w-full items-center justify-center overflow-y-auto overflow-x-hidden">
+      <div className="opening-cover-layer relative z-10 flex h-[100dvh] max-h-[100dvh] w-full items-center justify-center overflow-hidden">
         <AmbientParticles density="opening" />
 
-        {/* MOBILE EXPERIENCE (< 768px): Unobstructed 9:16 Video + Graceful Frosted Bottom Card */}
-        <div className="relative flex min-h-[100dvh] w-full flex-col justify-end overflow-hidden md:hidden">
-          <CinematicVideo
-            assetKey="opening"
-            active={!isOpen && !exiting}
-            priority={true}
-            objectPosition="center top"
-            className="pointer-events-none absolute inset-0 z-0"
-          />
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,transparent_52%,rgba(245,237,223,0.68)_78%,rgba(245,237,223,0.92)_100%)]"
-          />
-
-          <div className="pb-safe relative z-20 mx-3 mb-4 rounded-3xl border border-gold/70 bg-cream/88 px-4 py-4 text-center shadow-[0_20px_48px_-14px_rgba(83,31,41,0.38)] backdrop-blur-md sm:mx-4 sm:mb-5 sm:px-5 sm:py-5">
+        {/* MOBILE EXPERIENCE (< 768px): Sculpted Unobstructed 9:16 Jharokha Video Stage + Compact Top/Bottom Royal Chrome */}
+        <div className="pt-safe pb-safe relative flex h-[100dvh] w-full flex-col items-center justify-between overflow-hidden px-3 md:hidden">
+          {/* Top Compact Sacred Header */}
+          <div className="shrink-0 pt-1 text-center">
             <p
-              className="opening-card-stagger font-guj-serif text-lg font-bold tracking-wide text-maroon-deep sm:text-xl"
-              style={{ lineHeight: 1.5 }}
+              className="opening-card-stagger font-guj-serif text-[1.1rem] font-bold tracking-wide text-maroon-deep sm:text-xl"
+              style={{ lineHeight: 1.4 }}
             >
               {INVITATION_DATA.opening.mantraGu}
             </p>
-
-            <p className="opening-card-stagger font-en-sans mt-1 text-[10px] font-semibold tracking-[0.24em] text-gold-dark uppercase">
+            <p className="opening-card-stagger font-en-sans mt-0.5 text-[9px] font-semibold tracking-[0.26em] text-gold-dark uppercase">
               {INVITATION_DATA.occasion.en}
             </p>
+          </div>
 
-            <div className="opening-card-stagger mt-3.5 flex flex-col items-center gap-1.5 sm:mt-4 sm:gap-2">
-              <button
-                ref={mobileBtnRef}
-                type="button"
-                onClick={() => handleAction(true)}
-                className="royal-btn-primary group relative inline-flex min-h-[48px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-full border border-gold bg-maroon px-5 py-2 text-cream hover:bg-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:min-h-[52px] sm:px-6 sm:py-2.5"
-              >
-                <span
-                  aria-hidden="true"
-                  className="animate-light-sweep pointer-events-none absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-gold-light/35 to-transparent"
+          {/* Centerpiece Unobstructed Arched Video Stage (Ganesha + Glowing Brass Diya) */}
+          <div className="opening-media-reveal relative my-2 flex min-h-0 w-full flex-1 items-center justify-center">
+            <div className="royal-video-frame relative aspect-[9/16] h-full max-h-[min(68dvh,640px)] max-w-[min(92vw,370px)] overflow-hidden rounded-t-[160px] rounded-b-3xl border-2 border-gold/75 bg-cream p-1.5">
+              <div className="relative h-full w-full overflow-hidden rounded-t-[152px] rounded-b-2xl">
+                <CinematicVideo
+                  assetKey="opening"
+                  viewport="mobile"
+                  active={!isOpen && !exiting}
+                  priority={true}
+                  objectPosition="center center"
+                  className="pointer-events-none absolute inset-0 z-0"
                 />
-                <span className="font-guj-serif relative flex items-center gap-2 text-base font-semibold tracking-wide text-cream sm:text-lg">
-                  <Sparkles className="h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
-                  <span>{INVITATION_DATA.opening.openButtonGu}</span>
-                  <Sparkles className="h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
-                </span>
-                <span className="font-en-sans relative mt-0.5 text-[10px] font-medium tracking-[0.26em] text-gold-light uppercase">
-                  {INVITATION_DATA.opening.openButtonEn}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleAction(false)}
-                className="font-guj-sans inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-maroon/85 hover:bg-ivory/80 hover:text-maroon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-              >
-                <VolumeX className="h-3.5 w-3.5 shrink-0 text-gold-dark" aria-hidden="true" />
-                <span>{INVITATION_DATA.opening.silentContinueGu}</span>
-              </button>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-deep/12 via-transparent to-transparent"
+                />
+              </div>
             </div>
+          </div>
+
+          {/* Bottom Compact Royal CTA Dock */}
+          <div className="opening-card-stagger flex w-full max-w-xs shrink-0 flex-col items-center gap-1.5 pb-1">
+            <button
+              ref={mobileBtnRef}
+              type="button"
+              onClick={() => handleAction(true)}
+              className="royal-btn-primary group relative inline-flex min-h-[48px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-full border border-gold bg-maroon px-5 py-2 text-cream hover:bg-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:min-h-[52px] sm:px-6 sm:py-2.5"
+            >
+              <span
+                aria-hidden="true"
+                className="animate-light-sweep pointer-events-none absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-gold-light/35 to-transparent"
+              />
+              <span className="font-guj-serif relative flex items-center gap-2 text-base font-semibold tracking-wide text-cream sm:text-lg">
+                <Sparkles className="h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
+                <span>{INVITATION_DATA.opening.openButtonGu}</span>
+                <Sparkles className="h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
+              </span>
+              <span className="font-en-sans relative mt-0.5 text-[10px] font-medium tracking-[0.26em] text-gold-light uppercase">
+                {INVITATION_DATA.opening.openButtonEn}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleAction(false)}
+              className="font-guj-sans inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-maroon/85 hover:bg-ivory/80 hover:text-maroon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <VolumeX className="h-3.5 w-3.5 shrink-0 text-gold-dark" aria-hidden="true" />
+              <span>{INVITATION_DATA.opening.silentContinueGu}</span>
+            </button>
           </div>
         </div>
 
@@ -319,6 +327,7 @@ export function OpeningScreen({
               <div className="relative h-full w-full overflow-hidden rounded-t-[180px] rounded-b-2xl">
                 <CinematicVideo
                   assetKey="opening"
+                  viewport="desktop"
                   active={!isOpen && !exiting}
                   priority={true}
                   objectPosition="center center"

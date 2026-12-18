@@ -122,6 +122,7 @@ export function MainHero({ isOpened }: MainHeroProps) {
         <div className="hero-scroll-zoom absolute inset-0 will-change-transform">
           <CinematicVideo
             assetKey="hero"
+            viewport="mobile"
             active={isOpened}
             priority={true}
             objectPosition="center top"
@@ -129,14 +130,14 @@ export function MainHero({ isOpened }: MainHeroProps) {
           />
         </div>
         {/* Keep upper marigold toran vivid while giving centered card clean contrast */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(245,237,223,0.12)_0%,rgba(245,237,223,0.45)_34%,rgba(245,237,223,0.58)_76%,rgba(245,237,223,0.88)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(245,237,223,0.06)_0%,rgba(245,237,223,0.3)_34%,rgba(245,237,223,0.46)_76%,rgba(245,237,223,0.82)_100%)]" />
       </div>
 
       <JaaliOverlay opacity={0.05} />
       <AmbientParticles density="hero" className="z-10" />
 
       {/* MOBILE FOREGROUND CARD (< 768px) */}
-      <div className="relative z-20 mx-3 mt-8 w-full max-w-md rounded-3xl border border-gold/65 bg-cream/86 px-4 py-6 text-center shadow-[0_24px_54px_-16px_rgba(83,31,41,0.34)] backdrop-blur-xs sm:mx-4 sm:mt-12 sm:px-6 sm:py-7 md:hidden">
+      <div className="relative z-20 mx-3 mt-8 w-full max-w-md rounded-3xl border border-gold/65 bg-cream/82 px-4 py-6 text-center shadow-[0_24px_54px_-16px_rgba(83,31,41,0.34)] backdrop-blur-xs sm:mx-4 sm:mt-12 sm:px-6 sm:py-7 md:hidden">
         <p className="hero-occasion font-en-sans text-[10px] font-semibold tracking-[0.26em] text-gold-dark uppercase">
           ॥ શ્રી ગણેશાય નમઃ ॥
         </p>
@@ -265,6 +266,7 @@ export function MainHero({ isOpened }: MainHeroProps) {
             <div className="hero-scroll-zoom relative h-full w-full overflow-hidden rounded-t-[180px] rounded-b-2xl will-change-transform">
               <CinematicVideo
                 assetKey="hero"
+                viewport="desktop"
                 active={isOpened}
                 priority={true}
                 objectPosition="center top"

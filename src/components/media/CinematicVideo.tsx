@@ -11,14 +11,15 @@ interface CinematicVideoProps {
   className?: string;
   objectPosition?: string;
   priority?: boolean;
+  viewport?: "mobile" | "desktop" | "all";
 }
 
 /**
  * Intelligent HTML5 Video background component:
- * - Lazy-loads src via IntersectionObserver for below-the-fold scenes.
- * - Pauses automatically when scrolled offscreen so all 7 videos never play concurrently.
- * - Falls back cleanly to a crisp poster image on Save-Data, reduced-motion, or load errors.
- * - Preserves natural 9:16 portrait aspect ratio without distortion.
+ * - Restricts duplicate responsive mounts via `viewport` so only the active screen layout downloads/decodes video.
+ * - Gates priority preloading on `active && matchesViewport` so below-cover scenes don't starve Section 01 on startup.
+ * - Uses native `autoPlay` + imperative `defaultMuted`/`muted`/`playsInline` + readyState/first-touch fallback for iOS/Android/WhatsApp WebView.
+ * - Lazy-loads below-the-fold scenes and pauses automatically when offscreen.
  */
 export function CinematicVideo({
   assetKey,
@@ -26,6 +27,7 @@ export function CinematicVideo({
   className = "",
   objectPosition = "center center",
   priority,
+  viewport = "all",
 }: CinematicVideoProps) {
   const asset = VIDEO_ASSETS[assetKey];
   const isPriority = priority ?? asset.priority;
@@ -33,8 +35,9 @@ export function CinematicVideo({
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const [shouldLoad, setShouldLoad] = useState(isPriority);
-  const [isVisible, setIsVisible] = useState(isPriority);
+  const [matchesViewport, setMatchesViewport] = useState(viewport === "all");
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [useStaticFallback, setUseStaticFallback] = useState(false);
 
@@ -45,9 +48,44 @@ export function CinematicVideo({
     }
   }, []);
 
+  // Track responsive viewport match so hidden mobile/desktop duplicates stay idle
+  useEffect(() => {
+    if (viewport === "all") {
+      setMatchesViewport(true);
+      return;
+    }
+
+    const query =
+      viewport === "desktop" ? "(min-width: 768px)" : "(max-width: 767.98px)";
+    const mql = window.matchMedia(query);
+
+    const syncMatch = () => {
+      const matched = mql.matches;
+      setMatchesViewport(matched);
+      if (!matched) {
+        setVideoReady(false);
+      }
+    };
+
+    syncMatch();
+    mql.addEventListener("change", syncMatch);
+    return () => mql.removeEventListener("change", syncMatch);
+  }, [viewport]);
+
   // Lazy-attach video src when approaching viewport + track visibility for play/pause
   useEffect(() => {
-    if (useStaticFallback) return;
+    if (useStaticFallback || !matchesViewport) return;
+
+    if (isPriority) {
+      if (active) {
+        setShouldLoad(true);
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+      return;
+    }
+
     const el = containerRef.current;
     if (!el) return;
 
@@ -68,38 +106,79 @@ export function CinematicVideo({
           setIsVisible(entry.isIntersecting);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.12 }
     );
 
-    if (!isPriority) {
-      loadObserver.observe(el);
-    }
+    loadObserver.observe(el);
     visibilityObserver.observe(el);
 
     return () => {
       loadObserver.disconnect();
       visibilityObserver.disconnect();
     };
-  }, [isPriority, useStaticFallback]);
+  }, [active, isPriority, matchesViewport, useStaticFallback]);
 
-  // Play only when both section-visible and `active`, pause otherwise
+  // Imperative muted/playsInline + readyState + first-touch & visibilitychange resilience
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !shouldLoad || useStaticFallback) return;
+    if (!video || !shouldLoad || !matchesViewport || useStaticFallback) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "true");
+
+    if (video.readyState >= 2) {
+      setVideoReady(true);
+    }
+
+    let retryArmed = false;
+
+    const attemptPlay = () => {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            setVideoReady(true);
+          })
+          .catch(() => {
+            if (!retryArmed) {
+              retryArmed = true;
+              const unlock = () => {
+                retryArmed = false;
+                if (active && isVisible) {
+                  void video.play().then(() => setVideoReady(true)).catch(() => {});
+                }
+              };
+              window.addEventListener("touchstart", unlock, { once: true, passive: true });
+              window.addEventListener("pointerdown", unlock, { once: true, passive: true });
+            }
+          });
+      }
+    };
+
+    const handleVisibility = () => {
+      if (!document.hidden && active && isVisible && video.paused) {
+        attemptPlay();
+      }
+    };
 
     if (active && isVisible) {
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          // Poster remains visible gracefully if browser blocks autoplay
-        });
-      }
+      attemptPlay();
+      document.addEventListener("visibilitychange", handleVisibility);
     } else if (!video.paused) {
       video.pause();
     }
-  }, [active, isVisible, shouldLoad, useStaticFallback]);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [active, isVisible, shouldLoad, matchesViewport, useStaticFallback]);
 
   const positionClass = className.includes("absolute") ? "" : "relative";
+  const showVideoElement = !useStaticFallback && matchesViewport && shouldLoad;
 
   return (
     <div
@@ -115,26 +194,32 @@ export function CinematicVideo({
         priority={isPriority}
         loading={isPriority ? "eager" : "lazy"}
         sizes="(max-width: 768px) 100vw, 520px"
-        className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
         style={{
           objectPosition,
-          opacity: videoReady && !useStaticFallback ? 0 : 1,
+          opacity: videoReady && showVideoElement ? 0 : 1,
         }}
       />
 
-      {!useStaticFallback && shouldLoad && (
+      {showVideoElement && (
         <video
           ref={videoRef}
           src={asset.src}
           poster={asset.poster}
+          autoPlay
           muted
           playsInline
           loop={asset.loop}
-          preload={isPriority ? "metadata" : "none"}
+          controls={false}
+          disablePictureInPicture
+          disableRemotePlayback
+          preload={isPriority ? "auto" : "metadata"}
           aria-hidden="true"
+          onLoadedData={() => setVideoReady(true)}
           onCanPlay={() => setVideoReady(true)}
+          onPlaying={() => setVideoReady(true)}
           onError={() => setUseStaticFallback(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
           style={{
             objectPosition,
             opacity: videoReady ? 1 : 0,

@@ -33,14 +33,23 @@ export function FamilyBlessings() {
         }),
       });
 
-      tl.add(".blessings-media-arch", {
-        opacity: [0, 1],
-        clipPath: [
-          "inset(10% 5% 10% 5% round 190px 190px 24px 24px)",
-          "inset(0% 0% 0% 0% round 190px 190px 24px 24px)",
-        ],
-        duration: 1000,
-      }).add(
+      tl.add(
+        ".blessings-media-arch",
+        mobile
+          ? {
+              opacity: [0, 1],
+              scale: [0.95, 1],
+              duration: 900,
+            }
+          : {
+              opacity: [0, 1],
+              clipPath: [
+                "inset(10% 5% 10% 5% round 190px 190px 24px 24px)",
+                "inset(0% 0% 0% 0% round 190px 190px 24px 24px)",
+              ],
+              duration: 1000,
+            }
+      ).add(
         ".blessings-stagger",
         {
           opacity: [0, 1],
@@ -75,21 +84,11 @@ export function FamilyBlessings() {
       aria-labelledby="blessings-heading"
       className="relative flex min-h-[82dvh] items-center overflow-hidden bg-ivory py-10 sm:py-20 md:min-h-0"
     >
-      {/* Mobile Background Video Layer (md:hidden) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 md:hidden">
-        <CinematicVideo
-          assetKey="blessings"
-          objectPosition="center center"
-          className="pointer-events-none absolute inset-0 z-0"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,249,238,0.88)_0%,rgba(245,237,223,0.78)_70%,rgba(245,237,223,0.94)_100%)]" />
-      </div>
-
       <div className="relative z-10 mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:items-stretch md:gap-6 lg:gap-12">
-          {/* Desktop Left Column: Uncropped 9:16 Scene 4 Video Arch */}
-          <div className="blessings-media-arch hidden will-change-transform md:col-span-5 md:flex md:justify-center">
-            <div className="royal-video-frame relative mx-auto h-full min-h-[500px] w-full max-w-[380px] overflow-hidden rounded-t-[190px] rounded-b-3xl border-2 border-gold/70 bg-cream p-2 lg:min-h-[620px]">
+          {/* Uncropped 9:16 Scene 4 Video Arch (Single mount across mobile & desktop) */}
+          <div className="blessings-media-arch flex justify-center will-change-transform md:col-span-5">
+            <div className="royal-video-frame relative mx-auto aspect-[9/16] h-[min(58dvh,460px)] w-auto max-w-full overflow-hidden rounded-t-[190px] rounded-b-3xl border-2 border-gold/70 bg-cream p-1.5 sm:p-2 md:aspect-auto md:h-full md:min-h-[500px] md:w-full md:max-w-[380px] lg:min-h-[620px]">
               <div className="blessings-scroll-zoom relative h-full w-full overflow-hidden rounded-t-[180px] rounded-b-2xl will-change-transform">
                 <CinematicVideo
                   assetKey="blessings"
@@ -104,11 +103,11 @@ export function FamilyBlessings() {
             </div>
           </div>
 
-          {/* Right Column (Full width on mobile): Editorial Blessings Card */}
+          {/* Right Column: Editorial Blessings Card */}
           <div className="md:col-span-7 md:flex">
             <OrnamentalFrame
               variant="parchment"
-              className="h-full w-full bg-cream/90 backdrop-blur-xs md:bg-cream"
+              className="h-full w-full bg-cream"
               innerClassName="flex flex-col items-center justify-center text-center"
             >
               <div className="blessings-stagger flex flex-col items-center">
