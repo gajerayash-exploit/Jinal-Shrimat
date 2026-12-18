@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import {
   Noto_Serif_Gujarati,
   Noto_Sans_Gujarati,
+  Rasa,
   Cormorant_Garamond,
   Montserrat,
 } from "next/font/google";
@@ -18,6 +19,13 @@ const notoSansGujarati = Noto_Sans_Gujarati({
   subsets: ["gujarati", "latin"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-noto-sans-gujarati",
+  display: "swap",
+});
+
+const rasaGujarati = Rasa({
+  subsets: ["gujarati", "latin"],
+  weight: ["600", "700"],
+  variable: "--font-rasa-gujarati",
   display: "swap",
 });
 
@@ -107,7 +115,7 @@ export default function RootLayout({
   return (
     <html
       lang="gu"
-      className={`${notoSerifGujarati.variable} ${notoSansGujarati.variable} ${cormorantGaramond.variable} ${montserrat.variable}`}
+      className={`${notoSerifGujarati.variable} ${notoSansGujarati.variable} ${rasaGujarati.variable} ${cormorantGaramond.variable} ${montserrat.variable}`}
     >
       <body className="min-h-screen antialiased bg-ivory text-ink selection:bg-gold/30 selection:text-maroon-deep">
         {children}

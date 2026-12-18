@@ -14,6 +14,7 @@
 
   --font-guj-serif: var(--font-noto-serif-gujarati), "Noto Serif Gujarati", Georgia, serif;
   --font-guj-sans: var(--font-noto-sans-gujarati), "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-guj-royal: var(--font-rasa-gujarati), "Rasa", Georgia, serif;
   --font-en-serif: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
   --font-en-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
 }

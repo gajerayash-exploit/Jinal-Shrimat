@@ -141,14 +141,36 @@ export function FamilyHosts() {
 
             <LotusDivider className="my-4 max-w-[10rem] sm:my-5 sm:max-w-[12rem]" />
 
-            <ul className="mx-auto max-w-md space-y-2.5 sm:space-y-3.5">
+            <ul className="mx-auto max-w-md space-y-3 sm:space-y-3.5">
               {INVITATION_DATA.hosts.membersGu.map((member) => (
                 <li
                   key={member}
-                  className="hosts-stagger font-guj-serif rounded-xl border border-gold/45 bg-cream/90 px-3 py-2 text-[0.95rem] font-medium text-ink shadow-[inset_0_1px_0_rgba(255,249,238,0.9),0_6px_16px_-10px_rgba(83,31,41,0.22)] sm:px-4 sm:py-2.5 sm:text-lg"
-                  style={{ lineHeight: 1.6 }}
+                  className="hosts-stagger relative overflow-hidden rounded-xl border border-gold/75 bg-[linear-gradient(135deg,rgba(255,249,238,0.98)_0%,rgba(245,237,223,0.92)_50%,rgba(255,249,238,0.98)_100%)] px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(197,161,106,0.32),0_10px_24px_-12px_rgba(83,31,41,0.34)] sm:px-5 sm:py-3"
                 >
-                  {member}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-gold/80 to-transparent"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-1 rounded-[9px] border border-gold/30"
+                  />
+                  <span className="relative flex items-center justify-center gap-2.5 sm:gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold ring-2 ring-gold/25"
+                    />
+                    <span
+                      className="font-guj-royal text-[1.12rem] font-bold tracking-[0.015em] text-maroon-deep drop-shadow-[0_1px_0_rgba(255,249,238,0.9)] sm:text-[1.3rem]"
+                      style={{ lineHeight: 1.55 }}
+                    >
+                      {member}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold ring-2 ring-gold/25"
+                    />
+                  </span>
                 </li>
               ))}
             </ul>
