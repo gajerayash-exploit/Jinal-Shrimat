@@ -126,6 +126,9 @@ export function FamilyBlessings() {
               <div className="space-y-3 sm:space-y-5">
                 {INVITATION_DATA.blessings.linesGu.map((line, index) => {
                   const isHonouree = index === INVITATION_DATA.blessings.linesGu.length - 1;
+                  const husbandGu = INVITATION_DATA.husband.gu;
+                  const startsWithHusband = line.startsWith(husbandGu);
+
                   return (
                     <p
                       key={line}
@@ -136,7 +139,16 @@ export function FamilyBlessings() {
                       }`}
                       style={{ lineHeight: isHonouree ? 1.5 : 1.82 }}
                     >
-                      {line}
+                      {startsWithHusband ? (
+                        <>
+                          <strong className="font-guj-serif font-bold text-maroon-deep">
+                            {husbandGu}
+                          </strong>
+                          {line.slice(husbandGu.length)}
+                        </>
+                      ) : (
+                        line
+                      )}
                     </p>
                   );
                 })}

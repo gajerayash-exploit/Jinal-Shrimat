@@ -221,7 +221,7 @@ export const INVITATION_DATA: InvitationData = {
     en: "JINAL",
   },
   husband: {
-    gu: "ચિ. જેનિલ",
+    gu: "શ્રી જેનિલ",
   },
   calendar: {
     dateEn: "SUNDAY, 10 JANUARY 2027",
@@ -253,7 +253,7 @@ export const INVITATION_DATA: InvitationData = {
     linesGu: [
       "અમારા કુળદેવીની અસીમ કૃપાથી",
       "શ્રીમતી ઈલાબેન તથા શ્રી અશોકભાઈ વણપરીયાના સુપુત્ર",
-      "ચિ. જેનિલના ધર્મપત્ની",
+      "શ્રી જેનિલના ધર્મપત્ની",
       "અ. સૌ. જીનલ",
     ],
     translationEn:
