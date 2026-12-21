@@ -183,7 +183,7 @@ const EVENT_TIMING: EventTimingConfig = {
   bhojanTimeLabelEn: "12:00 PM",
 };
 
-const VENUE_SEARCH_QUERY = "Speed Well Party Plot, 150 Feet Ring Road, Rajkot, Gujarat";
+const VENUE_SEARCH_QUERY = "Speedwell Party Plot, Mota Mava, Kalavad Road, Rajkot, Gujarat";
 
 /**
  * Resolves the configured Google Maps place URL.
@@ -292,9 +292,9 @@ export const INVITATION_DATA: InvitationData = {
   venue: {
     headingGu: "શુભ સ્થળ",
     nameGu: "સ્પીડ વેલ પાર્ટી પ્લોટ",
-    addressGu: "૧૫૦ ફુટ રીંગ રોડ, રાજકોટ",
+    addressGu: "મોટા મવા, કાલાવડ રોડ, રાજકોટ",
     nameEn: "SPEED WELL PARTY PLOT",
-    addressEn: "150 FEET RING ROAD, RAJKOT",
+    addressEn: "MOTA MAVA, KALAVAD ROAD, RAJKOT",
     mapsButtonEn: "Open in Google Maps",
     shareLocationButtonEn: "Share Location",
     locationCopiedGu: "સ્થળની લિંક કોપી થઈ ગઈ",
@@ -340,10 +340,10 @@ export const INVITATION_DATA: InvitationData = {
   },
   share: {
     title: "Jinal's Shrimant Sanskar | 10 January 2027",
-    text: "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે (રવિવાર, તા. ૧૦-૧-૨૦૨૭ | સ્પીડ વેલ પાર્ટી પ્લોટ, ૧૫૦ ફુટ રીંગ રોડ, રાજકોટ) આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
+    text: "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે (રવિવાર, તા. ૧૦-૧-૨૦૨૭ | સ્પીડ વેલ પાર્ટી પ્લોટ, મોટા મવા, કાલાવડ રોડ, રાજકોટ) આપ સહપરિવાર પધારી આશિર્વાદ આપશો.",
     locationTitle: "સ્પીડ વેલ પાર્ટી પ્લોટ — શુભ સ્થળ | Speed Well Party Plot, Rajkot",
     locationText:
-      "શુભ સ્થળ: સ્પીડ વેલ પાર્ટી પ્લોટ, ૧૫૦ ફુટ રીંગ રોડ, રાજકોટ (Speed Well Party Plot, 150 Feet Ring Road, Rajkot)",
+      "શુભ સ્થળ: સ્પીડ વેલ પાર્ટી પ્લોટ, મોટા મવા, કાલાવડ રોડ, રાજકોટ (Speed Well Party Plot, Mota Mava, Kalavad Road, Rajkot)",
   },
   audio: {
     customAudioUrl: null,
@@ -406,7 +406,7 @@ export function buildWhatsAppInvitationMessage(liveUrl?: string): string {
     "🪔 *Tithi:* Samvat 2083, Posh Sud 3",
     `🕰️ *Muhurat:* ${EVENT_TIMING.ceremonyTimeLabelGu}`,
     `🍽️ *Bhojan:* ${EVENT_TIMING.bhojanTimeLabelEn}`,
-    "📍 *Venue:* Speed Well Party Plot, 150 Feet Ring Road, Rajkot",
+    "📍 *Venue:* Speed Well Party Plot, Mota Mava, Kalavad Road, Rajkot",
     "",
     "🤍 *With Love & Blessings:*",
     "Ashokbhai, Ilaben, Jenilbhai & Vasu Vanpariya",
