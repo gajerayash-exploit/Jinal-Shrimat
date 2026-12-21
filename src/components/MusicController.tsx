@@ -247,26 +247,31 @@ export const MusicController = forwardRef<MusicControllerHandle>(function MusicC
     const customUrl = INVITATION_DATA.audio.customAudioUrl;
 
     try {
+      const isSingleDeck = shouldUseSingleDeckMode();
+      singleDeckRef.current = isSingleDeck;
+
       if (customUrl) {
         try {
           if (!customAudioRef.current) {
             const el = new Audio(customUrl);
             el.loop = true;
-            el.volume = 0;
+            el.preload = "auto";
+            el.volume = isSingleDeck ? TARGET_VOLUME : 0;
             customAudioRef.current = el;
+          } else {
+            customAudioRef.current.volume = isSingleDeck ? TARGET_VOLUME : 0;
           }
           playingRef.current = true;
           await customAudioRef.current.play();
-          fadeVolume(null, customAudioRef.current, 900);
+          if (!isSingleDeck) {
+            fadeVolume(null, customAudioRef.current, 900);
+          }
           setIsPlaying(true);
           return;
         } catch {
           playingRef.current = false;
         }
       }
-
-      const isSingleDeck = shouldUseSingleDeckMode();
-      singleDeckRef.current = isSingleDeck;
 
       try {
         if (!deckARef.current) {

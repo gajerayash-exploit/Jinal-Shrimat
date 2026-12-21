@@ -346,7 +346,7 @@ export const INVITATION_DATA: InvitationData = {
       "શુભ સ્થળ: સ્પીડ વેલ પાર્ટી પ્લોટ, મોટા મવા, રાજકોટ (Speed Well Party Plot, Mota Mava, Rajkot)",
   },
   audio: {
-    customAudioUrl: null,
+    customAudioUrl: "/audio/ambience.mp3",
     playLabelEn: "Play sacred ambience",
     pauseLabelEn: "Pause sacred ambience",
   },

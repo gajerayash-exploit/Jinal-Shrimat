@@ -3,15 +3,16 @@
  * Maps actual inspected Google Flow video scenes and generated heritage artwork
  * to semantic website sections so assets can be swapped without touching components.
  *
- * Inventory audit notes:
- * - videos/scene 1.mp4 -> public/videos/scene-1.mp4 (4.01s, 1080x1920, 9:16)
- * - videos/scene 2.mp4 -> public/videos/scene-2.mp4 (5.01s, 1080x1920, 9:16)
+ * Inventory audit notes (all web copies encoded 720x1280 H.264 Main@3.1 faststart, silent `-an`):
+ * - videos/scene 1.mp4 -> public/videos/scene-1.mp4 (4.01s, 720x1280, 9:16, 0.76 MB)
+ * - videos/scene 2.mp4 -> public/videos/scene-2.mp4 (5.01s, 720x1280, 9:16, 1.44 MB)
  * - videos/scene 3.mp4 -> exact SHA-256 duplicate of scene 2.mp4 (769C0CC5DE42); skipped
- * - videos/scene 4.mp4 -> public/videos/scene-4.mp4 (5.01s, 1080x1920, 9:16)
- * - videos/scene 5.mp4 -> public/videos/scene-5.mp4 (7.02s, 1080x1920, 9:16)
- * - videos/scene 6.mp4 -> public/videos/scene-6.mp4 (5.01s, 1080x1920, 9:16)
- * - videos/scene 7.mp4 -> public/videos/scene-7.mp4 (5.03s, 720x1280, 9:16)
- * - videos/scene 8.mp4 -> public/videos/scene-8.mp4 (6.02s, 1080x1920, 9:16)
+ * - videos/scene 4.mp4 -> public/videos/scene-4.mp4 (5.01s, 720x1280, 9:16, 1.37 MB)
+ * - videos/scene 5.mp4 -> public/videos/scene-5.mp4 (7.02s, 720x1280, 9:16, 1.77 MB)
+ * - videos/scene 6.mp4 -> public/videos/scene-6.mp4 (5.01s, 720x1280, 9:16, 1.01 MB)
+ * - videos/scene 7.mp4 -> public/videos/scene-7.mp4 (5.03s, 720x1280, 9:16, 1.44 MB)
+ * - videos/scene 8.mp4 -> public/videos/scene-8.mp4 (6.02s, 720x1280, 9:16, 1.20 MB)
+ * - public/audio/ambience.mp3 -> seamless crossfaded 128k stereo MP3 from scenes 8/4/5 (15.64s, 245.9 KB)
  */
 
 export type VideoAssetKey =
@@ -52,8 +53,8 @@ export const VIDEO_ASSETS: Record<VideoAssetKey, VideoAsset> = {
     src: "/videos/scene-1.mp4",
     originalSource: "videos/scene 1.mp4",
     poster: IMAGE_ASSETS.ganeshaMedallion,
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
     aspectRatio: "9/16",
     durationSec: 4.01,
     loop: true,
@@ -67,8 +68,8 @@ export const VIDEO_ASSETS: Record<VideoAssetKey, VideoAsset> = {
     src: "/videos/scene-2.mp4",
     originalSource: "videos/scene 2.mp4",
     poster: IMAGE_ASSETS.heroJharokha,
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
     aspectRatio: "9/16",
     durationSec: 5.01,
     loop: true,
@@ -82,8 +83,8 @@ export const VIDEO_ASSETS: Record<VideoAssetKey, VideoAsset> = {
     src: "/videos/scene-4.mp4",
     originalSource: "videos/scene 4.mp4",
     poster: IMAGE_ASSETS.palaceAlcove,
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
     aspectRatio: "9/16",
     durationSec: 5.01,
     loop: true,
@@ -97,8 +98,8 @@ export const VIDEO_ASSETS: Record<VideoAssetKey, VideoAsset> = {
     src: "/videos/scene-5.mp4",
     originalSource: "videos/scene 5.mp4",
     poster: IMAGE_ASSETS.palaceAlcove,
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
     aspectRatio: "9/16",
     durationSec: 7.02,
     loop: true,
@@ -112,8 +113,8 @@ export const VIDEO_ASSETS: Record<VideoAssetKey, VideoAsset> = {
     src: "/videos/scene-6.mp4",
     originalSource: "videos/scene 6.mp4",
     poster: IMAGE_ASSETS.palaceAlcove,
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
     aspectRatio: "9/16",
     durationSec: 5.01,
     loop: true,
@@ -142,8 +143,8 @@ export const VIDEO_ASSETS: Record<VideoAssetKey, VideoAsset> = {
     src: "/videos/scene-8.mp4",
     originalSource: "videos/scene 8.mp4",
     poster: IMAGE_ASSETS.heroJharokha,
-    width: 1080,
-    height: 1920,
+    width: 720,
+    height: 1280,
     aspectRatio: "9/16",
     durationSec: 6.02,
     loop: true,
