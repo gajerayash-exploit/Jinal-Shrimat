@@ -125,15 +125,29 @@ export function FormalInvitation() {
             <LotusDivider className="my-4 max-w-[10rem] sm:my-5 sm:max-w-[12rem]" />
 
             <div className="space-y-2 sm:space-y-3">
-              {INVITATION_DATA.formalInvitation.paragraph1Gu.map((line) => (
-                <p
-                  key={line}
-                  className="invitation-line font-guj-serif text-[1.02rem] font-medium text-ink sm:text-xl"
-                  style={{ lineHeight: 1.85 }}
-                >
-                  {line}
-                </p>
-              ))}
+              {INVITATION_DATA.formalInvitation.paragraph1Gu.map((line) => {
+                const honoureeGu = INVITATION_DATA.honouree.gu;
+                const startsWithHonouree = line.startsWith(honoureeGu);
+
+                return (
+                  <p
+                    key={line}
+                    className="invitation-line font-guj-serif text-[1.02rem] font-medium text-ink sm:text-xl"
+                    style={{ lineHeight: 1.85 }}
+                  >
+                    {startsWithHonouree ? (
+                      <>
+                        <strong className="font-bold text-maroon-deep">
+                          {honoureeGu}
+                        </strong>
+                        {line.slice(honoureeGu.length)}
+                      </>
+                    ) : (
+                      line
+                    )}
+                  </p>
+                );
+              })}
             </div>
 
             <div

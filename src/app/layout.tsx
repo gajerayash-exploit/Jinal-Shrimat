@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   },
   title: "Jinal's Shrimant Sanskar | 10 January 2027",
   description:
-    "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશિર્વાદ આપશો.",
+    "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
   keywords: [
     "Jinal Shrimant",
     "Jinal's Shrimant Sanskar",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jinal's Shrimant Sanskar | 10 January 2027",
     description:
-      "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશિર્વાદ આપશો.",
+      "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
     url: "/",
     type: "website",
     locale: "gu_IN",
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jinal's Shrimant Sanskar | 10 January 2027",
     description:
-      "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશિર્વાદ આપશો.",
+      "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
     images: [ogImageUrl],
   },
 };

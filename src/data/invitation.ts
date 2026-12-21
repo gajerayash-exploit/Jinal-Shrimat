@@ -174,11 +174,11 @@ export interface InvitationData {
 
 const EVENT_TIMING: EventTimingConfig = {
   eventDate: "2027-01-10",
-  eventTime: null,
+  eventTime: "10:00:00",
   timezone: "Asia/Kolkata",
   timezoneOffset: "+05:30",
-  ceremonyTimeLabelGu: "બપોરે ૧૦:૦૦ કલાકે",
-  ceremonyTimeNeedsConfirmation: true,
+  ceremonyTimeLabelGu: "સવારે ૧૦:૦૦ કલાકે",
+  ceremonyTimeNeedsConfirmation: false,
   bhojanTimeLabelGu: "બપોરે : ૧૨:૦૦ કલાકે",
   bhojanTimeLabelEn: "12:00 PM",
 };
@@ -263,12 +263,12 @@ export const INVITATION_DATA: InvitationData = {
   formalInvitation: {
     headingEn: "YOU ARE CORDIALLY INVITED",
     paragraph1Gu: [
-      "નું સિમંત સંસ્કારનું શુભ મુહૂર્ત સંવત ૨૦૮૩ ના",
+      "અ. સૌ. જીનલના સિમંત સંસ્કારનું શુભ મુહૂર્ત સંવત ૨૦૮૩ ના",
       "પોષ સુદ ૩ ને રવિવાર, તા. ૧૦-૧-૨૦૨૭ ના શુભ દિને",
       `${EVENT_TIMING.ceremonyTimeLabelGu} રાખેલ છે.`,
     ],
     paragraph2Gu: [
-      "તો આ શુભ પ્રસંગે અમારા પુત્રવધુને આશિર્વાદ આપવા",
+      "તો આ શુભ પ્રસંગે અમારાં પુત્રવધૂને આશીર્વાદ આપવા",
       "આપશ્રીને સહપરિવાર પધારવા અમારું ભાવભર્યું નિમંત્રણ છે.",
     ],
     translationEn:
@@ -340,7 +340,7 @@ export const INVITATION_DATA: InvitationData = {
   },
   share: {
     title: "Jinal's Shrimant Sanskar | 10 January 2027",
-    text: "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે (રવિવાર, તા. ૧૦-૧-૨૦૨૭ | સ્પીડ વેલ પાર્ટી પ્લોટ, મોટા મવા, રાજકોટ) આપ સહપરિવાર પધારી આશિર્વાદ આપશો.",
+    text: "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે (રવિવાર, તા. ૧૦-૧-૨૦૨૭ | સ્પીડ વેલ પાર્ટી પ્લોટ, મોટા મવા, રાજકોટ) આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
     locationTitle: "સ્પીડ વેલ પાર્ટી પ્લોટ — શુભ સ્થળ | Speed Well Party Plot, Rajkot",
     locationText:
       "શુભ સ્થળ: સ્પીડ વેલ પાર્ટી પ્લોટ, મોટા મવા, રાજકોટ (Speed Well Party Plot, Mota Mava, Rajkot)",
