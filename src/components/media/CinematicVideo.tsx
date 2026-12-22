@@ -76,28 +76,30 @@ export function CinematicVideo({
   useEffect(() => {
     if (useStaticFallback || !matchesViewport) return;
 
-    if (isPriority) {
-      if (active) {
-        setShouldLoad(true);
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+    if (!active) {
+      setIsVisible(false);
       return;
+    }
+
+    if (isPriority) {
+      setShouldLoad(true);
+      setIsVisible(true);
     }
 
     const el = containerRef.current;
     if (!el) return;
 
-    const loadObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoad(true);
-          loadObserver.disconnect();
-        }
-      },
-      { rootMargin: "360px 0px" }
-    );
+    const loadObserver = !isPriority
+      ? new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              setShouldLoad(true);
+              loadObserver?.disconnect();
+            }
+          },
+          { rootMargin: "360px 0px" }
+        )
+      : null;
 
     const visibilityObserver = new IntersectionObserver(
       (entries) => {
@@ -106,14 +108,16 @@ export function CinematicVideo({
           setIsVisible(entry.isIntersecting);
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
 
-    loadObserver.observe(el);
+    if (loadObserver) {
+      loadObserver.observe(el);
+    }
     visibilityObserver.observe(el);
 
     return () => {
-      loadObserver.disconnect();
+      loadObserver?.disconnect();
       visibilityObserver.disconnect();
     };
   }, [active, isPriority, matchesViewport, useStaticFallback]);

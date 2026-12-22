@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createScope, createTimeline, onScroll, stagger } from "animejs";
+import { createScope, createTimeline, stagger } from "animejs";
 import { CalendarPlus, Download, Sparkles } from "lucide-react";
 import { INVITATION_DATA } from "@/data/invitation";
 import { downloadIcsFile, getGoogleCalendarUrl } from "@/lib/calendar";
@@ -14,7 +14,7 @@ import { OrnamentalFrame } from "@/components/ornaments/OrnamentalFrame";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
 import { DiyaAccent } from "@/components/ornaments/DiyaAccent";
 import { JaaliOverlay } from "@/components/ornaments/JaaliOverlay";
-import { prefersReducedMotion } from "@/lib/motion";
+import { observeSectionReveal, prefersReducedMotion } from "@/lib/motion";
 
 interface TimeUnitBoxProps {
   value: number | null;
@@ -62,7 +62,7 @@ function TimeUnitBox({ value, label, accent = "ivory" }: TimeUnitBoxProps) {
  * Compact Royal Closing Countdown (English-only) anchored to Asia/Kolkata (+05:30),
  * paired with an heirloom developer signature footer crediting Yash Gajera.
  */
-export function CountdownTimer() {
+export function CountdownTimer({ active = true }: { active?: boolean }) {
   const footerRef = useRef<HTMLElement>(null);
   const [remaining, setRemaining] = useState<CountdownRemaining | null>(null);
 
@@ -79,17 +79,16 @@ export function CountdownTimer() {
   }, []);
 
   useEffect(() => {
+    if (!active) return;
     const root = footerRef.current;
     if (!root || prefersReducedMotion()) return;
+
+    let disconnectReveal: (() => void) | null = null;
 
     const scope = createScope({ root }).add(() => {
       const tl = createTimeline({
         defaults: { ease: "outCubic" },
-        autoplay: onScroll({
-          target: root,
-          enter: "bottom-=60 top",
-          repeat: false,
-        }),
+        autoplay: false,
       });
 
       tl.add(".countdown-frame", {
@@ -118,10 +117,15 @@ export function CountdownTimer() {
           },
           "-=300"
         );
+
+      disconnectReveal = observeSectionReveal(root, () => tl.play());
     });
 
-    return () => scope.revert();
-  }, []);
+    return () => {
+      disconnectReveal?.();
+      scope.revert();
+    };
+  }, [active]);
 
   const { countdown, eventTiming, calendar, developerCredit } = INVITATION_DATA;
   const googleCalendarUrl = getGoogleCalendarUrl();

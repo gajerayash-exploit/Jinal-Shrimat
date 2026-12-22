@@ -7,30 +7,28 @@ import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { DiyaAccent } from "@/components/ornaments/DiyaAccent";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
 import { OrnamentalFrame } from "@/components/ornaments/OrnamentalFrame";
-import { isMobileViewport, prefersReducedMotion } from "@/lib/motion";
+import { isMobileViewport, observeSectionReveal, prefersReducedMotion } from "@/lib/motion";
 
 /**
  * Section 03 — Family Blessings.
  * Mobile: full-bleed blush rose & jharokha video (`scene-4.mp4`) behind a luminous frosted parchment card.
  * Desktop: 2-column royal editorial spread with scalloped arch clip-path bloom and scroll parallax.
  */
-export function FamilyBlessings() {
+export function FamilyBlessings({ active = true }: { active?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!active) return;
     const root = sectionRef.current;
     if (!root || prefersReducedMotion()) return;
 
     const mobile = isMobileViewport();
+    let disconnectReveal: (() => void) | null = null;
 
     const scope = createScope({ root }).add(() => {
       const tl = createTimeline({
         defaults: { ease: "outCubic" },
-        autoplay: onScroll({
-          target: root,
-          enter: "bottom-=80 top",
-          repeat: false,
-        }),
+        autoplay: false,
       });
 
       tl.add(
@@ -60,6 +58,8 @@ export function FamilyBlessings() {
         "-=650"
       );
 
+      disconnectReveal = observeSectionReveal(root, () => tl.play());
+
       if (!mobile) {
         animate(".blessings-scroll-zoom", {
           scale: [1.06, 1],
@@ -74,8 +74,11 @@ export function FamilyBlessings() {
       }
     });
 
-    return () => scope.revert();
-  }, []);
+    return () => {
+      disconnectReveal?.();
+      scope.revert();
+    };
+  }, [active]);
 
   return (
     <section
@@ -92,6 +95,7 @@ export function FamilyBlessings() {
               <div className="blessings-scroll-zoom relative h-full w-full overflow-hidden rounded-t-[180px] rounded-b-2xl will-change-transform">
                 <CinematicVideo
                   assetKey="blessings"
+                  active={active}
                   objectPosition="center center"
                   className="pointer-events-none absolute inset-0 z-0"
                 />

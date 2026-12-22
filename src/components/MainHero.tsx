@@ -34,38 +34,47 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
     if (!root || prefersReducedMotion()) return;
 
     const mobile = isMobileViewport();
+    const scopeCls = mobile ? ".hero-mobile" : ".hero-desktop";
+    const videoZoomCls = mobile ? ".hero-mobile-video-zoom" : ".hero-desktop-video-zoom";
 
     const scope = createScope({ root }).add(() => {
       const tl = createTimeline({
         defaults: { ease: "outCubic" },
       });
 
-      tl.add(".hero-arch-reveal", {
-        scale: [0.95, 1],
-        opacity: [0, 1],
-        duration: 1000,
-      })
-        .add(
-          ".hero-occasion",
+      if (!mobile) {
+        tl.add(
+          ".hero-desktop .hero-arch-reveal",
           {
+            scale: [0.95, 1],
             opacity: [0, 1],
-            translateY: [16, 0],
-            duration: 700,
+            duration: 1000,
           },
-          "-=700"
-        )
+          260
+        );
+      }
+
+      tl.add(
+        `${scopeCls} .hero-occasion`,
+        {
+          opacity: [0, 1],
+          translateY: [16, 0],
+          duration: 700,
+        },
+        360
+      )
         .add(
-          ".hero-honouree-gu",
+          `${scopeCls} .hero-honouree-gu`,
           {
             opacity: [0, 1],
             translateY: [20, 0],
             clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"],
             duration: 900,
           },
-          "-=450"
+          "-=420"
         )
         .add(
-          ".hero-honouree-en",
+          `${scopeCls} .hero-honouree-en`,
           {
             opacity: [0, 1],
             translateY: [14, 0],
@@ -74,18 +83,18 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
           "-=500"
         )
         .add(
-          ".hero-meta-stagger",
+          `${scopeCls} .hero-meta-stagger`,
           {
             opacity: [0, 1],
             translateY: [12, 0],
             duration: 650,
-            delay: (_el, idx) => (idx ?? 0) * 110,
+            delay: (_el, idx) => (idx ?? 0) * 100,
           },
           "-=450"
         );
 
       // Scroll-linked gentle internal video zoom (keeps outer borders flush)
-      animate(".hero-scroll-zoom", {
+      animate(videoZoomCls, {
         scale: [1, mobile ? 1.04 : 1.07],
         ease: "linear",
         autoplay: onScroll({
@@ -120,7 +129,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
 
       {/* Mobile Full-Bleed Jharokha Video Backdrop (md:hidden) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 md:hidden">
-        <div className="hero-scroll-zoom absolute inset-0 will-change-transform">
+        <div className="hero-mobile-video-zoom absolute inset-0 will-change-transform">
           <CinematicVideo
             assetKey="hero"
             viewport="mobile"
@@ -138,7 +147,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
       <AmbientParticles density="hero" className="z-10" />
 
       {/* MOBILE FOREGROUND CARD (< 768px) */}
-      <div className="relative z-20 mx-3 mt-8 w-full max-w-md rounded-3xl border border-gold/65 bg-cream/82 px-4 py-6 text-center shadow-[0_24px_54px_-16px_rgba(83,31,41,0.34)] backdrop-blur-xs sm:mx-4 sm:mt-12 sm:px-6 sm:py-7 md:hidden">
+      <div className="hero-mobile relative z-20 mx-3 mt-8 w-full max-w-md rounded-3xl border border-gold/65 bg-cream/82 px-4 py-6 text-center shadow-[0_24px_54px_-16px_rgba(83,31,41,0.34)] backdrop-blur-xs sm:mx-4 sm:mt-12 sm:px-6 sm:py-7 md:hidden">
         <p className="hero-occasion font-en-sans text-[10px] font-semibold tracking-[0.26em] text-gold-dark uppercase">
           ॥ શ્રી ગણેશાય નમઃ ॥
         </p>
@@ -210,7 +219,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
       </div>
 
       {/* DESKTOP 2-COLUMN EDITORIAL SPREAD (>= 768px) */}
-      <div className="relative z-20 mx-auto hidden w-full max-w-6xl px-6 md:grid md:grid-cols-12 md:items-stretch md:gap-6 lg:gap-12">
+      <div className="hero-desktop relative z-20 mx-auto hidden w-full max-w-6xl px-6 md:grid md:grid-cols-12 md:items-stretch md:gap-6 lg:gap-12">
         {/* Left Column: Royal Editorial Typography Sanctuary */}
         <div className="md:col-span-7 md:flex">
           <OrnamentalFrame
@@ -292,7 +301,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
         {/* Right Column: Unobstructed 9:16 Jharokha & Marigold Toran Video Arch */}
         <div className="hero-arch-reveal md:col-span-5 md:flex md:justify-center">
           <div className="royal-video-frame relative mx-auto h-full min-h-[500px] w-full max-w-[380px] overflow-hidden rounded-t-[190px] rounded-b-3xl border-2 border-gold/75 bg-cream p-2 lg:min-h-[630px]">
-            <div className="hero-scroll-zoom relative h-full w-full overflow-hidden rounded-t-[180px] rounded-b-2xl will-change-transform">
+            <div className="hero-desktop-video-zoom relative h-full w-full overflow-hidden rounded-t-[180px] rounded-b-2xl will-change-transform">
               <CinematicVideo
                 assetKey="hero"
                 viewport="desktop"

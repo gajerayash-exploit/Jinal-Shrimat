@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { createScope, createTimeline, onScroll, stagger } from "animejs";
+import { createScope, createTimeline, stagger } from "animejs";
 import { ExternalLink, MapPin, Share2 } from "lucide-react";
 import { IMAGE_ASSETS } from "@/data/assets";
 import {
@@ -14,7 +14,12 @@ import {
 import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
 import { JaaliOverlay } from "@/components/ornaments/JaaliOverlay";
-import { attachMagneticHover, isMobileViewport, prefersReducedMotion } from "@/lib/motion";
+import {
+  attachMagneticHover,
+  isMobileViewport,
+  observeSectionReveal,
+  prefersReducedMotion,
+} from "@/lib/motion";
 import { getWhatsAppShareUrl } from "@/lib/share";
 
 /**
@@ -23,7 +28,7 @@ import { getWhatsAppShareUrl } from "@/lib/share";
  * framing the exact four family host names, closing blessings, and direct WhatsApp
  * Share Invitation + Google Maps navigation actions.
  */
-export function FamilyHosts() {
+export function FamilyHosts({ active = true }: { active?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const shareBtnRef = useRef<HTMLAnchorElement>(null);
   const [invitationUrl, setInvitationUrl] = useState(liveSiteUrl);
@@ -49,20 +54,18 @@ export function FamilyHosts() {
   );
 
   useEffect(() => {
+    if (!active) return;
     const root = sectionRef.current;
     const detachMagnetic = attachMagneticHover(shareBtnRef.current, 5);
     if (!root || prefersReducedMotion()) return detachMagnetic;
 
     const mobile = isMobileViewport();
+    let disconnectReveal: (() => void) | null = null;
 
     const scope = createScope({ root }).add(() => {
       const tl = createTimeline({
         defaults: { ease: "outCubic" },
-        autoplay: onScroll({
-          target: root,
-          enter: "bottom-=80 top",
-          repeat: false,
-        }),
+        autoplay: false,
       });
 
       tl.add(".hosts-stage", {
@@ -80,13 +83,16 @@ export function FamilyHosts() {
         },
         "-=550"
       );
+
+      disconnectReveal = observeSectionReveal(root, () => tl.play());
     });
 
     return () => {
+      disconnectReveal?.();
       detachMagnetic();
       scope.revert();
     };
-  }, []);
+  }, [active]);
 
   return (
     <section
@@ -115,6 +121,7 @@ export function FamilyHosts() {
         <div className="hosts-stage royal-video-frame relative mx-auto flex min-h-[600px] w-full max-w-[460px] items-center justify-center overflow-hidden rounded-3xl border-2 border-gold/70 bg-cream will-change-transform sm:min-h-[800px] sm:max-w-[520px]">
           <CinematicVideo
             assetKey="hosts"
+            active={active}
             objectPosition="center center"
             className="pointer-events-none absolute inset-0 z-0"
           />

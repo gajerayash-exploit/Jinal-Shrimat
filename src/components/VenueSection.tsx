@@ -16,7 +16,12 @@ import { OrnamentalFrame } from "@/components/ornaments/OrnamentalFrame";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
 import { DiyaAccent } from "@/components/ornaments/DiyaAccent";
 import { GoogleMapsQR } from "@/components/GoogleMapsQR";
-import { attachMagneticHover, isMobileViewport, prefersReducedMotion } from "@/lib/motion";
+import {
+  attachMagneticHover,
+  isMobileViewport,
+  observeSectionReveal,
+  prefersReducedMotion,
+} from "@/lib/motion";
 import { getWhatsAppShareUrl } from "@/lib/share";
 
 /**
@@ -25,7 +30,7 @@ import { getWhatsAppShareUrl } from "@/lib/share";
  * the rose-petal royal walkway (`scene-7.mp4`) toward Speed Well Party Plot, Rajkot,
  * with Open in Google Maps and direct WhatsApp Share Location actions.
  */
-export function VenueSection() {
+export function VenueSection({ active = true }: { active?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const mapsBtnRef = useRef<HTMLAnchorElement>(null);
   const shareLocRef = useRef<HTMLAnchorElement>(null);
@@ -50,6 +55,7 @@ export function VenueSection() {
   }, [qrOpen]);
 
   useEffect(() => {
+    if (!active) return;
     const root = sectionRef.current;
     const detachMaps = attachMagneticHover(mapsBtnRef.current, 5);
     const detachShare = attachMagneticHover(shareLocRef.current, 5);
@@ -61,15 +67,12 @@ export function VenueSection() {
     }
 
     const mobile = isMobileViewport();
+    let disconnectReveal: (() => void) | null = null;
 
     const scope = createScope({ root }).add(() => {
       const tl = createTimeline({
         defaults: { ease: "outCubic" },
-        autoplay: onScroll({
-          target: root,
-          enter: "bottom-=80 top",
-          repeat: false,
-        }),
+        autoplay: false,
       });
 
       tl.add(".venue-media", {
@@ -87,6 +90,8 @@ export function VenueSection() {
         "-=550"
       );
 
+      disconnectReveal = observeSectionReveal(root, () => tl.play());
+
       animate(".venue-walkway-zoom", {
         scale: [mobile ? 1.05 : 1.09, 1],
         ease: "linear",
@@ -100,11 +105,12 @@ export function VenueSection() {
     });
 
     return () => {
+      disconnectReveal?.();
       detachMaps();
       detachShare();
       scope.revert();
     };
-  }, []);
+  }, [active]);
 
   return (
     <section
@@ -136,6 +142,7 @@ export function VenueSection() {
               <div className="venue-walkway-zoom relative h-full w-full overflow-hidden rounded-t-[180px] rounded-b-2xl will-change-transform">
                 <CinematicVideo
                   assetKey="venue"
+                  active={active}
                   objectPosition="center center"
                   className="pointer-events-none absolute inset-0 z-0"
                 />

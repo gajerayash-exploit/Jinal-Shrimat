@@ -62,3 +62,47 @@ export function attachMagneticHover(
     element.removeEventListener("pointerleave", handleLeave);
   };
 }
+
+/**
+ * Triggers a one-shot section entrance animation reliably using IntersectionObserver
+ * with an immediate viewport check so sections never stall at opacity: 0 on refresh,
+ * anchor jumps, or after unlocking body overflow.
+ */
+export function observeSectionReveal(
+  element: HTMLElement,
+  onReveal: () => void,
+  rootMargin = "0px 0px -60px 0px"
+): () => void {
+  let triggered = false;
+  const trigger = () => {
+    if (triggered) return;
+    triggered = true;
+    onReveal();
+  };
+
+  if (
+    typeof window !== "undefined" &&
+    element.getBoundingClientRect().top < window.innerHeight * 0.96
+  ) {
+    trigger();
+    return () => undefined;
+  }
+
+  if (typeof IntersectionObserver === "undefined") {
+    trigger();
+    return () => undefined;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        trigger();
+      }
+    },
+    { rootMargin, threshold: 0.04 }
+  );
+
+  observer.observe(element);
+  return () => observer.disconnect();
+}

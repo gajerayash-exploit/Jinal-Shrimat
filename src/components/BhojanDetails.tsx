@@ -7,7 +7,7 @@ import { INVITATION_DATA } from "@/data/invitation";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { OrnamentalFrame } from "@/components/ornaments/OrnamentalFrame";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
-import { isMobileViewport, prefersReducedMotion } from "@/lib/motion";
+import { isMobileViewport, observeSectionReveal, prefersReducedMotion } from "@/lib/motion";
 
 /**
  * Section 05 — Bhojan Samarambh (Lunch Celebration).
@@ -15,24 +15,22 @@ import { isMobileViewport, prefersReducedMotion } from "@/lib/motion";
  * uncropped 9:16 festive brass thali video (`scene-6.mp4`) from the right with scroll depth.
  * Mobile stacks cleanly with proportional max-height so the brass thali shines unobstructed.
  */
-export function BhojanDetails() {
+export function BhojanDetails({ active = true }: { active?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const { bhojanCard } = INVITATION_DATA;
 
   useEffect(() => {
+    if (!active) return;
     const root = sectionRef.current;
     if (!root || prefersReducedMotion()) return;
 
     const mobile = isMobileViewport();
+    let disconnectReveal: (() => void) | null = null;
 
     const scope = createScope({ root }).add(() => {
       const tl = createTimeline({
         defaults: { ease: "outCubic" },
-        autoplay: onScroll({
-          target: root,
-          enter: "bottom-=80 top",
-          repeat: false,
-        }),
+        autoplay: false,
       });
 
       tl.add(".bhojan-card-col", {
@@ -63,6 +61,8 @@ export function BhojanDetails() {
           "-=550"
         );
 
+      disconnectReveal = observeSectionReveal(root, () => tl.play());
+
       // Subtle internal video scale zoom on scroll (keeps outer card/video heights flush)
       animate(".bhojan-scroll-zoom", {
         scale: [mobile ? 1.04 : 1.06, 1],
@@ -76,8 +76,11 @@ export function BhojanDetails() {
       });
     });
 
-    return () => scope.revert();
-  }, []);
+    return () => {
+      disconnectReveal?.();
+      scope.revert();
+    };
+  }, [active]);
 
   return (
     <section
@@ -142,6 +145,7 @@ export function BhojanDetails() {
               <div className="bhojan-scroll-zoom relative h-full w-full overflow-hidden rounded-2xl will-change-transform">
                 <CinematicVideo
                   assetKey="bhojan"
+                  active={active}
                   objectPosition="center center"
                   className="pointer-events-none absolute inset-0 z-0"
                 />

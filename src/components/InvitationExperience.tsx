@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PageShell } from "@/components/PageShell";
 import { OpeningScreen } from "@/components/OpeningScreen";
 import { MainHero } from "@/components/MainHero";
@@ -52,6 +52,8 @@ export function InvitationExperience() {
   }, []);
 
   useEffect(() => {
+    let rafId = 0;
+
     if (!isOpened) {
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
@@ -60,23 +62,30 @@ export function InvitationExperience() {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
       document.documentElement.style.overscrollBehavior = "";
+      rafId = window.requestAnimationFrame(() => {
+        window.dispatchEvent(new Event("resize"));
+      });
     }
+
     return () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
       document.documentElement.style.overscrollBehavior = "";
     };
   }, [isOpened]);
 
-  const handleUserGestureMusic = () => {
+  const handleUserGestureMusic = useCallback(() => {
     void musicRef.current?.startMusic();
-  };
+  }, []);
 
-  const handleHeroPeek = () => {
+  const handleHeroPeek = useCallback(() => {
     setHeroRevealed(true);
-  };
+  }, []);
 
-  const handleEnterInvitation = (_withMusic: boolean) => {
+  const handleEnterInvitation = useCallback((_withMusic: boolean) => {
     setHeroRevealed(true);
     setIsOpened(true);
     try {
@@ -85,9 +94,9 @@ export function InvitationExperience() {
       // ignore storage errors
     }
     window.scrollTo(0, 0);
-  };
+  }, []);
 
-  const handleReplayOpening = () => {
+  const handleReplayOpening = useCallback(() => {
     setHeroRevealed(false);
     setIsOpened(false);
     try {
@@ -96,7 +105,7 @@ export function InvitationExperience() {
       // ignore storage errors
     }
     window.scrollTo(0, 0);
-  };
+  }, []);
 
   return (
     <PageShell
@@ -120,32 +129,32 @@ export function InvitationExperience() {
         <SectionTransition tone="gold" />
 
         {/* Section 03: Family & Kuldevi Blessings */}
-        <FamilyBlessings />
+        <FamilyBlessings active={isOpened} />
 
         <SectionTransition tone="maroon" />
 
         {/* Section 04: Formal Digital Invitation Parchment */}
-        <FormalInvitation />
+        <FormalInvitation active={isOpened} />
 
         <SectionTransition tone="gold" />
 
         {/* Section 05: Bhojan Samarambh */}
-        <BhojanDetails />
+        <BhojanDetails active={isOpened} />
 
         <SectionTransition tone="maroon" />
 
         {/* Section 06: Venue Introduction */}
-        <VenueSection />
+        <VenueSection active={isOpened} />
 
         <SectionTransition tone="gold" />
 
         {/* Section 07: Family Hosts & Closing Blessings */}
-        <FamilyHosts />
+        <FamilyHosts active={isOpened} />
 
         <SectionTransition tone="maroon" />
 
         {/* Compact Live Countdown Closing Section */}
-        <CountdownTimer />
+        <CountdownTimer active={isOpened} />
       </main>
     </PageShell>
   );

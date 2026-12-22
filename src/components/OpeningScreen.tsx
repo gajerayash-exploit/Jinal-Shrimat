@@ -39,7 +39,17 @@ export function OpeningScreen({
   const desktopBtnRef = useRef<HTMLButtonElement>(null);
   const mobileBtnRef = useRef<HTMLButtonElement>(null);
   const pendingMusicRef = useRef(false);
+  const onEnterRef = useRef(onEnter);
+  const onHeroPeekRef = useRef(onHeroPeek);
   const [exiting, setExiting] = useState(false);
+
+  useEffect(() => {
+    onEnterRef.current = onEnter;
+  }, [onEnter]);
+
+  useEffect(() => {
+    onHeroPeekRef.current = onHeroPeek;
+  }, [onHeroPeek]);
 
   // Entrance timeline + desktop magnetic pointer micro-interaction
   useEffect(() => {
@@ -61,23 +71,26 @@ export function OpeningScreen({
       };
     }
 
+    const mobile = isMobileViewport();
+    const scopeCls = mobile ? ".opening-mobile" : ".opening-desktop";
+
     const scope = createScope({ root }).add(() => {
       const tl = createTimeline({
         defaults: { ease: "outCubic" },
       });
 
-      tl.add(".opening-media-reveal", {
+      tl.add(`${scopeCls} .opening-media-reveal`, {
         scale: [0.95, 1],
         opacity: [0, 1],
         duration: 950,
       }).add(
-        ".opening-card-stagger",
+        `${scopeCls} .opening-card-stagger`,
         {
           opacity: [0, 1],
           translateY: [18, 0],
           filter: ["blur(4px)", "blur(0px)"],
           duration: 750,
-          delay: (_el, idx) => (idx ?? 0) * 110,
+          delay: (_el, idx) => (idx ?? 0) * 95,
         },
         "-=550"
       );
@@ -100,7 +113,7 @@ export function OpeningScreen({
 
     const scope = createScope({ root }).add(() => {
       const tl = createTimeline({
-        onComplete: () => onEnter(pendingMusicRef.current),
+        onComplete: () => onEnterRef.current(pendingMusicRef.current),
       });
 
       // Step 1: Close carved palace doors over the opening cover
@@ -126,7 +139,7 @@ export function OpeningScreen({
             opacity: [1, 0],
             duration: 80,
             onBegin: () => {
-              onHeroPeek?.();
+              onHeroPeekRef.current?.();
             },
           },
           350
@@ -206,7 +219,7 @@ export function OpeningScreen({
     });
 
     return () => scope.revert();
-  }, [exiting, isOpen, onEnter, onHeroPeek]);
+  }, [exiting, isOpen]);
 
   const handleAction = (withMusic: boolean) => {
     if (exiting) return;
@@ -255,7 +268,7 @@ export function OpeningScreen({
         <AmbientParticles density="opening" />
 
         {/* MOBILE EXPERIENCE (< 768px): Sculpted Unobstructed 9:16 Jharokha Video Stage + Compact Top/Bottom Royal Chrome */}
-        <div className="pt-safe pb-safe relative flex h-[100dvh] w-full flex-col items-center justify-between overflow-hidden px-3 md:hidden">
+        <div className="opening-mobile pt-safe pb-safe relative flex h-[100dvh] w-full flex-col items-center justify-between overflow-hidden px-3 md:hidden">
           {/* Top Compact Sacred Header */}
           <div className="shrink-0 pt-1 text-center">
             <p
@@ -348,7 +361,7 @@ export function OpeningScreen({
         </div>
 
         {/* DESKTOP EXPERIENCE (>= 768px): 2-Column Royal Cover */}
-        <div className="relative z-10 mx-auto hidden w-full max-w-5xl px-6 py-10 md:grid md:grid-cols-12 md:items-stretch md:gap-6 lg:gap-12">
+        <div className="opening-desktop relative z-10 mx-auto hidden w-full max-w-5xl px-6 py-10 md:grid md:grid-cols-12 md:items-stretch md:gap-6 lg:gap-12">
           <div className="opening-media-reveal md:col-span-5 md:flex md:justify-center">
             <div className="royal-video-frame relative mx-auto h-full min-h-[500px] w-full max-w-[380px] overflow-hidden rounded-t-[190px] rounded-b-3xl border-2 border-gold/75 bg-cream p-2 lg:min-h-[620px]">
               <div className="relative h-full w-full overflow-hidden rounded-t-[180px] rounded-b-2xl">

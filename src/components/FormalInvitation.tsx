@@ -9,7 +9,7 @@ import { INVITATION_DATA } from "@/data/invitation";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
 import { JaaliOverlay } from "@/components/ornaments/JaaliOverlay";
-import { isMobileViewport, prefersReducedMotion } from "@/lib/motion";
+import { isMobileViewport, observeSectionReveal, prefersReducedMotion } from "@/lib/motion";
 
 /**
  * Section 04 — Formal Digital Invitation.
@@ -17,46 +17,56 @@ import { isMobileViewport, prefersReducedMotion } from "@/lib/motion";
  * marigolds & golden light sweep) framed inside a lush desktop palace backdrop with
  * 3D perspective parchment unfold and blur-to-sharp staggered text reveals.
  */
-export function FormalInvitation() {
+export function FormalInvitation({ active = true }: { active?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!active) return;
     const root = sectionRef.current;
     if (!root || prefersReducedMotion()) return;
 
     const mobile = isMobileViewport();
+    let disconnectReveal: (() => void) | null = null;
 
     const scope = createScope({ root }).add(() => {
       const tl = createTimeline({
         defaults: { ease: "outCubic" },
-        autoplay: onScroll({
-          target: root,
-          enter: "bottom-=80 top",
-          repeat: false,
-        }),
+        autoplay: false,
       });
 
       tl.add(".invitation-stage", {
         opacity: [0, 1],
-        scale: [0.93, 1],
-        translateY: [mobile ? 18 : 34, 0],
-        rotateX: mobile ? [0, 0] : [7, 0],
-        duration: 950,
-      }).add(
-        ".invitation-line",
-        {
-          opacity: [0, 1],
-          translateY: [14, 0],
-          filter: ["blur(4px)", "blur(0px)"],
-          duration: 700,
-          delay: stagger(110),
-        },
-        "-=550"
-      );
+        scale: [0.94, 1],
+        translateY: [mobile ? 18 : 30, 0],
+        rotateX: mobile ? [0, 0] : [6, 0],
+        duration: 900,
+      })
+        .add(
+          ".invitation-line",
+          {
+            opacity: [0, 1],
+            translateY: [14, 0],
+            filter: ["blur(4px)", "blur(0px)"],
+            duration: 680,
+            delay: stagger(95),
+          },
+          "-=520"
+        )
+        .add(
+          ".invitation-schedule",
+          {
+            opacity: [0, 1],
+            translateY: [16, 0],
+            duration: 650,
+          },
+          "-=380"
+        );
+
+      disconnectReveal = observeSectionReveal(root, () => tl.play());
 
       if (!mobile) {
-        animate(".invitation-scroll-float", {
-          translateY: [18, -18],
+        animate(".invitation-video-zoom", {
+          scale: [1.05, 1],
           ease: "linear",
           autoplay: onScroll({
             target: root,
@@ -68,8 +78,11 @@ export function FormalInvitation() {
       }
     });
 
-    return () => scope.revert();
-  }, []);
+    return () => {
+      disconnectReveal?.();
+      scope.revert();
+    };
+  }, [active]);
 
   return (
     <section
@@ -96,12 +109,15 @@ export function FormalInvitation() {
 
       <div className="relative z-10 mx-auto max-w-5xl px-3 sm:px-6">
         {/* Proportional 9:16 Cinema Parchment Card Stage */}
-        <div className="invitation-stage invitation-scroll-float royal-video-frame relative mx-auto flex min-h-[560px] w-full max-w-[460px] items-center justify-center overflow-hidden rounded-3xl border-2 border-gold/70 bg-cream will-change-transform sm:min-h-[760px] sm:max-w-[520px]">
-          <CinematicVideo
-            assetKey="formalInvitation"
-            objectPosition="center center"
-            className="pointer-events-none absolute inset-0 z-0"
-          />
+        <div className="invitation-stage royal-video-frame relative mx-auto flex min-h-[560px] w-full max-w-[460px] items-center justify-center overflow-hidden rounded-3xl border-2 border-gold/70 bg-cream will-change-transform sm:min-h-[760px] sm:max-w-[520px]">
+          <div className="invitation-video-zoom pointer-events-none absolute inset-0 z-0 will-change-transform">
+            <CinematicVideo
+              assetKey="formalInvitation"
+              active={active}
+              objectPosition="center center"
+              className="pointer-events-none absolute inset-0 z-0"
+            />
+          </div>
 
           {/* Diagonal soft gold light sweep overlay */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
@@ -181,7 +197,7 @@ export function FormalInvitation() {
         </div>
 
         {/* Clean 2-Step Sunday Program Schedule Strip */}
-        <div className="invitation-line royal-card-shadow mx-auto mt-6 w-full max-w-[460px] rounded-2xl border border-gold/65 bg-cream/95 px-4 py-4 text-center sm:mt-8 sm:max-w-[520px] sm:px-6 sm:py-5">
+        <div className="invitation-schedule royal-card-shadow mx-auto mt-6 w-full max-w-[460px] rounded-2xl border border-gold/65 bg-cream/95 px-4 py-4 text-center sm:mt-8 sm:max-w-[520px] sm:px-6 sm:py-5">
           <p className="font-en-sans text-[10px] font-semibold tracking-[0.22em] text-gold-dark uppercase">
             {INVITATION_DATA.calendar.dateEn} • PROGRAM SCHEDULE
           </p>
