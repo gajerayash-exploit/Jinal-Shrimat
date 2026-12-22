@@ -392,16 +392,50 @@ export const INVITATION_DATA: InvitationData = {
 };
 
 /**
+ * Sanitizes an optional guest name and builds a personalized invitation link.
+ * Returns the clean base URL when no guest name is provided.
+ */
+export function buildPersonalizedInvitationUrl(
+  baseUrl: string,
+  guestName?: string
+): string {
+  const cleanBase = (baseUrl.trim() || liveSiteUrl).replace(/\/+$/, "");
+  const cleanGuest = guestName
+    ? guestName.replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 48)
+    : "";
+
+  if (!cleanGuest) {
+    return cleanBase;
+  }
+
+  return `${cleanBase}/?to=${encodeURIComponent(cleanGuest)}`;
+}
+
+/**
  * Generates a modern, luxury English WhatsApp invitation message populated directly
  * from INVITATION_DATA and EVENT_TIMING, placing the live deployment URL on its own
  * line so WhatsApp automatically renders a rich Open Graph preview card.
  */
-export function buildWhatsAppInvitationMessage(liveUrl?: string): string {
+export function buildWhatsAppInvitationMessage(
+  liveUrl?: string,
+  guestName?: string
+): string {
   const cleanUrl = liveUrl?.trim() ?? "";
+  const cleanGuest = guestName
+    ? guestName.replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 48)
+    : "";
+
   const lines = [
     "✨ *SHRIMANT SANSKAR INVITATION* ✨",
     "_A Beautiful New Beginning_",
     "",
+  ];
+
+  if (cleanGuest) {
+    lines.push(`🙏 *Dear ${cleanGuest},*`);
+  }
+
+  lines.push(
     `You are warmly invited to bless *${INVITATION_DATA.honouree.en}* (W/o Jenil Vanpariya).`,
     "",
     "📅 *Date:* Sunday, 10 January 2027",
@@ -411,8 +445,8 @@ export function buildWhatsAppInvitationMessage(liveUrl?: string): string {
     "📍 *Venue:* Speed Well Party Plot, Mota Mava, Rajkot",
     "",
     "🤍 *With Love & Blessings:*",
-    "Ashokbhai, Ilaben, Jenilbhai & Vasu Vanpariya",
-  ];
+    "Ashokbhai, Ilaben, Jenilbhai & Vasu Vanpariya"
+  );
 
   if (cleanUrl) {
     lines.push("", "✨ *Open Digital Invitation:*", cleanUrl);
