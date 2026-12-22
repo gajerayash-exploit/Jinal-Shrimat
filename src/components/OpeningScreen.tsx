@@ -17,6 +17,7 @@ import { attachMagneticHover, isMobileViewport, prefersReducedMotion } from "@/l
 
 interface OpeningScreenProps {
   isOpen: boolean;
+  guestName?: string | null;
   onEnter: (withMusic: boolean) => void;
   onHeroPeek?: () => void;
   onUserGestureMusic?: () => void;
@@ -29,6 +30,7 @@ interface OpeningScreenProps {
  */
 export function OpeningScreen({
   isOpen,
+  guestName,
   onEnter,
   onHeroPeek,
   onUserGestureMusic,
@@ -277,6 +279,19 @@ export function OpeningScreen({
             <p className="opening-card-stagger font-en-sans mt-0.5 text-[8.5px] font-semibold tracking-[0.26em] text-gold-dark uppercase">
               {INVITATION_DATA.occasion.en}
             </p>
+            {guestName && (
+              <p className="opening-card-stagger mt-1 inline-flex max-w-[92vw] items-center gap-1.5 rounded-full border border-gold/65 bg-cream/90 px-3 py-0.5 text-[11px] shadow-xs">
+                <span className="font-guj-sans shrink-0 font-medium text-gold-dark">
+                  સાદર નિમંત્રણ
+                </span>
+                <span aria-hidden="true" className="text-gold">
+                  •
+                </span>
+                <span className="font-en-serif truncate font-semibold text-maroon-deep">
+                  {guestName}
+                </span>
+              </p>
+            )}
           </div>
 
           {/* Centerpiece Unobstructed Arched Video Stage (Ganesha + Glowing Brass Diya) */}
@@ -389,6 +404,20 @@ export function OpeningScreen({
               <p className="opening-card-stagger font-en-sans mt-3 text-xs font-medium tracking-[0.22em] text-sage uppercase">
                 {INVITATION_DATA.calendar.dateEn}
               </p>
+
+              {guestName && (
+                <p className="opening-card-stagger mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-gold/70 bg-ivory/95 px-4 py-1.5 text-xs shadow-xs">
+                  <span className="font-guj-sans shrink-0 font-medium text-gold-dark">
+                    સાદર નિમંત્રણ
+                  </span>
+                  <span aria-hidden="true" className="text-gold">
+                    •
+                  </span>
+                  <span className="font-en-serif truncate text-sm font-semibold text-maroon-deep">
+                    {guestName}
+                  </span>
+                </p>
+              )}
 
               <div className="opening-card-stagger mx-auto mt-7 flex w-full max-w-xs flex-col items-center gap-3">
                 <button

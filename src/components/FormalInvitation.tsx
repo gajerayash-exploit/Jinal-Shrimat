@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { animate, createScope, createTimeline, onScroll, stagger } from "animejs";
+import { Clock, UtensilsCrossed } from "lucide-react";
 import { IMAGE_ASSETS } from "@/data/assets";
 import { INVITATION_DATA } from "@/data/invitation";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
@@ -176,6 +177,50 @@ export function FormalInvitation() {
             <p className="invitation-line font-en-serif mx-auto max-w-sm text-sm italic leading-relaxed text-sage sm:text-lg">
               {INVITATION_DATA.formalInvitation.translationEn}
             </p>
+          </div>
+        </div>
+
+        {/* Clean 2-Step Sunday Program Schedule Strip */}
+        <div className="invitation-line royal-card-shadow mx-auto mt-6 w-full max-w-[460px] rounded-2xl border border-gold/65 bg-cream/95 px-4 py-4 text-center sm:mt-8 sm:max-w-[520px] sm:px-6 sm:py-5">
+          <p className="font-en-sans text-[10px] font-semibold tracking-[0.22em] text-gold-dark uppercase">
+            {INVITATION_DATA.calendar.dateEn} • PROGRAM SCHEDULE
+          </p>
+          <div className="mt-3.5 grid grid-cols-2 items-center divide-x divide-gold/40">
+            <div className="flex flex-col items-center px-2 sm:px-4">
+              <span className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-full border border-gold bg-maroon text-gold-light shadow-xs">
+                <Clock className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <p className="font-en-serif text-lg font-bold text-maroon-deep sm:text-xl">
+                {INVITATION_DATA.eventTiming.ceremonyTimeLabelEn}
+              </p>
+              <p
+                className="font-guj-serif mt-0.5 text-sm font-semibold text-maroon sm:text-base"
+                style={{ lineHeight: 1.45 }}
+              >
+                {INVITATION_DATA.ceremonyCard.headingGu}
+              </p>
+              <p className="font-en-sans mt-0.5 text-[10px] tracking-[0.14em] text-sage uppercase">
+                Shrimant Sanskar
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center px-2 sm:px-4">
+              <span className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-full border border-gold bg-maroon text-gold-light shadow-xs">
+                <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <p className="font-en-serif text-lg font-bold text-maroon-deep sm:text-xl">
+                {INVITATION_DATA.eventTiming.bhojanTimeLabelEn}
+              </p>
+              <p
+                className="font-guj-serif mt-0.5 text-sm font-semibold text-maroon sm:text-base"
+                style={{ lineHeight: 1.45 }}
+              >
+                {INVITATION_DATA.bhojanCard.headingGu}
+              </p>
+              <p className="font-en-sans mt-0.5 text-[10px] tracking-[0.14em] text-sage uppercase">
+                {INVITATION_DATA.bhojanCard.titleEn}
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -1,13 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { animate, createScope, createTimeline, onScroll, stagger } from "animejs";
-import { ExternalLink, MapPin, Navigation as NavigationIcon, Share2 } from "lucide-react";
+import {
+  ExternalLink,
+  MapPin,
+  Navigation as NavigationIcon,
+  QrCode,
+  Share2,
+  X,
+} from "lucide-react";
 import { INVITATION_DATA, getResolvedMapsUrl } from "@/data/invitation";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { OrnamentalFrame } from "@/components/ornaments/OrnamentalFrame";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
 import { DiyaAccent } from "@/components/ornaments/DiyaAccent";
+import { GoogleMapsQR } from "@/components/GoogleMapsQR";
 import { attachMagneticHover, isMobileViewport, prefersReducedMotion } from "@/lib/motion";
 import { getWhatsAppShareUrl } from "@/lib/share";
 
@@ -21,11 +29,25 @@ export function VenueSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const mapsBtnRef = useRef<HTMLAnchorElement>(null);
   const shareLocRef = useRef<HTMLAnchorElement>(null);
+  const [qrOpen, setQrOpen] = useState(false);
 
   const mapsUrl = getResolvedMapsUrl();
   const whatsappLocationUrl = getWhatsAppShareUrl(
     `${INVITATION_DATA.share.locationText}\n${mapsUrl}`
   );
+
+  useEffect(() => {
+    if (!qrOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setQrOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [qrOpen]);
 
   useEffect(() => {
     const root = sectionRef.current;
@@ -185,11 +207,83 @@ export function VenueSection() {
                   <span className="font-en-sans">{INVITATION_DATA.venue.shareLocationButtonEn}</span>
                   <ExternalLink className="h-3.5 w-3.5 text-gold-dark/80" aria-hidden="true" />
                 </a>
+
+                <button
+                  type="button"
+                  onClick={() => setQrOpen(true)}
+                  aria-haspopup="dialog"
+                  aria-expanded={qrOpen}
+                  className="royal-btn-secondary inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-gold/80 bg-ivory/95 px-5 py-3.5 text-sm font-medium tracking-wider text-maroon hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-auto"
+                >
+                  <QrCode className="h-4 w-4 text-gold-dark" aria-hidden="true" />
+                  <span className="font-en-sans">Show QR</span>
+                </button>
               </div>
             </OrnamentalFrame>
           </div>
         </div>
       </div>
+
+      {/* Directions QR Code Modal */}
+      {qrOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="venue-qr-title"
+          onClick={() => setQrOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-maroon-deep/55 px-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative w-full max-w-sm rounded-3xl border-2 border-gold/80 bg-cream p-6 text-center shadow-[0_28px_64px_-16px_rgba(40,12,18,0.55)]"
+          >
+            <button
+              type="button"
+              onClick={() => setQrOpen(false)}
+              aria-label="Close directions QR code"
+              className="absolute top-3.5 right-3.5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-gold/60 bg-ivory/90 text-maroon transition-colors hover:bg-gold/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+
+            <p className="font-en-sans text-[10px] font-semibold tracking-[0.24em] text-gold-dark uppercase">
+              {INVITATION_DATA.finalScreen.scanLabelEn}
+            </p>
+            <h3
+              id="venue-qr-title"
+              className="font-guj-serif mt-1.5 text-xl font-bold text-maroon-deep"
+              style={{ lineHeight: 1.45 }}
+            >
+              {INVITATION_DATA.venue.nameGu}
+            </h3>
+            <p
+              className="font-guj-sans text-sm font-medium text-ink"
+              style={{ lineHeight: 1.5 }}
+            >
+              {INVITATION_DATA.venue.addressGu}
+            </p>
+
+            <div className="my-4 flex justify-center">
+              <GoogleMapsQR size="large" />
+            </div>
+
+            <p className="font-en-sans mb-4 text-[10px] font-semibold tracking-[0.24em] text-maroon uppercase">
+              {INVITATION_DATA.finalScreen.mapsLabelEn}
+            </p>
+
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="royal-btn-primary inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-gold bg-maroon px-5 py-2.5 text-xs font-semibold tracking-wider text-cream uppercase hover:bg-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            >
+              <NavigationIcon className="h-4 w-4 text-gold-light" aria-hidden="true" />
+              <span className="font-en-sans">{INVITATION_DATA.venue.mapsButtonEn}</span>
+              <ExternalLink className="h-3.5 w-3.5 text-gold-light/90" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

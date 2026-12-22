@@ -15,6 +15,7 @@ import { isMobileViewport, prefersReducedMotion } from "@/lib/motion";
 
 interface MainHeroProps {
   isOpened: boolean;
+  guestName?: string | null;
 }
 
 /**
@@ -24,7 +25,7 @@ interface MainHeroProps {
  * Mobile: full-bleed `scene-2.mp4` (top marigold toran & bells completely visible!)
  * behind a centered frosted-parchment sanctuary card.
  */
-export function MainHero({ isOpened }: MainHeroProps) {
+export function MainHero({ isOpened, guestName }: MainHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -168,6 +169,20 @@ export function MainHero({ isOpened }: MainHeroProps) {
           {INVITATION_DATA.hero.subtitleEn}
         </p>
 
+        {guestName && (
+          <p className="hero-meta-stagger mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold/65 bg-cream/95 px-4 py-1 text-xs shadow-xs">
+            <span className="font-guj-sans shrink-0 font-medium text-gold-dark">
+              સાદર નિમંત્રણ
+            </span>
+            <span aria-hidden="true" className="text-gold">
+              •
+            </span>
+            <span className="font-en-serif truncate text-sm font-semibold text-maroon-deep">
+              {guestName}
+            </span>
+          </p>
+        )}
+
         <div className="hero-meta-stagger mt-4 inline-flex flex-col items-center rounded-full border border-gold/65 bg-ivory/95 px-4 py-1.5 shadow-xs sm:mt-5 sm:px-5 sm:py-2">
           <span className="font-en-sans text-[10px] font-semibold tracking-[0.16em] text-maroon uppercase sm:text-[11px] sm:tracking-[0.18em]">
             {INVITATION_DATA.calendar.dateEn}
@@ -232,6 +247,20 @@ export function MainHero({ isOpened }: MainHeroProps) {
             <p className="hero-meta-stagger font-en-sans mt-3 text-xs font-medium tracking-[0.28em] text-sage uppercase lg:text-sm">
               {INVITATION_DATA.hero.subtitleEn}
             </p>
+
+            {guestName && (
+              <p className="hero-meta-stagger mt-4 inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold/65 bg-cream/95 px-4 py-1 text-xs shadow-xs">
+                <span className="font-guj-sans shrink-0 font-medium text-gold-dark">
+                  સાદર નિમંત્રણ
+                </span>
+                <span aria-hidden="true" className="text-gold">
+                  •
+                </span>
+                <span className="font-en-serif truncate text-sm font-semibold text-maroon-deep">
+                  {guestName}
+                </span>
+              </p>
+            )}
 
             <div className="hero-meta-stagger mt-7 inline-flex flex-col items-center rounded-full border border-gold/70 bg-ivory/95 px-6 py-2.5 shadow-[inset_0_1px_0_rgba(255,249,238,0.95),0_10px_24px_-10px_rgba(112,45,58,0.22)]">
               <span className="font-en-sans text-xs font-semibold tracking-[0.22em] text-maroon uppercase">

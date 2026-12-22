@@ -24,9 +24,23 @@ const SESSION_OPENED_KEY = "jinal_shrimant_opened_v1";
 export function InvitationExperience() {
   const [isOpened, setIsOpened] = useState(false);
   const [heroRevealed, setHeroRevealed] = useState(false);
+  const [guestName, setGuestName] = useState<string | null>(null);
   const musicRef = useRef<MusicControllerHandle>(null);
 
   useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const rawGuest = params.get("to") ?? params.get("guest") ?? params.get("name");
+      if (rawGuest) {
+        const cleaned = rawGuest.replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 48);
+        if (cleaned.length > 0) {
+          setGuestName(cleaned);
+        }
+      }
+    } catch {
+      // URLSearchParams unavailable
+    }
+
     try {
       if (window.sessionStorage.getItem(SESSION_OPENED_KEY) === "1") {
         setIsOpened(true);
@@ -93,6 +107,7 @@ export function InvitationExperience() {
       {/* Section 01: Ganesha & Brass Diya Opening Experience + Dwar-Darshan Doors */}
       <OpeningScreen
         isOpen={isOpened}
+        guestName={guestName}
         onEnter={handleEnterInvitation}
         onHeroPeek={handleHeroPeek}
         onUserGestureMusic={handleUserGestureMusic}
@@ -100,7 +115,7 @@ export function InvitationExperience() {
 
       <main aria-hidden={!isOpened}>
         {/* Section 02: Royal Jharokha & Shrimant Hero */}
-        <MainHero isOpened={heroRevealed || isOpened} />
+        <MainHero isOpened={heroRevealed || isOpened} guestName={guestName} />
 
         <SectionTransition tone="gold" />
 
