@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createScope, createTimeline, onScroll, stagger } from "animejs";
-import { Sparkles } from "lucide-react";
+import { CalendarPlus, Download, Sparkles } from "lucide-react";
 import { INVITATION_DATA } from "@/data/invitation";
+import { downloadIcsFile, getGoogleCalendarUrl } from "@/lib/calendar";
 import {
   calculateTimeRemaining,
   getTargetTimestampMs,
@@ -123,6 +124,7 @@ export function CountdownTimer() {
   }, []);
 
   const { countdown, eventTiming, calendar, developerCredit } = INVITATION_DATA;
+  const googleCalendarUrl = getGoogleCalendarUrl();
 
   return (
     <footer
@@ -148,7 +150,7 @@ export function CountdownTimer() {
             </div>
 
             <p className="font-en-sans mt-1.5 text-[10px] font-semibold tracking-[0.22em] text-gold-dark uppercase sm:text-xs sm:tracking-[0.26em]">
-              {calendar.dateEn}
+              {calendar.dateEn} • {eventTiming.ceremonyTimeLabelEn} IST
             </p>
 
             <LotusDivider className="my-4 max-w-[10rem] sm:my-5 sm:max-w-[12rem]" />
@@ -194,6 +196,32 @@ export function CountdownTimer() {
                     {countdown.dateOnlyNoteEn}
                   </p>
                 )}
+
+                <div className="mt-6 flex flex-col items-center gap-2.5 sm:mt-7">
+                  <p className="font-en-sans text-[10px] font-semibold tracking-[0.24em] text-gold-dark uppercase">
+                    Save the Date
+                  </p>
+                  <div className="flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row">
+                    <a
+                      href={googleCalendarUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="royal-btn-primary inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-gold bg-maroon px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-cream uppercase hover:bg-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-auto"
+                    >
+                      <CalendarPlus className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
+                      <span className="font-en-sans">Google Calendar</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={downloadIcsFile}
+                      className="royal-btn-secondary inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-gold/80 bg-ivory/95 px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-maroon uppercase hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-auto"
+                    >
+                      <Download className="h-3.5 w-3.5 text-gold-dark" aria-hidden="true" />
+                      <span className="font-en-sans">Apple / iCal (.ics)</span>
+                    </button>
+                  </div>
+                </div>
               </>
             )}
           </OrnamentalFrame>

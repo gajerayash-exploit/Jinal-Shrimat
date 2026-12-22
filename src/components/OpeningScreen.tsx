@@ -257,19 +257,31 @@ export function OpeningScreen({
           {/* Top Compact Sacred Header */}
           <div className="shrink-0 pt-1 text-center">
             <p
-              className="opening-card-stagger font-guj-serif text-[1.1rem] font-bold tracking-wide text-maroon-deep sm:text-xl"
+              className="opening-card-stagger font-guj-serif text-[1.05rem] font-bold tracking-wide text-maroon-deep sm:text-lg"
               style={{ lineHeight: 1.4 }}
             >
               {INVITATION_DATA.opening.mantraGu}
             </p>
-            <p className="opening-card-stagger font-en-sans mt-0.5 text-[9px] font-semibold tracking-[0.26em] text-gold-dark uppercase">
+            <p className="opening-card-stagger mt-0.5 flex items-center justify-center gap-2">
+              <span
+                className="font-guj-serif text-sm font-bold text-maroon sm:text-base"
+                style={{ lineHeight: 1.35 }}
+              >
+                {INVITATION_DATA.honouree.gu}
+              </span>
+              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold" />
+              <span className="font-en-serif gold-shimmer-text text-sm font-semibold tracking-[0.2em] uppercase sm:text-base">
+                {INVITATION_DATA.honouree.en}
+              </span>
+            </p>
+            <p className="opening-card-stagger font-en-sans mt-0.5 text-[8.5px] font-semibold tracking-[0.26em] text-gold-dark uppercase">
               {INVITATION_DATA.occasion.en}
             </p>
           </div>
 
           {/* Centerpiece Unobstructed Arched Video Stage (Ganesha + Glowing Brass Diya) */}
           <div className="opening-media-reveal relative my-2 flex min-h-0 w-full flex-1 items-center justify-center">
-            <div className="royal-video-frame relative aspect-[9/16] h-full max-h-[min(68dvh,640px)] max-w-[min(92vw,370px)] overflow-hidden rounded-t-[160px] rounded-b-3xl border-2 border-gold/75 bg-cream p-1.5">
+            <div className="royal-video-frame relative aspect-[9/16] h-full max-h-[min(65dvh,620px)] max-w-[min(92vw,370px)] overflow-hidden rounded-t-[160px] rounded-b-3xl border-2 border-gold/75 bg-cream p-1.5">
               <div className="relative h-full w-full overflow-hidden rounded-t-[152px] rounded-b-2xl">
                 <CinematicVideo
                   assetKey="opening"

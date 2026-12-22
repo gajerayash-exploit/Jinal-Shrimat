@@ -23,6 +23,7 @@ export interface EventTimingConfig {
    * Requires family confirmation before publication; never silently alter the printed time wording.
    */
   ceremonyTimeLabelGu: string;
+  ceremonyTimeLabelEn: string;
   ceremonyTimeNeedsConfirmation: boolean;
   bhojanTimeLabelGu: string;
   bhojanTimeLabelEn: string;
@@ -178,6 +179,7 @@ const EVENT_TIMING: EventTimingConfig = {
   timezone: "Asia/Kolkata",
   timezoneOffset: "+05:30",
   ceremonyTimeLabelGu: "સવારે ૧૦:૦૦ કલાકે",
+  ceremonyTimeLabelEn: "10:00 AM",
   ceremonyTimeNeedsConfirmation: false,
   bhojanTimeLabelGu: "બપોરે : ૧૨:૦૦ કલાકે",
   bhojanTimeLabelEn: "12:00 PM",
@@ -404,7 +406,7 @@ export function buildWhatsAppInvitationMessage(liveUrl?: string): string {
     "",
     "📅 *Date:* Sunday, 10 January 2027",
     "🪔 *Tithi:* Samvat 2083, Posh Sud 3",
-    `🕰️ *Muhurat:* ${EVENT_TIMING.ceremonyTimeLabelGu}`,
+    `🕰️ *Muhurat:* ${EVENT_TIMING.ceremonyTimeLabelEn}`,
     `🍽️ *Bhojan:* ${EVENT_TIMING.bhojanTimeLabelEn}`,
     "📍 *Venue:* Speed Well Party Plot, Mota Mava, Rajkot",
     "",

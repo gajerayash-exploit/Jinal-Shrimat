@@ -40,10 +40,10 @@ export interface VideoAsset {
 }
 
 export const IMAGE_ASSETS = {
-  ganeshaMedallion: "/images/ganesha-medallion.png",
-  heroJharokha: "/images/hero-jharokha-bg.png",
-  palaceAlcove: "/images/palace-alcove-bg.png",
-  venueEntrance: "/images/venue-palace-entrance.png",
+  ganeshaMedallion: "/images/ganesha-medallion.webp",
+  heroJharokha: "/images/hero-jharokha-bg.webp",
+  palaceAlcove: "/images/palace-alcove-bg.webp",
+  venueEntrance: "/images/venue-palace-entrance.webp",
   whatsappOgCard: "/images/whatsapp-og-card.jpg",
 } as const;
 

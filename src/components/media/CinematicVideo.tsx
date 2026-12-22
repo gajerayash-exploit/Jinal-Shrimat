@@ -228,7 +228,6 @@ export function CinematicVideo({
         <video
           ref={videoRef}
           src={asset.src}
-          poster={asset.poster}
           autoPlay
           muted
           playsInline

@@ -3,6 +3,7 @@
 import type { ReactNode, RefObject } from "react";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { Navigation } from "@/components/Navigation";
+import { BackToTopButton } from "@/components/BackToTopButton";
 import { MusicController, type MusicControllerHandle } from "@/components/MusicController";
 
 interface PageShellProps {
@@ -27,6 +28,7 @@ export function PageShell({
       <ScrollProgressBar visible={showChrome} />
       <Navigation visible={showChrome} onReplayOpening={onReplayOpening} />
       {children}
+      <BackToTopButton visible={showChrome} />
       <MusicController ref={musicRef} />
     </div>
   );
