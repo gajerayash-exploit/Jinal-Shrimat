@@ -122,6 +122,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
           src={IMAGE_ASSETS.heroJharokha}
           alt=""
           fill
+          loading="lazy"
           sizes="100vw"
           className="scale-105 object-cover opacity-15 blur-md"
         />

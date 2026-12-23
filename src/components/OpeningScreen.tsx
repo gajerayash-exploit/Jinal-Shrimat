@@ -255,6 +255,7 @@ export function OpeningScreen({
             src={IMAGE_ASSETS.heroJharokha}
             alt=""
             fill
+            loading="lazy"
             sizes="100vw"
             className="scale-105 object-cover opacity-18 blur-md"
           />
@@ -316,6 +317,7 @@ export function OpeningScreen({
                   viewport="mobile"
                   active={!isOpen && !exiting}
                   priority={true}
+                  observeVisibility={false}
                   objectPosition="center center"
                   className="pointer-events-none absolute inset-0 z-0"
                 />
@@ -370,6 +372,7 @@ export function OpeningScreen({
                   viewport="desktop"
                   active={!isOpen && !exiting}
                   priority={true}
+                  observeVisibility={false}
                   objectPosition="center center"
                   className="pointer-events-none absolute inset-0 z-0"
                 />

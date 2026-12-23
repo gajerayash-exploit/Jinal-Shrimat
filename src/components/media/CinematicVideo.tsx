@@ -12,6 +12,7 @@ interface CinematicVideoProps {
   objectPosition?: string;
   priority?: boolean;
   viewport?: "mobile" | "desktop" | "all";
+  observeVisibility?: boolean;
 }
 
 /**
@@ -28,6 +29,7 @@ export function CinematicVideo({
   objectPosition = "center center",
   priority,
   viewport = "all",
+  observeVisibility = true,
 }: CinematicVideoProps) {
   const asset = VIDEO_ASSETS[assetKey];
   const isPriority = priority ?? asset.priority;
@@ -84,6 +86,9 @@ export function CinematicVideo({
     if (isPriority) {
       setShouldLoad(true);
       setIsVisible(true);
+      if (!observeVisibility) {
+        return;
+      }
     }
 
     const el = containerRef.current;
@@ -120,7 +125,7 @@ export function CinematicVideo({
       loadObserver?.disconnect();
       visibilityObserver.disconnect();
     };
-  }, [active, isPriority, matchesViewport, useStaticFallback]);
+  }, [active, isPriority, matchesViewport, observeVisibility, useStaticFallback]);
 
   // Imperative muted/playsInline + readyState + first-touch & visibilitychange resilience
   useEffect(() => {
@@ -244,6 +249,11 @@ export function CinematicVideo({
           onLoadedData={() => setVideoReady(true)}
           onCanPlay={() => setVideoReady(true)}
           onPlaying={() => setVideoReady(true)}
+          onTimeUpdate={() => {
+            if (!videoReady) {
+              setVideoReady(true);
+            }
+          }}
           onError={() => setUseStaticFallback(true)}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
           style={{
