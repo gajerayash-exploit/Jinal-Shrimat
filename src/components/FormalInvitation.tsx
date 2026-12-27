@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { animate, createScope, createTimeline, onScroll, stagger } from "animejs";
+import { animate, createScope, createTimeline, onScroll } from "animejs";
 import { Clock, UtensilsCrossed } from "lucide-react";
 import { IMAGE_ASSETS } from "@/data/assets";
 import { INVITATION_DATA } from "@/data/invitation";
@@ -36,21 +36,20 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
 
       tl.add(".invitation-stage", {
         opacity: [0, 1],
-        scale: [0.94, 1],
-        translateY: [mobile ? 18 : 30, 0],
-        rotateX: mobile ? [0, 0] : [6, 0],
-        duration: 900,
+        scale: [0.95, 1],
+        translateY: [mobile ? 16 : 26, 0],
+        rotateX: mobile ? [0, 0] : [5, 0],
+        duration: 850,
       })
         .add(
-          ".invitation-line",
+          ".invitation-arch-content",
           {
             opacity: [0, 1],
-            translateY: [14, 0],
-            filter: ["blur(4px)", "blur(0px)"],
-            duration: 680,
-            delay: stagger(95),
+            scale: [1.14, 1],
+            duration: 2000,
+            ease: "outCubic",
           },
-          "-=520"
+          "-=600"
         )
         .add(
           ".invitation-schedule",
@@ -59,7 +58,7 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
             translateY: [16, 0],
             duration: 650,
           },
-          "-=380"
+          "-=900"
         );
 
       disconnectReveal = observeSectionReveal(root, () => tl.play());
@@ -109,7 +108,7 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
 
       <div className="relative z-10 mx-auto max-w-5xl px-3 sm:px-6">
         {/* Proportional 9:16 Cinema Parchment Card Stage */}
-        <div className="invitation-stage royal-video-frame relative mx-auto flex min-h-[560px] w-full max-w-[460px] items-center justify-center overflow-hidden rounded-3xl border-2 border-gold/70 bg-cream will-change-transform sm:min-h-[760px] sm:max-w-[520px]">
+        <div className="invitation-stage royal-video-frame relative mx-auto aspect-[9/16] w-full max-w-[440px] overflow-hidden rounded-3xl border-2 border-gold/70 bg-cream will-change-transform sm:max-w-[500px]">
           <div className="invitation-video-zoom pointer-events-none absolute inset-0 z-0 will-change-transform">
             <CinematicVideo
               assetKey="formalInvitation"
@@ -124,80 +123,85 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
             <div className="animate-light-sweep absolute inset-y-0 w-36 bg-gradient-to-r from-transparent via-gold-light/18 to-transparent" />
           </div>
 
-          {/* Feathered warm ivory veil inside the carved parchment center */}
+          {/* Feathered warm ivory veil strictly inside the carved parchment arch */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-3.5 inset-y-10 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(255,249,238,0.93)_0%,rgba(255,249,238,0.82)_68%,rgba(255,249,238,0.1)_100%)] sm:inset-x-10 sm:inset-y-20"
+            className="pointer-events-none absolute inset-x-[14%] top-[21%] bottom-[25%] z-10 rounded-t-[130px] rounded-b-3xl bg-[radial-gradient(ellipse_at_center,rgba(255,249,238,0.94)_0%,rgba(255,249,238,0.84)_70%,rgba(255,249,238,0.08)_100%)]"
           />
 
-          {/* Safe inset keeping Gujarati text cleanly inside the floral arch */}
-          <div className="relative z-20 mx-auto w-full px-5 py-14 text-center sm:px-14 sm:py-28">
-            <p
-              id="formal-invitation-heading"
-              className="invitation-line font-en-sans text-[10px] font-semibold tracking-[0.24em] text-maroon uppercase sm:text-xs sm:tracking-[0.26em]"
-            >
-              {INVITATION_DATA.formalInvitation.headingEn}
-            </p>
+          {/* Safe Arch Inset: content scales down smoothly from 1.14 -> 1 to fit inside the parchment */}
+          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[16%] pt-[22%] pb-[26%] text-center">
+            <div className="invitation-arch-content flex w-full flex-col items-center will-change-transform">
+              <p
+                id="formal-invitation-heading"
+                className="font-en-sans text-[9.5px] font-semibold tracking-[0.22em] text-maroon uppercase sm:text-[11px] sm:tracking-[0.24em]"
+              >
+                {INVITATION_DATA.formalInvitation.headingEn}
+              </p>
 
-            <LotusDivider className="my-4 max-w-[10rem] sm:my-5 sm:max-w-[12rem]" />
+              <LotusDivider className="my-2 max-w-[7.5rem] sm:my-3.5 sm:max-w-[10.5rem]" />
 
-            <div className="space-y-2 sm:space-y-3">
-              {INVITATION_DATA.formalInvitation.paragraph1Gu.map((line) => {
-                const honoureeGu = INVITATION_DATA.honouree.gu;
-                const startsWithHonouree = line.startsWith(honoureeGu);
+              <div className="w-full space-y-1 sm:space-y-2">
+                {INVITATION_DATA.formalInvitation.paragraph1Gu.map((line) => {
+                  const honoureeGu = INVITATION_DATA.honouree.gu;
+                  const startsWithHonouree = line.startsWith(honoureeGu);
 
-                return (
+                  return (
+                    <p
+                      key={line}
+                      className="font-guj-serif text-[0.78rem] font-medium text-ink sm:text-[1.02rem]"
+                      style={{ lineHeight: 1.65 }}
+                    >
+                      {startsWithHonouree ? (
+                        <>
+                          <strong className="font-bold text-maroon-deep">
+                            {honoureeGu}
+                          </strong>
+                          {line.slice(honoureeGu.length)}
+                        </>
+                      ) : (
+                        line
+                      )}
+                    </p>
+                  );
+                })}
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="my-2 flex items-center justify-center gap-2 sm:my-3"
+              >
+                <span className="h-1 w-1 rounded-full bg-gold sm:h-1.5 sm:w-1.5" />
+                <span className="h-1.5 w-1.5 rounded-full bg-maroon/80 sm:h-2 sm:w-2" />
+                <span className="h-1 w-1 rounded-full bg-gold sm:h-1.5 sm:w-1.5" />
+              </div>
+
+              <div className="w-full space-y-1 sm:space-y-2">
+                {INVITATION_DATA.formalInvitation.paragraph2Gu.map((line) => (
                   <p
                     key={line}
-                    className="invitation-line font-guj-serif text-[1.02rem] font-medium text-ink sm:text-xl"
-                    style={{ lineHeight: 1.85 }}
+                    className="font-guj-sans text-[0.74rem] font-medium text-maroon-deep sm:text-[0.95rem]"
+                    style={{ lineHeight: 1.65 }}
                   >
-                    {startsWithHonouree ? (
-                      <>
-                        <strong className="font-bold text-maroon-deep">
-                          {honoureeGu}
-                        </strong>
-                        {line.slice(honoureeGu.length)}
-                      </>
-                    ) : (
-                      line
-                    )}
+                    {line}
                   </p>
-                );
-              })}
+                ))}
+              </div>
+
+              <LotusDivider
+                className="my-2 max-w-[7.5rem] sm:my-3.5 sm:max-w-[10.5rem]"
+                tone="maroon"
+              />
+
+              <p className="font-en-serif mx-auto max-w-[16rem] text-[11px] italic leading-snug text-sage sm:max-w-xs sm:text-sm">
+                {INVITATION_DATA.formalInvitation.translationEn}
+              </p>
             </div>
-
-            <div
-              aria-hidden="true"
-              className="invitation-line my-4 flex items-center justify-center gap-2.5 sm:my-5"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              <span className="h-2 w-2 rounded-full bg-maroon/80" />
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-            </div>
-
-            <div className="space-y-2 sm:space-y-3">
-              {INVITATION_DATA.formalInvitation.paragraph2Gu.map((line) => (
-                <p
-                  key={line}
-                  className="invitation-line font-guj-sans text-[0.95rem] font-medium text-maroon-deep sm:text-lg"
-                  style={{ lineHeight: 1.85 }}
-                >
-                  {line}
-                </p>
-              ))}
-            </div>
-
-            <LotusDivider className="my-5 max-w-[10rem] sm:my-6 sm:max-w-[12rem]" tone="maroon" />
-
-            <p className="invitation-line font-en-serif mx-auto max-w-sm text-sm italic leading-relaxed text-sage sm:text-lg">
-              {INVITATION_DATA.formalInvitation.translationEn}
-            </p>
           </div>
         </div>
 
         {/* Clean 2-Step Sunday Program Schedule Strip */}
-        <div className="invitation-schedule royal-card-shadow mx-auto mt-6 w-full max-w-[460px] rounded-2xl border border-gold/65 bg-cream/95 px-4 py-4 text-center sm:mt-8 sm:max-w-[520px] sm:px-6 sm:py-5">
+        <div className="invitation-schedule royal-card-shadow mx-auto mt-6 w-full max-w-[440px] rounded-2xl border border-gold/65 bg-cream/95 px-4 py-4 text-center sm:mt-8 sm:max-w-[500px] sm:px-6 sm:py-5">
           <p className="font-en-sans text-[10px] font-semibold tracking-[0.22em] text-gold-dark uppercase">
             {INVITATION_DATA.calendar.dateEn} • PROGRAM SCHEDULE
           </p>
