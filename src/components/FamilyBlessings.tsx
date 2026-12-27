@@ -1,18 +1,22 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, createScope, createTimeline, onScroll, stagger } from "animejs";
+import Image from "next/image";
+import { animate, createScope, createTimeline, onScroll } from "animejs";
+import { IMAGE_ASSETS } from "@/data/assets";
 import { INVITATION_DATA } from "@/data/invitation";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { DiyaAccent } from "@/components/ornaments/DiyaAccent";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
-import { OrnamentalFrame } from "@/components/ornaments/OrnamentalFrame";
+import { JaaliOverlay } from "@/components/ornaments/JaaliOverlay";
 import { isMobileViewport, observeSectionReveal, prefersReducedMotion } from "@/lib/motion";
 
 /**
  * Section 03 — Family Blessings.
- * Mobile: full-bleed blush rose & jharokha video (`scene-4.mp4`) behind a luminous frosted parchment card.
- * Desktop: 2-column royal editorial spread with scalloped arch clip-path bloom and scroll parallax.
+ * Places the blessings typography inside `scene-4.mp4`'s carved golden jharokha arch.
+ * As the video pulls back from the close-up blush rose to reveal the full arch,
+ * the inner content scales down smoothly in one cohesive motion (`1.14 -> 1`)
+ * to fit cleanly inside the arch frame without overflowing.
  */
 export function FamilyBlessings({ active = true }: { active?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -31,38 +35,27 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
         autoplay: false,
       });
 
-      tl.add(
-        ".blessings-media-arch",
-        mobile
-          ? {
-              opacity: [0, 1],
-              scale: [0.95, 1],
-              duration: 900,
-            }
-          : {
-              opacity: [0, 1],
-              clipPath: [
-                "inset(10% 5% 10% 5% round 190px 190px 24px 24px)",
-                "inset(0% 0% 0% 0% round 190px 190px 24px 24px)",
-              ],
-              duration: 1000,
-            }
-      ).add(
-        ".blessings-stagger",
+      tl.add(".blessings-stage", {
+        opacity: [0, 1],
+        scale: [0.95, 1],
+        translateY: [mobile ? 16 : 26, 0],
+        duration: 850,
+      }).add(
+        ".blessings-arch-content",
         {
           opacity: [0, 1],
-          translateY: [mobile ? 14 : 22, 0],
-          duration: 720,
-          delay: stagger(130),
+          scale: [1.14, 1],
+          duration: 2000,
+          ease: "outCubic",
         },
-        "-=650"
+        "-=600"
       );
 
       disconnectReveal = observeSectionReveal(root, () => tl.play());
 
       if (!mobile) {
         animate(".blessings-scroll-zoom", {
-          scale: [1.06, 1],
+          scale: [1.04, 1],
           ease: "linear",
           autoplay: onScroll({
             target: root,
@@ -85,49 +78,57 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
       ref={sectionRef}
       id="blessings"
       aria-labelledby="blessings-heading"
-      className="relative flex min-h-[82dvh] items-center overflow-hidden bg-ivory py-10 sm:py-20 md:min-h-0"
+      className="ivory-royal-bg relative overflow-hidden py-10 sm:py-22"
     >
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:items-stretch md:gap-6 lg:gap-12">
-          {/* Uncropped 9:16 Scene 4 Video Arch (Single mount across mobile & desktop) */}
-          <div className="blessings-media-arch flex justify-center will-change-transform md:col-span-5">
-            <div className="royal-video-frame relative mx-auto aspect-[9/16] h-[min(58dvh,460px)] w-auto max-w-full overflow-hidden rounded-t-[190px] rounded-b-3xl border-2 border-gold/70 bg-cream p-1.5 sm:p-2 md:aspect-auto md:h-full md:min-h-[500px] md:w-full md:max-w-[380px] lg:min-h-[620px]">
-              <div className="blessings-scroll-zoom relative h-full w-full overflow-hidden rounded-t-[180px] rounded-b-2xl will-change-transform">
-                <CinematicVideo
-                  assetKey="blessings"
-                  active={active}
-                  objectPosition="center center"
-                  className="pointer-events-none absolute inset-0 z-0"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-deep/15 via-transparent to-transparent"
-                />
-              </div>
-            </div>
+      {/* Desktop Ambient Architectural Surround */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
+        <Image
+          src={IMAGE_ASSETS.palaceAlcove}
+          alt=""
+          fill
+          loading="lazy"
+          sizes="100vw"
+          className="scale-105 object-cover opacity-15 blur-md"
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,237,223,0.5)_0%,rgba(245,237,223,0.92)_75%)]" />
+      </div>
+
+      <JaaliOverlay opacity={0.045} />
+
+      <div className="relative z-10 mx-auto max-w-5xl px-3 sm:px-6">
+        {/* Proportional 9:16 Scene 4 Jharokha Arch Stage */}
+        <div className="blessings-stage royal-video-frame relative mx-auto aspect-[9/16] w-full max-w-[440px] overflow-hidden rounded-3xl border-2 border-gold/70 bg-cream will-change-transform sm:max-w-[500px]">
+          <div className="blessings-scroll-zoom pointer-events-none absolute inset-0 z-0 will-change-transform">
+            <CinematicVideo
+              assetKey="blessings"
+              active={active}
+              objectPosition="center center"
+              className="pointer-events-none absolute inset-0 z-0"
+            />
           </div>
 
-          {/* Right Column: Editorial Blessings Card */}
-          <div className="md:col-span-7 md:flex">
-            <OrnamentalFrame
-              variant="parchment"
-              className="h-full w-full bg-cream"
-              innerClassName="flex flex-col items-center justify-center text-center"
-            >
-              <div className="blessings-stagger flex flex-col items-center">
-                <DiyaAccent size="md" />
-                <h2
-                  id="blessings-heading"
-                  className="font-guj-serif mt-2.5 text-[1.35rem] font-semibold text-maroon sm:mt-3 sm:text-3xl lg:text-[2.15rem]"
-                  style={{ lineHeight: 1.55 }}
-                >
-                  {INVITATION_DATA.blessings.headingGu}
-                </h2>
-              </div>
+          {/* Feathered warm ivory veil strictly inside the central jharokha arch */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-[13%] top-[20%] bottom-[32%] z-10 rounded-t-[130px] rounded-b-3xl bg-[radial-gradient(ellipse_at_center,rgba(255,249,238,0.94)_0%,rgba(255,249,238,0.84)_70%,rgba(255,249,238,0.08)_100%)]"
+          />
 
-              <LotusDivider className="my-4 sm:my-6" />
+          {/* Safe Arch Inset: content scales down smoothly from 1.14 -> 1 to fit inside the arch */}
+          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[15%] pt-[21%] pb-[33%] text-center">
+            <div className="blessings-arch-content flex w-full flex-col items-center will-change-transform">
+              <DiyaAccent size="sm" />
 
-              <div className="space-y-3 sm:space-y-5">
+              <h2
+                id="blessings-heading"
+                className="font-guj-serif mt-1.5 text-[0.98rem] font-semibold text-maroon sm:mt-2 sm:text-[1.35rem]"
+                style={{ lineHeight: 1.45 }}
+              >
+                {INVITATION_DATA.blessings.headingGu}
+              </h2>
+
+              <LotusDivider className="my-2 max-w-[7.5rem] sm:my-3.5 sm:max-w-[10.5rem]" />
+
+              <div className="w-full space-y-1.5 sm:space-y-2.5">
                 {INVITATION_DATA.blessings.linesGu.map((line, index) => {
                   const isHonouree = index === INVITATION_DATA.blessings.linesGu.length - 1;
                   const husbandGu = INVITATION_DATA.husband.gu;
@@ -136,12 +137,12 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
                   return (
                     <p
                       key={line}
-                      className={`blessings-stagger ${
+                      className={
                         isHonouree
-                          ? "font-guj-serif pt-1.5 text-[1.7rem] font-bold text-maroon-deep sm:pt-2 sm:text-4xl"
-                          : "font-guj-sans text-base font-medium text-ink sm:text-xl"
-                      }`}
-                      style={{ lineHeight: isHonouree ? 1.5 : 1.82 }}
+                          ? "font-guj-serif pt-0.5 text-[1.25rem] font-bold text-maroon-deep sm:pt-1 sm:text-[1.7rem]"
+                          : "font-guj-sans text-[0.78rem] font-medium text-ink sm:text-[0.98rem]"
+                      }
+                      style={{ lineHeight: isHonouree ? 1.4 : 1.6 }}
                     >
                       {startsWithHusband ? (
                         <>
@@ -158,12 +159,15 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
                 })}
               </div>
 
-              <LotusDivider className="my-5 sm:my-7" tone="maroon" />
+              <LotusDivider
+                className="my-2 max-w-[7.5rem] sm:my-3.5 sm:max-w-[10.5rem]"
+                tone="maroon"
+              />
 
-              <p className="blessings-stagger font-en-serif mx-auto max-w-lg text-base italic leading-relaxed text-maroon/90 sm:text-xl">
+              <p className="font-en-serif mx-auto max-w-[16rem] text-[11px] italic leading-snug text-maroon/90 sm:max-w-xs sm:text-sm">
                 &ldquo;{INVITATION_DATA.blessings.translationEn}&rdquo;
               </p>
-            </OrnamentalFrame>
+            </div>
           </div>
         </div>
       </div>
