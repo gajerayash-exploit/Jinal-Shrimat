@@ -185,7 +185,7 @@ const EVENT_TIMING: EventTimingConfig = {
   bhojanTimeLabelEn: "12:00 PM",
 };
 
-const VENUE_SEARCH_QUERY = "Speedwell Party Plot, Mota Mava, Rajkot, Gujarat";
+const VENUE_SEARCH_QUERY = "Speedwell Party Plot, Field Marshal Road, Near Ambika Township, Mota Mava, Rajkot, Gujarat";
 
 /**
  * Resolves the configured Google Maps place URL.
@@ -294,9 +294,9 @@ export const INVITATION_DATA: InvitationData = {
   venue: {
     headingGu: "શુભ સ્થળ",
     nameGu: "સ્પીડ વેલ પાર્ટી પ્લોટ",
-    addressGu: "મોટા મવા, રાજકોટ",
+    addressGu: "ફીલ્ડ માર્શલ રોડ, અંબિકા ટાઉનશીપ પાસે, મોટા મવા, રાજકોટ",
     nameEn: "SPEED WELL PARTY PLOT",
-    addressEn: "MOTA MAVA, RAJKOT",
+    addressEn: "FIELD MARSHAL ROAD, NEAR AMBIKA TOWNSHIP, MOTA MAVA, RAJKOT",
     mapsButtonEn: "Open in Google Maps",
     shareLocationButtonEn: "Share Location",
     locationCopiedGu: "સ્થળની લિંક કોપી થઈ ગઈ",
@@ -342,10 +342,10 @@ export const INVITATION_DATA: InvitationData = {
   },
   share: {
     title: "Jinal's Shrimant Sanskar | 10 January 2027",
-    text: "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે (રવિવાર, તા. ૧૦-૧-૨૦૨૭ | સ્પીડ વેલ પાર્ટી પ્લોટ, મોટા મવા, રાજકોટ) આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
+    text: "સહર્ષ આમંત્રણ! અમારી લાડકી જીનલના સિમંત સંસ્કાર પ્રસંગે (રવિવાર, તા. ૧૦-૧-૨૦૨૭ | સ્પીડ વેલ પાર્ટી પ્લોટ, ફીલ્ડ માર્શલ રોડ, અંબિકા ટાઉનશીપ પાસે, મોટા મવા, રાજકોટ) આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
     locationTitle: "સ્પીડ વેલ પાર્ટી પ્લોટ — શુભ સ્થળ | Speed Well Party Plot, Rajkot",
     locationText:
-      "શુભ સ્થળ: સ્પીડ વેલ પાર્ટી પ્લોટ, મોટા મવા, રાજકોટ (Speed Well Party Plot, Mota Mava, Rajkot)",
+      "શુભ સ્થળ: સ્પીડ વેલ પાર્ટી પ્લોટ, ફીલ્ડ માર્શલ રોડ, અંબિકા ટાઉનશીપ પાસે, મોટા મવા, રાજકોટ (Speed Well Party Plot, Field Marshal Road, Near Ambika Township, Mota Mava, Rajkot)",
   },
   audio: {
     customAudioUrl: "/audio/ambience.mp3",
@@ -442,7 +442,7 @@ export function buildWhatsAppInvitationMessage(
     "🪔 *Tithi:* Samvat 2083, Posh Sud 3",
     `🕰️ *Muhurat:* ${EVENT_TIMING.ceremonyTimeLabelEn}`,
     `🍽️ *Bhojan:* ${EVENT_TIMING.bhojanTimeLabelEn}`,
-    "📍 *Venue:* Speed Well Party Plot, Mota Mava, Rajkot",
+    "📍 *Venue:* Speed Well Party Plot, Field Marshal Road, Near Ambika Township, Mota Mava, Rajkot",
     "",
     "🤍 *With Love & Blessings:*",
     "Ashokbhai, Ilaben, Jenilbhai & Vasu Vanpariya"
