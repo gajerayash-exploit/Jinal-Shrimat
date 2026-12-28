@@ -104,22 +104,10 @@ export function InvitationExperience() {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleReplayOpening = useCallback(() => {
-    setHeroRevealed(false);
-    setIsOpened(false);
-    try {
-      window.sessionStorage.removeItem(SESSION_OPENED_KEY);
-    } catch {
-      // ignore storage errors
-    }
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <PageShell
       showChrome={isOpened}
       musicRef={musicRef}
-      onReplayOpening={handleReplayOpening}
     >
       {/* Gentle 450ms warm ivory entrance veil so mobile cover settles cleanly */}
       {!isOpened && (
