@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { createScope, createTimeline, stagger } from "animejs";
-import { ExternalLink, MapPin, Share2, Sparkles } from "lucide-react";
+import { ExternalLink, Heart, MapPin, Share2, Sparkles } from "lucide-react";
 import { IMAGE_ASSETS } from "@/data/assets";
 import {
   INVITATION_DATA,
@@ -54,6 +54,9 @@ export function FamilyHosts({ active = true }: { active?: boolean }) {
 
   const whatsappInvitationUrl = getWhatsAppShareUrl(
     buildWhatsAppInvitationMessage(invitationUrl)
+  );
+  const whatsappWishesUrl = getWhatsAppShareUrl(
+    `🌸 *Warm Blessings for ${INVITATION_DATA.honouree.en} & Jenil* 🌸\n\nઅ. સૌ. જીનલના સિમંત સંસ્કાર પ્રસંગે હૃદયપૂર્વકના શુભાશીર્વાદ અને અભિનંદન! 🪔✨`
   );
 
   useEffect(() => {
@@ -215,13 +218,23 @@ export function FamilyHosts({ active = true }: { active?: boolean }) {
               </button>
 
               {hasBlessed && (
-                <div aria-live="polite" className="mt-2.5 text-center">
+                <div aria-live="polite" className="mt-2.5 flex flex-col items-center text-center">
                   <p className="font-guj-sans text-xs font-medium text-maroon">
                     આપના હૃદયપૂર્વકના આશીર્વાદ બદલ આભાર
                   </p>
                   <p className="font-en-serif text-xs italic text-gold-dark">
                     Thank you for your warm blessings
                   </p>
+                  <a
+                    href={whatsappWishesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-gold/60 bg-ivory/95 px-3.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-maroon uppercase transition-colors hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  >
+                    <Heart className="h-3 w-3 text-maroon" aria-hidden="true" />
+                    <span className="font-en-sans">Send Wishes on WhatsApp</span>
+                    <ExternalLink className="h-2.5 w-2.5 text-gold-dark" aria-hidden="true" />
+                  </a>
                 </div>
               )}
             </div>
