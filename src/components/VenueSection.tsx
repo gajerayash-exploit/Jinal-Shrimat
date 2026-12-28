@@ -95,7 +95,7 @@ export function VenueSection({ active = true }: { active?: boolean }) {
       ref={sectionRef}
       id="venue"
       aria-labelledby="venue-heading"
-      className="ivory-royal-bg relative overflow-hidden py-10 sm:py-22"
+      className="ivory-silk-brocade relative overflow-hidden py-10 sm:py-22"
     >
       <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
         <div className="mb-7 text-center sm:mb-10">

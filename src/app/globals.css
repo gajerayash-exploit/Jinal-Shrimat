@@ -72,6 +72,83 @@
     radial-gradient(ellipse at 50% 0%, rgba(255, 249, 238, 0.88) 0%, rgba(245, 237, 223, 0.95) 60%, #EFE2CD 100%);
 }
 
+/* Traditional Royal Maroon Zari Chex (Patola / Banarasi woven gold checks) */
+.maroon-zari-chex {
+  background-color: #531F29;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(128, 49, 64, 0.55) 0%, rgba(69, 22, 32, 0.82) 72%, #3B121B 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(226, 201, 154, 0.14) 0px,
+      rgba(226, 201, 154, 0.14) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(226, 201, 154, 0.14) 0px,
+      rgba(226, 201, 154, 0.14) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(197, 161, 106, 0.06) 0px,
+      rgba(197, 161, 106, 0.06) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(197, 161, 106, 0.06) 0px,
+      rgba(197, 161, 106, 0.06) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+/* Royal Maroon & Antique-Gold Diagonal Jaali Lattice */
+.maroon-diagonal-jaali {
+  background-color: #501C27;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(122, 46, 61, 0.5) 0%, rgba(64, 20, 29, 0.84) 70%, #381018 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(226, 201, 154, 0.12) 0px,
+      rgba(226, 201, 154, 0.12) 1px,
+      transparent 1px,
+      transparent 34px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(226, 201, 154, 0.12) 0px,
+      rgba(226, 201, 154, 0.12) 1px,
+      transparent 1px,
+      transparent 34px
+    );
+}
+
+/* Warm Ivory Banarasi Silk Brocade for contrasting alternating sections */
+.ivory-silk-brocade {
+  background-color: #F5EDDF;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 249, 238, 0.85) 0%, rgba(245, 237, 223, 0.92) 65%, #EADBC2 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(197, 161, 106, 0.08) 0px,
+      rgba(197, 161, 106, 0.08) 1px,
+      transparent 1px,
+      transparent 26px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(112, 45, 58, 0.04) 0px,
+      rgba(112, 45, 58, 0.04) 1px,
+      transparent 1px,
+      transparent 26px
+    );
+}
+
 /* Studio letterpress elevation & subtle gold-bevel framing */
 .royal-card-shadow {
   box-shadow:

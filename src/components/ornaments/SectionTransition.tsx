@@ -55,7 +55,7 @@ export function SectionTransition({ tone = "gold" }: SectionTransitionProps) {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="relative flex w-full items-center justify-center overflow-hidden bg-ivory py-4 sm:py-6"
+      className="relative flex w-full items-center justify-center overflow-hidden border-y border-gold/25 bg-ivory py-4 sm:py-6"
     >
       <div className="mx-auto flex w-full max-w-2xl items-center justify-center gap-4 px-6">
         <div
