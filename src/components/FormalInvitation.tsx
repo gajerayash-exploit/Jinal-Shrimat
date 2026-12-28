@@ -88,7 +88,7 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
       ref={sectionRef}
       id="invitation"
       aria-labelledby="formal-invitation-heading"
-      className="maroon-zari-chex relative overflow-hidden py-10 sm:py-22"
+      className="ivory-royal-bg relative overflow-hidden py-10 sm:py-22"
       style={{ perspective: "1200px" }}
     >
       {/* Desktop Ambient Architectural Surround */}
@@ -99,8 +99,9 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
           fill
           loading="lazy"
           sizes="100vw"
-          className="scale-105 object-cover opacity-10 mix-blend-soft-light blur-md"
+          className="scale-105 object-cover opacity-15 blur-md"
         />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,237,223,0.5)_0%,rgba(245,237,223,0.92)_75%)]" />
       </div>
 
       <JaaliOverlay opacity={0.045} />

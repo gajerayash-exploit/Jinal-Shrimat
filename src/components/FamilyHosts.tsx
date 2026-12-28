@@ -105,7 +105,7 @@ export function FamilyHosts({ active = true }: { active?: boolean }) {
       ref={sectionRef}
       id="hosts"
       aria-labelledby="hosts-heading"
-      className="maroon-diagonal-jaali relative overflow-hidden py-10 sm:py-22"
+      className="ivory-royal-bg relative overflow-hidden py-10 sm:py-22"
     >
       {/* Desktop Ambient Architectural Surround */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
@@ -115,8 +115,9 @@ export function FamilyHosts({ active = true }: { active?: boolean }) {
           fill
           loading="lazy"
           sizes="100vw"
-          className="scale-105 object-cover opacity-10 mix-blend-soft-light blur-md"
+          className="scale-105 object-cover opacity-15 blur-md"
         />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,237,223,0.48)_0%,rgba(245,237,223,0.92)_75%)]" />
       </div>
 
       <JaaliOverlay opacity={0.045} />

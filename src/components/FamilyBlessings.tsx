@@ -78,7 +78,7 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
       ref={sectionRef}
       id="blessings"
       aria-labelledby="blessings-heading"
-      className="ivory-silk-brocade relative overflow-hidden py-10 sm:py-22"
+      className="ivory-royal-bg relative overflow-hidden py-10 sm:py-22"
     >
       {/* Desktop Ambient Architectural Surround */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
