@@ -5,7 +5,7 @@
  *
  * Inventory audit notes (all web copies encoded 720x1280 H.264 Main@3.1 faststart, silent `-an`):
  * - videos/scene 1.mp4 -> public/videos/scene-1.mp4 (4.01s, 720x1280, 9:16, 0.76 MB)
- * - videos/scene 2.mp4 -> public/videos/scene-2.mp4 (5.01s, 720x1280, 9:16, 1.44 MB)
+ * - videos/scene 2.mp4 (replaced by Palace_arch_title_reveal_fbeb08c6_1080p.mp4) -> public/videos/scene-2.mp4 (5.00s, 720x1280, 9:16, 1.45 MB, -an)
  * - videos/scene 3.mp4 -> exact SHA-256 duplicate of scene 2.mp4 (769C0CC5DE42); skipped
  * - videos/scene 4.mp4 -> public/videos/scene-4.mp4 (5.01s, 720x1280, 9:16, 1.37 MB)
  * - videos/scene 5.mp4 -> public/videos/scene-5.mp4 (7.02s, 720x1280, 9:16, 1.77 MB)
@@ -66,17 +66,17 @@ export const VIDEO_ASSETS: Record<VideoAssetKey, VideoAsset> = {
   hero: {
     key: "hero",
     src: "/videos/scene-2.mp4",
-    originalSource: "videos/scene 2.mp4",
+    originalSource: "Palace_arch_title_reveal_fbeb08c6_1080p.mp4",
     poster: IMAGE_ASSETS.heroJharokha,
     width: 720,
     height: 1280,
     aspectRatio: "9/16",
-    durationSec: 5.01,
+    durationSec: 5.0,
     loop: true,
     priority: true,
     hasBakedText: false,
     ariaDescription:
-      "Symmetrical royal Gujarati marble jharokha arch adorned with marigold toran, white jasmine strings, blush roses, and hanging brass bells",
+      "Symmetrical royal Gujarati marble jharokha arch adorned with marigold toran, jasmine strings, blush roses, hanging brass bells, and a radiant golden Om centerpiece",
   },
   blessings: {
     key: "blessings",
