@@ -242,42 +242,6 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
               </p>
             </div>
           </div>
-
-          <div className="my-3.5 h-px w-full bg-gradient-to-r from-transparent via-gold/45 to-transparent sm:my-4" />
-
-          {/* Subtle Festive Attire & Colour Palette Swatch */}
-          <div className="flex flex-col items-center justify-center gap-1.5 sm:flex-row sm:gap-3">
-            <span className="font-guj-sans text-xs font-medium text-maroon">
-              શુભ વેશભૂષા
-            </span>
-            <span aria-hidden="true" className="hidden text-gold sm:inline">
-              •
-            </span>
-            <span className="font-en-sans text-[10px] font-medium tracking-[0.14em] text-sage uppercase">
-              Traditional Indian Festive Attire
-            </span>
-            <span
-              aria-label="Celebration palette: Ivory, Champagne Gold, Dusty Blush, Royal Maroon"
-              className="inline-flex items-center gap-1.5"
-            >
-              <span
-                title="Ivory"
-                className="h-3.5 w-3.5 rounded-full border border-gold/80 bg-ivory shadow-2xs"
-              />
-              <span
-                title="Champagne Gold"
-                className="h-3.5 w-3.5 rounded-full border border-gold-dark/60 bg-gold shadow-2xs"
-              />
-              <span
-                title="Dusty Blush"
-                className="h-3.5 w-3.5 rounded-full border border-gold/70 bg-blush shadow-2xs"
-              />
-              <span
-                title="Royal Maroon"
-                className="h-3.5 w-3.5 rounded-full border border-gold/70 bg-maroon shadow-2xs"
-              />
-            </span>
-          </div>
         </div>
       </div>
     </section>
