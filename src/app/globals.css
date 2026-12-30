@@ -67,20 +67,20 @@
 }
 
 .ivory-royal-bg {
-  background-color: #F5EDDF;
+  background-color: #FAF4EA;
   background-image:
-    radial-gradient(ellipse at 50% 18%, rgba(255, 249, 238, 0.92) 0%, rgba(245, 237, 223, 0.94) 62%, #EADAC2 100%),
+    radial-gradient(ellipse at 50% 18%, rgba(255, 252, 244, 0.96) 0%, rgba(249, 242, 229, 0.95) 62%, #F2E5CF 100%),
     repeating-linear-gradient(
       45deg,
-      rgba(197, 161, 106, 0.048) 0px,
-      rgba(197, 161, 106, 0.048) 1px,
+      rgba(197, 161, 106, 0.055) 0px,
+      rgba(197, 161, 106, 0.055) 1px,
       transparent 1px,
       transparent 36px
     ),
     repeating-linear-gradient(
       -45deg,
-      rgba(197, 161, 106, 0.048) 0px,
-      rgba(197, 161, 106, 0.048) 1px,
+      rgba(197, 161, 106, 0.055) 0px,
+      rgba(197, 161, 106, 0.055) 1px,
       transparent 1px,
       transparent 36px
     );
@@ -88,20 +88,20 @@
 
 /* Soft dusty-blush & champagne-gold ivory silk variation */
 .ivory-royal-blush {
-  background-color: #F5EDDF;
+  background-color: #FAF4EA;
   background-image:
-    radial-gradient(circle at 50% 45%, rgba(217, 170, 165, 0.09) 0%, rgba(255, 249, 238, 0.85) 48%, #ECE0CB 100%),
+    radial-gradient(circle at 50% 45%, rgba(217, 170, 165, 0.075) 0%, rgba(255, 252, 244, 0.92) 48%, #F3E7D3 100%),
     repeating-linear-gradient(
       0deg,
-      rgba(197, 161, 106, 0.032) 0px,
-      rgba(197, 161, 106, 0.032) 1px,
+      rgba(197, 161, 106, 0.036) 0px,
+      rgba(197, 161, 106, 0.036) 1px,
       transparent 1px,
       transparent 24px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(197, 161, 106, 0.032) 0px,
-      rgba(197, 161, 106, 0.032) 1px,
+      rgba(197, 161, 106, 0.036) 0px,
+      rgba(197, 161, 106, 0.036) 1px,
       transparent 1px,
       transparent 24px
     );
