@@ -124,18 +124,18 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
           </div>
 
           {/* Safe Arch Inset: content scales down smoothly from 1.14 -> 1 to fit inside the parchment */}
-          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[16%] pt-[22%] pb-[26%] text-center">
+          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[13%] pt-[19%] pb-[22%] text-center">
             <div className="invitation-arch-content flex w-full flex-col items-center will-change-transform">
               <p
                 id="formal-invitation-heading"
-                className="font-en-sans text-[9.5px] font-semibold tracking-[0.22em] text-maroon uppercase sm:text-[11px] sm:tracking-[0.24em]"
+                className="font-en-sans text-[9.5px] font-bold tracking-[0.22em] text-maroon uppercase sm:text-[11px] sm:tracking-[0.24em]"
               >
                 {INVITATION_DATA.formalInvitation.headingEn}
               </p>
 
-              <LotusDivider className="my-2 max-w-[7.5rem] sm:my-3.5 sm:max-w-[10.5rem]" />
+              <LotusDivider className="my-1.5 max-w-[7.5rem] sm:my-3 sm:max-w-[10.5rem]" />
 
-              <div className="w-full space-y-1 sm:space-y-2">
+              <div className="w-full space-y-1 sm:space-y-1.5">
                 {INVITATION_DATA.formalInvitation.paragraph1Gu.map((line) => {
                   const honoureeGu = INVITATION_DATA.honouree.gu;
                   const startsWithHonouree = line.startsWith(honoureeGu);
@@ -143,8 +143,8 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
                   return (
                     <p
                       key={line}
-                      className="font-guj-serif text-[0.78rem] font-medium text-ink sm:text-[1.02rem]"
-                      style={{ lineHeight: 1.65 }}
+                      className="font-guj-serif text-[0.76rem] font-semibold text-ink sm:text-[0.98rem]"
+                      style={{ lineHeight: 1.55 }}
                     >
                       {startsWithHonouree ? (
                         <>
@@ -163,19 +163,19 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
 
               <div
                 aria-hidden="true"
-                className="my-2 flex items-center justify-center gap-2 sm:my-3"
+                className="my-1.5 flex items-center justify-center gap-2 sm:my-2.5"
               >
                 <span className="h-1 w-1 rounded-full bg-gold sm:h-1.5 sm:w-1.5" />
                 <span className="h-1.5 w-1.5 rounded-full bg-maroon/80 sm:h-2 sm:w-2" />
                 <span className="h-1 w-1 rounded-full bg-gold sm:h-1.5 sm:w-1.5" />
               </div>
 
-              <div className="w-full space-y-1 sm:space-y-2">
+              <div className="w-full space-y-1 sm:space-y-1.5">
                 {INVITATION_DATA.formalInvitation.paragraph2Gu.map((line) => (
                   <p
                     key={line}
-                    className="font-guj-sans text-[0.74rem] font-medium text-maroon-deep sm:text-[0.95rem]"
-                    style={{ lineHeight: 1.65 }}
+                    className="font-guj-sans text-[0.74rem] font-semibold text-maroon-deep sm:text-[0.92rem]"
+                    style={{ lineHeight: 1.55 }}
                   >
                     {line}
                   </p>
@@ -183,11 +183,11 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
               </div>
 
               <LotusDivider
-                className="my-2 max-w-[7.5rem] sm:my-3.5 sm:max-w-[10.5rem]"
+                className="my-1.5 max-w-[7.5rem] sm:my-3 sm:max-w-[10.5rem]"
                 tone="maroon"
               />
 
-              <p className="font-en-serif mx-auto max-w-[16rem] text-[11px] italic leading-snug text-sage sm:max-w-xs sm:text-sm">
+              <p className="font-en-serif mx-auto max-w-[18rem] whitespace-pre-line text-[11px] font-bold italic leading-snug text-maroon-deep/90 sm:max-w-sm sm:text-sm">
                 {INVITATION_DATA.formalInvitation.translationEn}
               </p>
             </div>

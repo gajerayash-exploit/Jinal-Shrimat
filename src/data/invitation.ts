@@ -266,16 +266,19 @@ export const INVITATION_DATA: InvitationData = {
   formalInvitation: {
     headingEn: "YOU ARE CORDIALLY INVITED",
     paragraph1Gu: [
-      "અ. સૌ. જીનલના સિમંત સંસ્કારનું શુભ મુહૂર્ત સંવત ૨૦૮૩ ના",
+      "અ. સૌ. જીનલના સિમંત સંસ્કારનું",
+      "શુભ મુહૂર્ત સંવત ૨૦૮૩ ના",
       "પોષ સુદ ૩ ને રવિવાર, તા. ૧૦-૧-૨૦૨૭ ના શુભ દિને",
       `${EVENT_TIMING.ceremonyTimeLabelGu} રાખેલ છે.`,
     ],
     paragraph2Gu: [
-      "તો આ શુભ પ્રસંગે અમારાં પુત્રવધૂને આશીર્વાદ આપવા",
-      "આપશ્રીને સહપરિવાર પધારવા અમારું ભાવભર્યું નિમંત્રણ છે.",
+      "તો આ શુભ પ્રસંગે",
+      "અમારાં પુત્રવધૂને આશીર્વાદ આપવા",
+      "આપશ્રીને સહપરિવાર પધારવા",
+      "અમારું ભાવભર્યું નિમંત્રણ છે.",
     ],
     translationEn:
-      "We warmly invite you and your family to join us and bless our beloved daughter-in-law on this auspicious occasion.",
+      "We warmly invite you and your family to join us\nand bless our beloved daughter-in-law on this auspicious occasion.",
   },
   ceremonyCard: {
     headingGu: "શુભ મુહૂર્ત",
