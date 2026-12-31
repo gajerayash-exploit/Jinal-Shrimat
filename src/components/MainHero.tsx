@@ -64,14 +64,24 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
         mobile ? 950 : 360
       )
         .add(
+          `${scopeCls} .hero-lower-arch`,
+          {
+            opacity: [0, 1],
+            scale: [1.08, 1],
+            translateY: [10, 0],
+            duration: 1200,
+          },
+          mobile ? 1500 : "-=500"
+        )
+        .add(
           `${scopeCls} .hero-honouree-gu`,
           {
             opacity: [0, 1],
-            translateY: [18, 0],
+            translateY: [12, 0],
             clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"],
             duration: 850,
           },
-          mobile ? 1600 : "-=450"
+          mobile ? 1650 : "-=450"
         )
         .add(
           `${scopeCls} .hero-honouree-en`,
@@ -159,60 +169,60 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
             </h2>
           </div>
 
-          {/* Lower Arch Text: centered below Om on the open ivory marble */}
-          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[13%] pt-[60%] pb-[10%] text-center">
+          {/* Lower Arch Text: strictly below Om (61%..91.5%) without overlapping Om or bottom border */}
+          <div className="hero-lower-arch pointer-events-auto absolute inset-x-[13%] top-[61%] bottom-[8.5%] z-20 flex flex-col items-center justify-center text-center will-change-transform">
             <div className="w-full">
               <h1
-                className="hero-honouree-gu font-guj-serif text-[2.25rem] font-extrabold tracking-wide text-maroon-deep drop-shadow-[0_2px_8px_rgba(255,249,238,0.95)] sm:text-[2.6rem]"
-                style={{ lineHeight: 1.35 }}
+                className="hero-honouree-gu font-guj-serif text-[1.85rem] font-extrabold tracking-wide text-maroon-deep drop-shadow-[0_2px_8px_rgba(255,249,238,0.95)] sm:text-[2.25rem]"
+                style={{ lineHeight: 1.25 }}
               >
                 {INVITATION_DATA.hero.honoureeGu}
               </h1>
 
-              <p className="hero-honouree-en font-en-serif mt-0.5 text-[2rem] font-bold tracking-[0.22em] text-maroon uppercase drop-shadow-[0_1px_6px_rgba(255,249,238,0.9)] sm:text-[2.35rem]">
+              <p className="hero-honouree-en font-en-serif mt-0.5 text-[1.55rem] font-bold tracking-[0.22em] text-maroon uppercase drop-shadow-[0_1px_6px_rgba(255,249,238,0.9)] sm:text-[1.95rem]">
                 {INVITATION_DATA.hero.honoureeEn}
               </p>
 
-              <p className="hero-meta-stagger font-en-sans mt-1 text-[10.5px] font-bold tracking-[0.22em] text-maroon uppercase sm:text-xs">
+              <p className="hero-meta-stagger font-en-sans mt-1 text-[9.5px] font-bold tracking-[0.2em] text-maroon uppercase sm:text-[11px]">
                 {INVITATION_DATA.hero.subtitleEn}
               </p>
 
               {guestName && (
-                <p className="hero-meta-stagger mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold/70 bg-ivory/90 px-3.5 py-0.5 text-xs shadow-xs">
+                <p className="hero-meta-stagger mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold/70 bg-ivory/90 px-3 py-0.5 text-[11px] shadow-xs">
                   <span className="font-guj-sans shrink-0 font-bold text-gold-dark">
                     સાદર નિમંત્રણ
                   </span>
                   <span aria-hidden="true" className="text-gold">
                     •
                   </span>
-                  <span className="font-en-serif truncate text-sm font-bold text-maroon-deep">
+                  <span className="font-en-serif truncate text-xs font-bold text-maroon-deep">
                     {guestName}
                   </span>
                 </p>
               )}
 
-              <div className="hero-meta-stagger mt-2.5 flex flex-col items-center">
-                <span className="font-en-sans text-[11px] font-bold tracking-[0.18em] text-maroon-deep uppercase sm:text-xs">
+              <div className="hero-meta-stagger mt-2 flex flex-col items-center">
+                <span className="font-en-sans text-[10.5px] font-bold tracking-[0.16em] text-maroon-deep uppercase sm:text-xs">
                   {INVITATION_DATA.calendar.dateEn}
                 </span>
                 <span
-                  className="font-guj-sans mt-0.5 text-xs font-bold text-gold-dark sm:text-sm"
-                  style={{ lineHeight: 1.45 }}
+                  className="font-guj-sans mt-0.5 text-[11.5px] font-bold text-gold-dark sm:text-xs"
+                  style={{ lineHeight: 1.35 }}
                 >
                   {INVITATION_DATA.calendar.hinduCalendarGu}
                 </span>
               </div>
 
-              <div className="hero-meta-stagger mt-2.5">
+              <div className="hero-meta-stagger mt-2">
                 <a
                   href="#blessings"
                   aria-label={INVITATION_DATA.hero.scrollCueEn}
                   className="inline-flex flex-col items-center gap-0.5 text-maroon transition-colors hover:text-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                 >
-                  <span className="font-en-sans text-[9.5px] font-bold tracking-[0.22em] uppercase">
+                  <span className="font-en-sans text-[9px] font-bold tracking-[0.2em] uppercase">
                     {INVITATION_DATA.hero.scrollCueEn}
                   </span>
-                  <ChevronDown className="animate-gentle-float h-4 w-4" aria-hidden="true" />
+                  <ChevronDown className="animate-gentle-float h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>
