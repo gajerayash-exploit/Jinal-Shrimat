@@ -123,12 +123,6 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
             <div className="animate-light-sweep absolute inset-y-0 w-36 bg-gradient-to-r from-transparent via-gold-light/18 to-transparent" />
           </div>
 
-          {/* Feathered warm ivory veil strictly inside the carved parchment arch */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-[14%] top-[21%] bottom-[25%] z-10 rounded-t-[130px] rounded-b-3xl bg-[radial-gradient(ellipse_at_center,rgba(255,249,238,0.94)_0%,rgba(255,249,238,0.84)_70%,rgba(255,249,238,0.08)_100%)]"
-          />
-
           {/* Safe Arch Inset: content scales down smoothly from 1.14 -> 1 to fit inside the parchment */}
           <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[16%] pt-[22%] pb-[26%] text-center">
             <div className="invitation-arch-content flex w-full flex-col items-center will-change-transform">
