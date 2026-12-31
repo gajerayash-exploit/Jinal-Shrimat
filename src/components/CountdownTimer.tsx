@@ -135,7 +135,7 @@ export function CountdownTimer({ active = true }: { active?: boolean }) {
       ref={footerRef}
       id="countdown"
       aria-labelledby="countdown-heading"
-      className="ivory-royal-bg relative overflow-hidden pt-8 pb-24 sm:pt-14 sm:pb-24"
+      className="ivory-royal-bg relative overflow-hidden pt-6 pb-20 sm:pt-14 sm:pb-24"
     >
       <JaaliOverlay opacity={0.045} />
 

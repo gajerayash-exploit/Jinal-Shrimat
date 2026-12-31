@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { animate, createScope, createTimeline, onScroll } from "animejs";
-import { Clock, UtensilsCrossed } from "lucide-react";
+import { CalendarPlus, Clock, Download, UtensilsCrossed } from "lucide-react";
 import { IMAGE_ASSETS } from "@/data/assets";
 import { INVITATION_DATA } from "@/data/invitation";
+import { downloadIcsFile, getGoogleCalendarUrl } from "@/lib/calendar";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { LotusDivider } from "@/components/ornaments/LotusDivider";
 import { JaaliOverlay } from "@/components/ornaments/JaaliOverlay";
@@ -88,7 +89,7 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
       ref={sectionRef}
       id="invitation"
       aria-labelledby="formal-invitation-heading"
-      className="ivory-royal-bg relative overflow-hidden py-10 sm:py-22"
+      className="ivory-royal-bg relative overflow-hidden py-6 sm:py-20"
       style={{ perspective: "1200px" }}
     >
       {/* Desktop Ambient Architectural Surround */}
@@ -235,6 +236,27 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
                 {INVITATION_DATA.bhojanCard.titleEn}
               </p>
             </div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-gold/30 pt-3.5">
+            <a
+              href={getGoogleCalendarUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-gold/80 bg-maroon px-4 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-cream uppercase shadow-xs transition-colors hover:bg-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <CalendarPlus className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
+              <span className="font-en-sans">Add to Calendar</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={downloadIcsFile}
+              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-gold/75 bg-ivory/95 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-maroon uppercase transition-colors hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <Download className="h-3.5 w-3.5 text-gold-dark" aria-hidden="true" />
+              <span className="font-en-sans">Save .ICS</span>
+            </button>
           </div>
         </div>
       </div>

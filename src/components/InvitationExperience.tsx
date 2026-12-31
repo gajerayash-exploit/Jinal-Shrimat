@@ -11,6 +11,7 @@ import { VenueSection } from "@/components/VenueSection";
 import { FamilyHosts } from "@/components/FamilyHosts";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { SectionTransition } from "@/components/ornaments/SectionTransition";
+import { ScrollProgressBar } from "@/components/ornaments/ScrollProgressBar";
 import type { MusicControllerHandle } from "@/components/MusicController";
 
 const SESSION_OPENED_KEY = "jinal_shrimant_opened_v1";
@@ -109,6 +110,7 @@ export function InvitationExperience() {
       showChrome={isOpened}
       musicRef={musicRef}
     >
+      <ScrollProgressBar active={isOpened} />
       {/* Gentle 450ms warm ivory entrance veil so mobile cover settles cleanly */}
       {!isOpened && (
         <div

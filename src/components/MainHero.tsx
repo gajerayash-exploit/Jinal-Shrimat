@@ -133,7 +133,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
       ref={sectionRef}
       id="hero"
       aria-label={INVITATION_DATA.hero.occasionGu}
-      className="ivory-royal-bg relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden py-10 sm:py-14 md:py-16"
+      className="ivory-royal-bg relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden py-6 sm:py-14 md:py-16"
     >
       {/* Desktop Ambient Architectural Surround */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 hidden md:block">

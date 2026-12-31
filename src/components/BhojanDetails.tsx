@@ -87,7 +87,7 @@ export function BhojanDetails({ active = true }: { active?: boolean }) {
       ref={sectionRef}
       id="bhojan"
       aria-labelledby="bhojan-card-heading"
-      className="ivory-royal-blush relative overflow-hidden py-10 sm:py-22"
+      className="ivory-royal-blush relative overflow-hidden py-6 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:items-stretch md:gap-6 lg:gap-12">
