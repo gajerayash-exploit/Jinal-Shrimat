@@ -21,10 +21,57 @@ interface MainHeroProps {
 /**
  * Section 02 — Main Hero.
  * Desktop: spacious 2-column royal editorial spread pairing high-contrast parchment
- * typography with the unobstructed 9:16 `scene-2.mp4` jharokha arch & marigold toran.
- * Mobile: full-bleed `scene-2.mp4` (top marigold toran & bells completely visible!)
- * behind a centered frosted-parchment sanctuary card.
+ * typography with the unobstructed 9:16 `scene-2.mp4` jharokha arch & Om halo.
+ * Mobile: proportional 9:16 `scene-2.mp4` stage with unobstructed golden Om +
+ * roaming yellow halo ring in the center, and centered bold typography above/below.
  */
+function OmHaloRing() {
+  return (
+    <div
+      aria-hidden="true"
+      className="hero-om-ring pointer-events-none absolute top-[52.5%] left-1/2 z-10 aspect-square w-[36%] -translate-x-1/2 -translate-y-1/2 will-change-transform"
+    >
+      {/* Outer roaming yellow/gold arc + orbiting beads */}
+      <svg
+        viewBox="0 0 120 120"
+        className="h-full w-full animate-[spin_9s_linear_infinite] drop-shadow-[0_0_10px_rgba(250,204,21,0.55)]"
+        fill="none"
+      >
+        <circle
+          cx="60"
+          cy="60"
+          r="54"
+          stroke="#FACC15"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeDasharray="95 45 25 45"
+          opacity="0.92"
+        />
+        <circle cx="60" cy="6" r="3.2" fill="#FDE047" />
+        <circle cx="60" cy="114" r="2.4" fill="#FACC15" />
+      </svg>
+
+      {/* Inner counter-rotating delicate dotted yellow ring */}
+      <svg
+        viewBox="0 0 120 120"
+        className="absolute inset-0 h-full w-full animate-[spin_14s_linear_infinite_reverse]"
+        fill="none"
+      >
+        <circle
+          cx="60"
+          cy="60"
+          r="46"
+          stroke="#EAB308"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeDasharray="4 10"
+          opacity="0.8"
+        />
+      </svg>
+    </div>
+  );
+}
+
 export function MainHero({ isOpened, guestName }: MainHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -58,39 +105,48 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
         `${scopeCls} .hero-occasion`,
         {
           opacity: [0, 1],
-          translateY: [16, 0],
-          duration: 700,
+          translateY: [14, 0],
+          duration: 750,
         },
-        360
+        mobile ? 950 : 360
       )
+        .add(
+          `${scopeCls} .hero-om-ring`,
+          {
+            opacity: [0, 1],
+            scale: [0.82, 1],
+            duration: 900,
+          },
+          mobile ? 1450 : 750
+        )
         .add(
           `${scopeCls} .hero-honouree-gu`,
           {
             opacity: [0, 1],
-            translateY: [20, 0],
+            translateY: [18, 0],
             clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"],
-            duration: 900,
+            duration: 850,
           },
-          "-=420"
+          mobile ? 1600 : "-=450"
         )
         .add(
           `${scopeCls} .hero-honouree-en`,
           {
             opacity: [0, 1],
-            translateY: [14, 0],
-            duration: 800,
+            translateY: [12, 0],
+            duration: 750,
           },
-          "-=500"
+          "-=480"
         )
         .add(
           `${scopeCls} .hero-meta-stagger`,
           {
             opacity: [0, 1],
-            translateY: [12, 0],
+            translateY: [10, 0],
             duration: 650,
             delay: (_el, idx) => (idx ?? 0) * 100,
           },
-          "-=450"
+          "-=420"
         );
 
       // Scroll-linked gentle internal video zoom (keeps outer borders flush)
@@ -128,94 +184,98 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
         />
       </div>
 
-      {/* Mobile Full-Bleed Jharokha Video Backdrop (md:hidden) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 md:hidden">
-        <div className="hero-mobile-video-zoom absolute inset-0 will-change-transform">
-          <CinematicVideo
-            assetKey="hero"
-            viewport="mobile"
-            active={isOpened}
-            priority={true}
-            objectPosition="center top"
-            className="pointer-events-none absolute inset-0 z-0"
-          />
-        </div>
-        {/* Keep upper marigold toran vivid while giving centered card clean contrast */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(245,237,223,0.06)_0%,rgba(245,237,223,0.3)_34%,rgba(245,237,223,0.46)_76%,rgba(245,237,223,0.82)_100%)]" />
-      </div>
-
       <JaaliOverlay opacity={0.05} />
       <AmbientParticles density="hero" className="z-10" />
 
-      {/* MOBILE FOREGROUND CARD (< 768px) */}
-      <div className="hero-mobile relative z-20 mx-3 mt-8 w-full max-w-md rounded-3xl border border-gold/65 bg-cream/82 px-4 py-6 text-center shadow-[0_24px_54px_-16px_rgba(83,31,41,0.34)] backdrop-blur-xs sm:mx-4 sm:mt-12 sm:px-6 sm:py-7 md:hidden">
-        <p className="hero-occasion font-en-sans text-[10px] font-semibold tracking-[0.26em] text-gold-dark uppercase">
-          ॥ શ્રી ગણેશાય નમઃ ॥
-        </p>
+      {/* MOBILE PROPORTIONAL 9:16 JHAROKHA ARCH STAGE (< 768px) */}
+      <div className="hero-mobile relative z-20 mx-auto w-full px-3 sm:px-4 md:hidden">
+        <div className="royal-video-frame relative mx-auto aspect-[9/16] w-full max-w-[440px] overflow-hidden rounded-3xl border-2 border-gold/70 bg-cream sm:max-w-[500px]">
+          <div className="hero-mobile-video-zoom pointer-events-none absolute inset-0 z-0 will-change-transform">
+            <CinematicVideo
+              assetKey="hero"
+              viewport="mobile"
+              active={isOpened}
+              priority={true}
+              objectPosition="center center"
+              className="pointer-events-none absolute inset-0 z-0"
+            />
+          </div>
 
-        <h2
-          className="hero-occasion font-guj-serif mt-1.5 text-xl font-semibold tracking-wider text-maroon sm:mt-2 sm:text-2xl"
-          style={{ lineHeight: 1.5 }}
-        >
-          {INVITATION_DATA.hero.occasionGu}
-        </h2>
+          {/* Yellow roaming circle animation around the video's central Om */}
+          <OmHaloRing />
 
-        <LotusDivider className="my-3 max-w-[10rem] sm:my-3.5 sm:max-w-[11rem]" />
+          {/* Upper Arch Text: centered above Om between the bells */}
+          <div className="pointer-events-none absolute inset-x-[16%] top-[24%] z-20 flex flex-col items-center text-center">
+            <p className="hero-occasion font-en-sans text-[10.5px] font-bold tracking-[0.24em] text-maroon uppercase drop-shadow-[0_1px_4px_rgba(255,249,238,0.9)]">
+              ॥ શ્રી ગણેશાય નમઃ ॥
+            </p>
 
-        <div className="py-1">
-          <h1
-            className="hero-honouree-gu font-guj-serif py-0.5 text-[2rem] font-bold tracking-wide text-maroon-deep sm:py-1 sm:text-4xl"
-            style={{ lineHeight: 1.45 }}
-          >
-            {INVITATION_DATA.hero.honoureeGu}
-          </h1>
-        </div>
+            <h2
+              className="hero-occasion font-guj-serif mt-1.5 text-[1.45rem] font-bold tracking-wider text-maroon-deep drop-shadow-[0_1px_6px_rgba(255,249,238,0.95)] sm:text-[1.7rem]"
+              style={{ lineHeight: 1.4 }}
+            >
+              {INVITATION_DATA.hero.occasionGu}
+            </h2>
+          </div>
 
-        <p className="hero-honouree-en font-en-serif gold-shimmer-text mt-0.5 text-3xl font-semibold tracking-[0.2em] uppercase sm:mt-1 sm:text-4xl sm:tracking-[0.24em]">
-          {INVITATION_DATA.hero.honoureeEn}
-        </p>
+          {/* Lower Arch Text: centered below Om on the open ivory marble */}
+          <div className="relative z-20 flex h-full w-full flex-col items-center justify-end px-[13%] pb-[7.5%] text-center">
+            <div className="w-full">
+              <h1
+                className="hero-honouree-gu font-guj-serif text-[2.25rem] font-extrabold tracking-wide text-maroon-deep drop-shadow-[0_2px_8px_rgba(255,249,238,0.95)] sm:text-[2.6rem]"
+                style={{ lineHeight: 1.35 }}
+              >
+                {INVITATION_DATA.hero.honoureeGu}
+              </h1>
 
-        <p className="hero-meta-stagger font-en-sans mt-2 text-[10px] font-medium tracking-[0.22em] text-sage uppercase sm:mt-2.5 sm:text-[11px] sm:tracking-[0.24em]">
-          {INVITATION_DATA.hero.subtitleEn}
-        </p>
+              <p className="hero-honouree-en font-en-serif gold-shimmer-text mt-0.5 text-[2rem] font-bold tracking-[0.22em] uppercase drop-shadow-[0_1px_6px_rgba(255,249,238,0.9)] sm:text-[2.35rem]">
+                {INVITATION_DATA.hero.honoureeEn}
+              </p>
 
-        {guestName && (
-          <p className="hero-meta-stagger mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold/65 bg-cream/95 px-4 py-1 text-xs shadow-xs">
-            <span className="font-guj-sans shrink-0 font-medium text-gold-dark">
-              સાદર નિમંત્રણ
-            </span>
-            <span aria-hidden="true" className="text-gold">
-              •
-            </span>
-            <span className="font-en-serif truncate text-sm font-semibold text-maroon-deep">
-              {guestName}
-            </span>
-          </p>
-        )}
+              <p className="hero-meta-stagger font-en-sans mt-1 text-[10.5px] font-bold tracking-[0.22em] text-maroon uppercase sm:text-xs">
+                {INVITATION_DATA.hero.subtitleEn}
+              </p>
 
-        <div className="hero-meta-stagger mt-4 inline-flex flex-col items-center rounded-full border border-gold/65 bg-ivory/95 px-4 py-1.5 shadow-xs sm:mt-5 sm:px-5 sm:py-2">
-          <span className="font-en-sans text-[10px] font-semibold tracking-[0.16em] text-maroon uppercase sm:text-[11px] sm:tracking-[0.18em]">
-            {INVITATION_DATA.calendar.dateEn}
-          </span>
-          <span
-            className="font-guj-sans mt-0.5 text-[11px] font-medium text-gold-dark sm:text-xs"
-            style={{ lineHeight: 1.5 }}
-          >
-            {INVITATION_DATA.calendar.hinduCalendarGu}
-          </span>
-        </div>
+              {guestName && (
+                <p className="hero-meta-stagger mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold/70 bg-ivory/90 px-3.5 py-0.5 text-xs shadow-xs">
+                  <span className="font-guj-sans shrink-0 font-bold text-gold-dark">
+                    સાદર નિમંત્રણ
+                  </span>
+                  <span aria-hidden="true" className="text-gold">
+                    •
+                  </span>
+                  <span className="font-en-serif truncate text-sm font-bold text-maroon-deep">
+                    {guestName}
+                  </span>
+                </p>
+              )}
 
-        <div className="hero-meta-stagger mt-5 sm:mt-6">
-          <a
-            href="#blessings"
-            aria-label={INVITATION_DATA.hero.scrollCueEn}
-            className="inline-flex flex-col items-center gap-1 text-gold-dark transition-colors hover:text-maroon focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-          >
-            <span className="font-en-sans text-[10px] font-medium tracking-[0.22em] uppercase">
-              {INVITATION_DATA.hero.scrollCueEn}
-            </span>
-            <ChevronDown className="animate-gentle-float h-4 w-4" aria-hidden="true" />
-          </a>
+              <div className="hero-meta-stagger mt-2.5 flex flex-col items-center">
+                <span className="font-en-sans text-[11px] font-bold tracking-[0.18em] text-maroon-deep uppercase sm:text-xs">
+                  {INVITATION_DATA.calendar.dateEn}
+                </span>
+                <span
+                  className="font-guj-sans mt-0.5 text-xs font-bold text-gold-dark sm:text-sm"
+                  style={{ lineHeight: 1.45 }}
+                >
+                  {INVITATION_DATA.calendar.hinduCalendarGu}
+                </span>
+              </div>
+
+              <div className="hero-meta-stagger mt-2.5">
+                <a
+                  href="#blessings"
+                  aria-label={INVITATION_DATA.hero.scrollCueEn}
+                  className="inline-flex flex-col items-center gap-0.5 text-maroon transition-colors hover:text-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                >
+                  <span className="font-en-sans text-[9.5px] font-bold tracking-[0.22em] uppercase">
+                    {INVITATION_DATA.hero.scrollCueEn}
+                  </span>
+                  <ChevronDown className="animate-gentle-float h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -308,9 +368,10 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
                 viewport="desktop"
                 active={isOpened}
                 priority={true}
-                objectPosition="center top"
+                objectPosition="center center"
                 className="pointer-events-none absolute inset-0 z-0"
               />
+              <OmHaloRing />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-deep/15 via-transparent to-transparent"
