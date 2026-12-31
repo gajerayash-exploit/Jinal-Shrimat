@@ -108,13 +108,13 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
           </div>
 
           {/* Safe Arch Inset: content scales down smoothly from 1.14 -> 1 to fit centered inside the arch */}
-          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[14%] pt-[20%] pb-[28%] text-center">
+          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[14%] pt-[27%] pb-[20%] text-center">
             <div className="blessings-arch-content flex w-full flex-col items-center justify-center will-change-transform">
               <DiyaAccent size="sm" />
 
               <h2
                 id="blessings-heading"
-                className="font-guj-serif mt-2 text-[1.12rem] font-bold text-maroon sm:mt-2.5 sm:text-[1.45rem]"
+                className="font-guj-serif mt-2 text-[0.98rem] font-bold text-maroon sm:mt-2.5 sm:text-[1.28rem]"
                 style={{ lineHeight: 1.45 }}
               >
                 {INVITATION_DATA.blessings.headingGu}
