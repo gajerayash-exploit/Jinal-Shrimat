@@ -21,57 +21,10 @@ interface MainHeroProps {
 /**
  * Section 02 — Main Hero.
  * Desktop: spacious 2-column royal editorial spread pairing high-contrast parchment
- * typography with the unobstructed 9:16 `scene-2.mp4` jharokha arch & Om halo.
- * Mobile: proportional 9:16 `scene-2.mp4` stage with unobstructed golden Om +
- * roaming yellow halo ring in the center, and centered bold typography above/below.
+ * typography with the unobstructed 9:16 `scene-2.mp4` jharokha arch & marigold toran.
+ * Mobile: proportional 9:16 `scene-2.mp4` stage with unobstructed golden Om in the center
+ * and centered bold typography above and below.
  */
-function OmHaloRing() {
-  return (
-    <div
-      aria-hidden="true"
-      className="hero-om-ring pointer-events-none absolute top-[52.5%] left-1/2 z-10 aspect-square w-[36%] -translate-x-1/2 -translate-y-1/2 will-change-transform"
-    >
-      {/* Outer roaming yellow/gold arc + orbiting beads */}
-      <svg
-        viewBox="0 0 120 120"
-        className="h-full w-full animate-[spin_9s_linear_infinite] drop-shadow-[0_0_10px_rgba(250,204,21,0.55)]"
-        fill="none"
-      >
-        <circle
-          cx="60"
-          cy="60"
-          r="54"
-          stroke="#FACC15"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeDasharray="95 45 25 45"
-          opacity="0.92"
-        />
-        <circle cx="60" cy="6" r="3.2" fill="#FDE047" />
-        <circle cx="60" cy="114" r="2.4" fill="#FACC15" />
-      </svg>
-
-      {/* Inner counter-rotating delicate dotted yellow ring */}
-      <svg
-        viewBox="0 0 120 120"
-        className="absolute inset-0 h-full w-full animate-[spin_14s_linear_infinite_reverse]"
-        fill="none"
-      >
-        <circle
-          cx="60"
-          cy="60"
-          r="46"
-          stroke="#EAB308"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeDasharray="4 10"
-          opacity="0.8"
-        />
-      </svg>
-    </div>
-  );
-}
-
 export function MainHero({ isOpened, guestName }: MainHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -110,15 +63,6 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
         },
         mobile ? 950 : 360
       )
-        .add(
-          `${scopeCls} .hero-om-ring`,
-          {
-            opacity: [0, 1],
-            scale: [0.82, 1],
-            duration: 900,
-          },
-          mobile ? 1450 : 750
-        )
         .add(
           `${scopeCls} .hero-honouree-gu`,
           {
@@ -201,11 +145,8 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
             />
           </div>
 
-          {/* Yellow roaming circle animation around the video's central Om */}
-          <OmHaloRing />
-
           {/* Upper Arch Text: centered above Om between the bells */}
-          <div className="pointer-events-none absolute inset-x-[16%] top-[24%] z-20 flex flex-col items-center text-center">
+          <div className="pointer-events-none absolute inset-x-[16%] top-[28.5%] z-20 flex flex-col items-center text-center">
             <p className="hero-occasion font-en-sans text-[10.5px] font-bold tracking-[0.24em] text-maroon uppercase drop-shadow-[0_1px_4px_rgba(255,249,238,0.9)]">
               ॥ શ્રી ગણેશાય નમઃ ॥
             </p>
@@ -219,7 +160,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
           </div>
 
           {/* Lower Arch Text: centered below Om on the open ivory marble */}
-          <div className="relative z-20 flex h-full w-full flex-col items-center justify-end px-[13%] pb-[7.5%] text-center">
+          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[13%] pt-[60%] pb-[10%] text-center">
             <div className="w-full">
               <h1
                 className="hero-honouree-gu font-guj-serif text-[2.25rem] font-extrabold tracking-wide text-maroon-deep drop-shadow-[0_2px_8px_rgba(255,249,238,0.95)] sm:text-[2.6rem]"
@@ -228,7 +169,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
                 {INVITATION_DATA.hero.honoureeGu}
               </h1>
 
-              <p className="hero-honouree-en font-en-serif gold-shimmer-text mt-0.5 text-[2rem] font-bold tracking-[0.22em] uppercase drop-shadow-[0_1px_6px_rgba(255,249,238,0.9)] sm:text-[2.35rem]">
+              <p className="hero-honouree-en font-en-serif mt-0.5 text-[2rem] font-bold tracking-[0.22em] text-maroon uppercase drop-shadow-[0_1px_6px_rgba(255,249,238,0.9)] sm:text-[2.35rem]">
                 {INVITATION_DATA.hero.honoureeEn}
               </p>
 
@@ -310,7 +251,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
               </h1>
             </div>
 
-            <p className="hero-honouree-en font-en-serif gold-shimmer-text mt-1 text-4xl font-semibold tracking-[0.26em] uppercase lg:text-5xl">
+            <p className="hero-honouree-en font-en-serif mt-1 text-4xl font-bold tracking-[0.26em] text-maroon uppercase lg:text-5xl">
               {INVITATION_DATA.hero.honoureeEn}
             </p>
 
@@ -371,7 +312,6 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
                 objectPosition="center center"
                 className="pointer-events-none absolute inset-0 z-0"
               />
-              <OmHaloRing />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-deep/15 via-transparent to-transparent"
