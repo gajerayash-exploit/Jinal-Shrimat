@@ -105,7 +105,7 @@ export function FamilyHosts({ active = true }: { active?: boolean }) {
       ref={sectionRef}
       id="hosts"
       aria-labelledby="hosts-heading"
-      className="ivory-royal-bg relative overflow-hidden py-6 sm:py-20"
+      className="ivory-royal-bg relative overflow-hidden py-10 sm:py-22"
     >
       {/* Desktop Ambient Architectural Surround */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
@@ -132,17 +132,23 @@ export function FamilyHosts({ active = true }: { active?: boolean }) {
             className="pointer-events-none absolute inset-0 z-0"
           />
 
+          {/* Controlled warm ivory veil inside the ornate maroon & gold arch */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-3.5 inset-y-10 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(255,249,238,0.93)_0%,rgba(255,249,238,0.82)_68%,rgba(255,249,238,0.12)_100%)] sm:inset-x-10 sm:inset-y-20"
+          />
+
           {/* Safe inset keeping host list clear of top golden lotus & corner floral bouquets */}
-          <div className="relative z-20 mx-auto w-full px-5 py-11 text-center sm:px-14 sm:py-24">
+          <div className="relative z-20 mx-auto w-full px-5 py-14 text-center sm:px-14 sm:py-28">
             <h2
               id="hosts-heading"
-              className="hosts-stagger font-guj-serif text-2xl font-extrabold text-maroon-deep drop-shadow-[0_1px_4px_rgba(255,249,238,0.9)] sm:text-4xl"
+              className="hosts-stagger font-guj-serif text-2xl font-bold text-maroon sm:text-4xl"
               style={{ lineHeight: 1.5 }}
             >
               {INVITATION_DATA.hosts.headingGu}
             </h2>
 
-            <p className="hosts-stagger font-en-sans mt-1 text-[10px] font-bold tracking-[0.2em] text-gold-dark uppercase sm:mt-1.5 sm:text-xs sm:tracking-[0.24em]">
+            <p className="hosts-stagger font-en-sans mt-1 text-[10px] font-semibold tracking-[0.2em] text-gold-dark uppercase sm:mt-1.5 sm:text-xs sm:tracking-[0.24em]">
               {INVITATION_DATA.hosts.subtitleEn}
             </p>
 
