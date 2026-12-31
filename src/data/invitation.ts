@@ -278,7 +278,7 @@ export const INVITATION_DATA: InvitationData = {
       "અમારું ભાવભર્યું નિમંત્રણ છે.",
     ],
     translationEn:
-      "We warmly invite you and your family to join us\nand bless our beloved daughter-in-law on this auspicious occasion.",
+      "We warmly invite you and your family to join us\nand bless our beloved daughter-in-law\non this auspicious occasion.",
   },
   ceremonyCard: {
     headingGu: "શુભ મુહૂર્ત",

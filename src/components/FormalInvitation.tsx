@@ -187,7 +187,7 @@ export function FormalInvitation({ active = true }: { active?: boolean }) {
                 tone="maroon"
               />
 
-              <p className="font-en-serif mx-auto max-w-[18rem] whitespace-pre-line text-[11px] font-bold italic leading-snug text-maroon-deep/90 sm:max-w-sm sm:text-sm">
+              <p className="font-en-serif mx-auto w-full whitespace-pre-line text-center text-[10.5px] font-bold italic leading-snug text-maroon-deep/90 sm:text-sm">
                 {INVITATION_DATA.formalInvitation.translationEn}
               </p>
             </div>
