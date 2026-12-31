@@ -66,7 +66,7 @@ export const VIDEO_ASSETS: Record<VideoAssetKey, VideoAsset> = {
   hero: {
     key: "hero",
     src: "/videos/scene-2.mp4",
-    originalSource: "Palace_arch_title_reveal_fbeb08c6_1080p.mp4",
+    originalSource: "1ac66a75-0fd3-47e4-a33e-475c27903554.mp4",
     poster: IMAGE_ASSETS.heroJharokha,
     width: 720,
     height: 1280,
