@@ -107,12 +107,6 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
             />
           </div>
 
-          {/* Feathered warm ivory veil strictly inside the central jharokha arch */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-[13%] top-[20%] bottom-[32%] z-10 rounded-t-[130px] rounded-b-3xl bg-[radial-gradient(ellipse_at_center,rgba(255,249,238,0.94)_0%,rgba(255,249,238,0.84)_70%,rgba(255,249,238,0.08)_100%)]"
-          />
-
           {/* Safe Arch Inset: content scales down smoothly from 1.14 -> 1 to fit inside the arch */}
           <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[15%] pt-[21%] pb-[33%] text-center">
             <div className="blessings-arch-content flex w-full flex-col items-center will-change-transform">
@@ -120,7 +114,7 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
 
               <h2
                 id="blessings-heading"
-                className="font-guj-serif mt-1.5 text-[0.98rem] font-semibold text-maroon sm:mt-2 sm:text-[1.35rem]"
+                className="font-guj-serif mt-1.5 text-[0.98rem] font-bold text-maroon sm:mt-2 sm:text-[1.35rem]"
                 style={{ lineHeight: 1.45 }}
               >
                 {INVITATION_DATA.blessings.headingGu}
@@ -140,7 +134,7 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
                       className={
                         isHonouree
                           ? "font-guj-serif pt-0.5 text-[1.25rem] font-bold text-maroon-deep sm:pt-1 sm:text-[1.7rem]"
-                          : "font-guj-sans text-[0.78rem] font-medium text-ink sm:text-[0.98rem]"
+                          : "font-guj-sans text-[0.78rem] font-semibold text-ink sm:text-[0.98rem]"
                       }
                       style={{ lineHeight: isHonouree ? 1.4 : 1.6 }}
                     >
@@ -164,7 +158,7 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
                 tone="maroon"
               />
 
-              <p className="font-en-serif mx-auto max-w-[16rem] text-[11px] italic leading-snug text-maroon/90 sm:max-w-xs sm:text-sm">
+              <p className="font-en-serif mx-auto max-w-[16rem] text-[11px] font-medium italic leading-snug text-maroon sm:max-w-xs sm:text-sm">
                 &ldquo;{INVITATION_DATA.blessings.translationEn}&rdquo;
               </p>
             </div>
