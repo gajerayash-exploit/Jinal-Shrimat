@@ -55,14 +55,23 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
       }
 
       tl.add(
-        `${scopeCls} .hero-occasion`,
+        `${scopeCls} .hero-upper-arch`,
         {
           opacity: [0, 1],
-          translateY: [14, 0],
-          duration: 750,
+          scale: [1.08, 1],
+          duration: 1100,
         },
-        mobile ? 950 : 360
+        mobile ? 1300 : 320
       )
+        .add(
+          `${scopeCls} .hero-occasion`,
+          {
+            opacity: [0, 1],
+            translateY: [10, 0],
+            duration: 700,
+          },
+          mobile ? 1400 : 360
+        )
         .add(
           `${scopeCls} .hero-lower-arch`,
           {
@@ -155,15 +164,15 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
             />
           </div>
 
-          {/* Upper Arch Text: centered above Om between the bells */}
-          <div className="pointer-events-none absolute inset-x-[16%] top-[28.5%] z-20 flex flex-col items-center text-center">
-            <p className="hero-occasion font-en-sans text-[10.5px] font-bold tracking-[0.24em] text-maroon uppercase drop-shadow-[0_1px_4px_rgba(255,249,238,0.9)]">
+          {/* Upper Arch Text: centered directly between the two hanging bells (33%..43%) */}
+          <div className="hero-upper-arch pointer-events-none absolute inset-x-[22%] top-[33%] z-20 flex flex-col items-center text-center will-change-transform">
+            <p className="hero-occasion font-en-sans text-[10px] font-bold tracking-[0.22em] text-maroon uppercase drop-shadow-[0_1px_4px_rgba(255,249,238,0.9)]">
               ॥ શ્રી ગણેશાય નમઃ ॥
             </p>
 
             <h2
-              className="hero-occasion font-guj-serif mt-1.5 text-[1.45rem] font-bold tracking-wider text-maroon-deep drop-shadow-[0_1px_6px_rgba(255,249,238,0.95)] sm:text-[1.7rem]"
-              style={{ lineHeight: 1.4 }}
+              className="hero-occasion font-guj-serif mt-1 text-[1.3rem] font-bold tracking-wider text-maroon-deep drop-shadow-[0_1px_6px_rgba(255,249,238,0.95)] sm:text-[1.55rem]"
+              style={{ lineHeight: 1.35 }}
             >
               {INVITATION_DATA.hero.occasionGu}
             </h2>
