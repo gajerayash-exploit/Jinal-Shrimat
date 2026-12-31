@@ -251,10 +251,11 @@ export const INVITATION_DATA: InvitationData = {
     bgAlt: "Royal Gujarati marble jharokha arch with marigold toran, jasmine garlands, and brass bells",
   },
   blessings: {
-    headingGu: "સહર્ષ ખુશાલી સાથે જણાવવાનું કે",
+    headingGu: "સહર્ષ ખુશાલી સાથ જણાવવાનું કે",
     linesGu: [
       "અમારા કુળદેવીની અસીમ કૃપાથી",
-      "શ્રીમતી ઈલાબેન તથા શ્રી અશોકભાઈ વણપરીયાના સુપુત્ર",
+      "શ્રીમતી ઈલાબેન તથા",
+      "શ્રી અશોકભાઈ વણપરીયાના સુપુત્ર",
       "શ્રી જેનિલના ધર્મપત્ની",
       "અ. સૌ. જીનલ",
     ],

@@ -107,22 +107,22 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
             />
           </div>
 
-          {/* Safe Arch Inset: content scales down smoothly from 1.14 -> 1 to fit inside the arch */}
-          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[15%] pt-[21%] pb-[33%] text-center">
-            <div className="blessings-arch-content flex w-full flex-col items-center will-change-transform">
+          {/* Safe Arch Inset: content scales down smoothly from 1.14 -> 1 to fit centered inside the arch */}
+          <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-[14%] pt-[20%] pb-[28%] text-center">
+            <div className="blessings-arch-content flex w-full flex-col items-center justify-center will-change-transform">
               <DiyaAccent size="sm" />
 
               <h2
                 id="blessings-heading"
-                className="font-guj-serif mt-1.5 text-[0.98rem] font-bold text-maroon sm:mt-2 sm:text-[1.35rem]"
+                className="font-guj-serif mt-2 text-[1.12rem] font-bold text-maroon sm:mt-2.5 sm:text-[1.45rem]"
                 style={{ lineHeight: 1.45 }}
               >
                 {INVITATION_DATA.blessings.headingGu}
               </h2>
 
-              <LotusDivider className="my-2 max-w-[7.5rem] sm:my-3.5 sm:max-w-[10.5rem]" />
+              <LotusDivider className="my-2.5 max-w-[8rem] sm:my-4 sm:max-w-[11rem]" />
 
-              <div className="w-full space-y-1.5 sm:space-y-2.5">
+              <div className="w-full space-y-2 sm:space-y-2.5">
                 {INVITATION_DATA.blessings.linesGu.map((line, index) => {
                   const isHonouree = index === INVITATION_DATA.blessings.linesGu.length - 1;
                   const husbandGu = INVITATION_DATA.husband.gu;
@@ -133,14 +133,14 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
                       key={line}
                       className={
                         isHonouree
-                          ? "font-guj-serif pt-0.5 text-[1.25rem] font-bold text-maroon-deep sm:pt-1 sm:text-[1.7rem]"
-                          : "font-guj-sans text-[0.78rem] font-semibold text-ink sm:text-[0.98rem]"
+                          ? "font-guj-serif pt-1 text-[1.48rem] font-bold text-maroon-deep sm:pt-1.5 sm:text-[1.85rem]"
+                          : "font-guj-sans text-[0.92rem] font-semibold text-ink sm:text-[1.08rem]"
                       }
-                      style={{ lineHeight: isHonouree ? 1.4 : 1.6 }}
+                      style={{ lineHeight: isHonouree ? 1.38 : 1.58 }}
                     >
                       {startsWithHusband ? (
                         <>
-                          <strong className="font-guj-serif font-bold text-maroon-deep">
+                          <strong className="font-guj-sans text-[1.04em] font-extrabold text-maroon-deep">
                             {husbandGu}
                           </strong>
                           {line.slice(husbandGu.length)}
@@ -152,15 +152,6 @@ export function FamilyBlessings({ active = true }: { active?: boolean }) {
                   );
                 })}
               </div>
-
-              <LotusDivider
-                className="my-2 max-w-[7.5rem] sm:my-3.5 sm:max-w-[10.5rem]"
-                tone="maroon"
-              />
-
-              <p className="font-en-serif mx-auto max-w-[16rem] text-[11px] font-medium italic leading-snug text-maroon sm:max-w-xs sm:text-sm">
-                &ldquo;{INVITATION_DATA.blessings.translationEn}&rdquo;
-              </p>
             </div>
           </div>
         </div>
