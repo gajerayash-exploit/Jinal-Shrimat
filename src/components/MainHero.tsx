@@ -164,35 +164,35 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
             />
           </div>
 
-          {/* Upper Arch Text: centered directly between the two hanging bells (33%..43%) */}
-          <div className="hero-upper-arch pointer-events-none absolute inset-x-[22%] top-[33%] z-20 flex flex-col items-center text-center will-change-transform">
-            <p className="hero-occasion font-en-sans text-[10px] font-bold tracking-[0.22em] text-maroon uppercase drop-shadow-[0_1px_4px_rgba(255,249,238,0.9)]">
+          {/* Upper Arch Text: centered directly between the two hanging bells (32.5%..43%) */}
+          <div className="hero-upper-arch pointer-events-none absolute inset-x-[20%] top-[32.5%] z-20 flex flex-col items-center text-center will-change-transform">
+            <p className="hero-occasion font-en-sans text-[11px] font-extrabold tracking-[0.22em] text-maroon uppercase drop-shadow-[0_1px_4px_rgba(255,249,238,0.9)] sm:text-xs">
               ॥ શ્રી ગણેશાય નમઃ ॥
             </p>
 
             <h2
-              className="hero-occasion font-guj-serif mt-1 text-[1.3rem] font-bold tracking-wider text-maroon-deep drop-shadow-[0_1px_6px_rgba(255,249,238,0.95)] sm:text-[1.55rem]"
-              style={{ lineHeight: 1.35 }}
+              className="hero-occasion font-guj-serif mt-1 text-[1.45rem] font-extrabold tracking-wider text-maroon-deep drop-shadow-[0_1px_6px_rgba(255,249,238,0.95)] sm:text-[1.72rem]"
+              style={{ lineHeight: 1.32 }}
             >
               {INVITATION_DATA.hero.occasionGu}
             </h2>
           </div>
 
-          {/* Lower Arch Text: strictly below Om (61%..91.5%) without overlapping Om or bottom border */}
-          <div className="hero-lower-arch pointer-events-auto absolute inset-x-[13%] top-[61%] bottom-[8.5%] z-20 flex flex-col items-center justify-center text-center will-change-transform">
+          {/* Lower Arch Text: strictly below Om (60.5%..92.5%) without overlapping Om or bottom border */}
+          <div className="hero-lower-arch pointer-events-auto absolute inset-x-[11%] top-[60.5%] bottom-[7.5%] z-20 flex flex-col items-center justify-center text-center will-change-transform">
             <div className="w-full">
               <h1
-                className="hero-honouree-gu font-guj-serif text-[1.85rem] font-extrabold tracking-wide text-maroon-deep drop-shadow-[0_2px_8px_rgba(255,249,238,0.95)] sm:text-[2.25rem]"
-                style={{ lineHeight: 1.25 }}
+                className="hero-honouree-gu font-guj-serif text-[2.05rem] font-extrabold tracking-wide text-maroon-deep drop-shadow-[0_2px_8px_rgba(255,249,238,0.95)] sm:text-[2.45rem]"
+                style={{ lineHeight: 1.24 }}
               >
                 {INVITATION_DATA.hero.honoureeGu}
               </h1>
 
-              <p className="hero-honouree-en font-en-serif mt-0.5 text-[1.55rem] font-bold tracking-[0.22em] text-maroon uppercase drop-shadow-[0_1px_6px_rgba(255,249,238,0.9)] sm:text-[1.95rem]">
+              <p className="hero-honouree-en font-en-serif mt-0.5 text-[1.75rem] font-extrabold tracking-[0.22em] text-maroon uppercase drop-shadow-[0_1px_6px_rgba(255,249,238,0.9)] sm:text-[2.15rem]">
                 {INVITATION_DATA.hero.honoureeEn}
               </p>
 
-              <p className="hero-meta-stagger font-en-sans mt-1 text-[9.5px] font-bold tracking-[0.2em] text-maroon uppercase sm:text-[11px]">
+              <p className="hero-meta-stagger font-en-sans mt-1 text-[10.5px] font-extrabold tracking-[0.2em] text-maroon uppercase sm:text-xs">
                 {INVITATION_DATA.hero.subtitleEn}
               </p>
 
@@ -211,11 +211,11 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
               )}
 
               <div className="hero-meta-stagger mt-2 flex flex-col items-center">
-                <span className="font-en-sans text-[10.5px] font-bold tracking-[0.16em] text-maroon-deep uppercase sm:text-xs">
+                <span className="font-en-sans text-[11.5px] font-extrabold tracking-[0.16em] text-maroon-deep uppercase sm:text-[13px]">
                   {INVITATION_DATA.calendar.dateEn}
                 </span>
                 <span
-                  className="font-guj-sans mt-0.5 text-[11.5px] font-bold text-gold-dark sm:text-xs"
+                  className="font-guj-sans mt-0.5 text-[12.5px] font-bold text-gold-dark sm:text-sm"
                   style={{ lineHeight: 1.35 }}
                 >
                   {INVITATION_DATA.calendar.hinduCalendarGu}
@@ -228,7 +228,7 @@ export function MainHero({ isOpened, guestName }: MainHeroProps) {
                   aria-label={INVITATION_DATA.hero.scrollCueEn}
                   className="inline-flex flex-col items-center gap-0.5 text-maroon transition-colors hover:text-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                 >
-                  <span className="font-en-sans text-[9px] font-bold tracking-[0.2em] uppercase">
+                  <span className="font-en-sans text-[10px] font-extrabold tracking-[0.2em] uppercase">
                     {INVITATION_DATA.hero.scrollCueEn}
                   </span>
                   <ChevronDown className="animate-gentle-float h-3.5 w-3.5" aria-hidden="true" />
