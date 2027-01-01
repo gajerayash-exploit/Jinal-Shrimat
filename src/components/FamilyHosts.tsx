@@ -48,7 +48,7 @@ export function FamilyHosts({ active = true }: { active?: boolean }) {
       window.location.hostname !== "localhost" &&
       window.location.hostname !== "127.0.0.1"
     ) {
-      setInvitationUrl(`${window.location.origin}${window.location.pathname}`);
+      setInvitationUrl(`${window.location.origin}${window.location.pathname}`.replace(/\/+$/, ""));
     }
   }, []);
 

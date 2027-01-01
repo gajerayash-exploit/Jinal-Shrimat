@@ -430,7 +430,7 @@ export function buildWhatsAppInvitationMessage(
     : "";
 
   const lines = [
-    "✨ *JINAL'S SHRIMANT SANSKAR* ✨",
+    "✨ *SHRIMANT SANSKAR INVITATION* ✨",
     "_A Beautiful New Beginning_",
     "",
   ];
@@ -440,11 +440,20 @@ export function buildWhatsAppInvitationMessage(
   }
 
   lines.push(
-    "🙏 Warmly welcoming you & your family to join us in celebrating this auspicious occasion and showering your heartfelt blessings upon *Jinal*. 🌸🪔"
+    `Warmly welcoming you and your family to bless *${INVITATION_DATA.honouree.en}* (W/o Jenil Vanpariya) on this auspicious occasion. 🌸🪔`,
+    "",
+    "📅 *Date:* Sunday, 10 January 2027",
+    "🪔 *Tithi:* Samvat 2083, Posh Sud 3",
+    `🕰️ *Muhurat:* ${EVENT_TIMING.ceremonyTimeLabelEn}`,
+    `🍽️ *Bhojan:* ${EVENT_TIMING.bhojanTimeLabelEn}`,
+    "📍 *Venue:* Speed Well Party Plot, Field Marshal Road, Near Ambika Township, Mota Mava, Rajkot",
+    "",
+    "🤍 *With Love & Blessings:*",
+    "Ashokbhai, Ilaben, Jenilbhai & Vasu Vanpariya"
   );
 
   if (cleanUrl) {
-    lines.push("", cleanUrl);
+    lines.push("", "✨ *Open Digital Invitation:*", cleanUrl);
   }
 
   return lines.join("\n");
