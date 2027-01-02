@@ -430,30 +430,30 @@ export function buildWhatsAppInvitationMessage(
     : "";
 
   const lines = [
-    "✨ *SHRIMANT SANSKAR INVITATION* ✨",
+    "✦ *SHRIMANT SANSKAR INVITATION* ✦",
     "_A Beautiful New Beginning_",
     "",
   ];
 
   if (cleanGuest) {
-    lines.push(`🙏 *Dear ${cleanGuest},*`);
+    lines.push(`*Dear ${cleanGuest},*`);
   }
 
   lines.push(
-    `Warmly welcoming you and your family to bless *${INVITATION_DATA.honouree.en}* (W/o Jenil Vanpariya) on this auspicious occasion. 🌸🪔`,
+    `Warmly welcoming you and your family to bless *${INVITATION_DATA.honouree.en}* (W/o Jenil Vanpariya) on this auspicious occasion.`,
     "",
-    "📅 *Date:* Sunday, 10 January 2027",
-    "🪔 *Tithi:* Samvat 2083, Posh Sud 3",
-    `🕰️ *Muhurat:* ${EVENT_TIMING.ceremonyTimeLabelEn}`,
-    `🍽️ *Bhojan:* ${EVENT_TIMING.bhojanTimeLabelEn}`,
-    "📍 *Venue:* Speed Well Party Plot, Field Marshal Road, Near Ambika Township, Mota Mava, Rajkot",
+    "• *Date:* Sunday, 10 January 2027",
+    "• *Tithi:* Samvat 2083, Posh Sud 3",
+    `• *Muhurat:* ${EVENT_TIMING.ceremonyTimeLabelEn}`,
+    `• *Bhojan:* ${EVENT_TIMING.bhojanTimeLabelEn}`,
+    "• *Venue:* Speed Well Party Plot, Field Marshal Road, Near Ambika Township, Mota Mava, Rajkot",
     "",
-    "🤍 *With Love & Blessings:*",
+    "*With Love & Blessings:*",
     "Ashokbhai, Ilaben, Jenilbhai & Vasu Vanpariya"
   );
 
   if (cleanUrl) {
-    lines.push("", "✨ *Open Digital Invitation:*", cleanUrl);
+    lines.push("", "✦ *Open Digital Invitation:*", cleanUrl);
   }
 
   return lines.join("\n");
