@@ -60,7 +60,7 @@ const resolvedSiteUrl =
       : "http://localhost:3000");
 
 const siteOrigin = resolvedSiteUrl.replace(/\/+$/, "");
-const ogImageUrl = `${siteOrigin}/images/whatsapp-og-card.jpg?v=3`;
+const ogImageUrl = `${siteOrigin}/images/whatsapp-og-card.jpg?v=4`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolvedSiteUrl),
