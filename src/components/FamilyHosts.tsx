@@ -31,9 +31,8 @@ import { getWhatsAppShareUrl } from "@/lib/share";
  */
 export function FamilyHosts({ active = true }: { active?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const shareBtnRef = useRef<HTMLButtonElement>(null);
+  const shareBtnRef = useRef<HTMLAnchorElement>(null);
   const [invitationUrl, setInvitationUrl] = useState(liveSiteUrl);
-  const [isSharing, setIsSharing] = useState(false);
   const [blessingBurst, setBlessingBurst] = useState(0);
   const hasBlessed = blessingBurst > 0;
 
@@ -53,49 +52,9 @@ export function FamilyHosts({ active = true }: { active?: boolean }) {
     }
   }, []);
 
-  const invitationMessage = buildWhatsAppInvitationMessage(invitationUrl);
-  const whatsappInvitationUrl = getWhatsAppShareUrl(invitationMessage);
-
-  const handleShareInvitation = async () => {
-    if (isSharing) return;
-    setIsSharing(true);
-
-    try {
-      const canUseNativeShare =
-        typeof navigator !== "undefined" &&
-        typeof navigator.share === "function" &&
-        typeof navigator.canShare === "function";
-
-      if (canUseNativeShare) {
-        try {
-          const response = await fetch("/images/whatsapp-og-card.jpg?v=4");
-          if (response.ok) {
-            const blob = await response.blob();
-            const file = new File([blob], "jinal-shrimant-invitation.jpg", {
-              type: "image/jpeg",
-            });
-
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                title: INVITATION_DATA.share.title,
-                text: invitationMessage,
-                files: [file],
-              });
-              return;
-            }
-          }
-        } catch (err) {
-          if (err instanceof Error && err.name === "AbortError") {
-            return;
-          }
-        }
-      }
-
-      window.open(whatsappInvitationUrl, "_blank", "noopener,noreferrer");
-    } finally {
-      setIsSharing(false);
-    }
-  };
+  const whatsappInvitationUrl = getWhatsAppShareUrl(
+    buildWhatsAppInvitationMessage(invitationUrl)
+  );
   const whatsappWishesUrl = getWhatsAppShareUrl(
     `🌸 *Warm Blessings for ${INVITATION_DATA.honouree.en} & Jenil* 🌸\n\nઅ. સૌ. જીનલના સિમંત સંસ્કાર પ્રસંગે હૃદયપૂર્વકના શુભાશીર્વાદ અને અભિનંદન! 🪔✨`
   );
@@ -280,22 +239,20 @@ export function FamilyHosts({ active = true }: { active?: boolean }) {
               )}
             </div>
 
-            {/* Primary Actions: Direct Image+Text Share on Mobile / WhatsApp Fallback & Google Maps */}
+            {/* Primary Actions: Direct WhatsApp Share Invitation (Banner + Wishes + Link) & Google Maps */}
             <div className="hosts-stagger mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <button
+              <a
                 ref={shareBtnRef}
-                type="button"
-                onClick={handleShareInvitation}
-                disabled={isSharing}
-                aria-label="Share invitation with banner on WhatsApp"
-                className="royal-btn-primary inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-gold bg-maroon px-6 py-2.5 text-xs font-semibold tracking-wider text-cream uppercase hover:bg-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold disabled:opacity-70 sm:w-auto"
+                href={whatsappInvitationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share invitation directly on WhatsApp"
+                className="royal-btn-primary inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-gold bg-maroon px-6 py-2.5 text-xs font-semibold tracking-wider text-cream uppercase hover:bg-maroon-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-auto"
               >
                 <Share2 className="h-4 w-4 text-gold-light" aria-hidden="true" />
-                <span className="font-en-sans">
-                  {isSharing ? "Preparing..." : INVITATION_DATA.finalScreen.shareButtonEn}
-                </span>
+                <span className="font-en-sans">{INVITATION_DATA.finalScreen.shareButtonEn}</span>
                 <ExternalLink className="h-3.5 w-3.5 text-gold-light/90" aria-hidden="true" />
-              </button>
+              </a>
 
               <a
                 href={mapsUrl}
